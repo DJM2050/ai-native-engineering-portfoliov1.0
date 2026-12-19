@@ -1,0 +1,44 @@
+from __future__ import annotations
+import argparse, json, tempfile
+from pathlib import Path
+from .sbom import build_sbom, evaluate_policy, read_requirements, validate_sbom, sbom_digest
+
+def demo() -> dict:
+    with tempfile.TemporaryDirectory(prefix="sbom-demo-") as directory:
+        req = Path(directory) / "requirements.txt"
+        req.write_text("cryptography==46.0.7\npytest==9.2.0\n", encoding="utf-8")
+        dependencies = read_requirements(req)
+        bom = build_sbom({"name": "synthetic-agent-service", "version": "0.1.0"}, dependencies)
+        return {"sbom": bom, "validation": validate_sbom(bom), "policy": evaluate_policy(bom), "sha256": sbom_digest(bom)}
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Generate and validate CycloneDX dependency SBOMs")
+    sub = parser.add_subparsers(dest="command")
+    sub.add_parser("demo")
+    generate = sub.add_parser("generate")
+    generate.add_argument("--requirements", type=Path, required=True)
+    generate.add_argument("--name", required=True)
+    generate.add_argument("--version", required=True)
+    generate.add_argument("--output", type=Path, required=True)
+    check = sub.add_parser("check")
+    check.add_argument("--sbom", type=Path, required=True)
+    check.add_argument("--allow-unpinned", action="store_true")
+    check.add_argument("--deny-package", action="append", default=[])
+    args = parser.parse_args()
+    if args.command in (None, "demo"):
+        print(json.dumps(demo(), indent=2)); return
+    if args.command == "generate":
+        bom = build_sbom({"name": args.name, "version": args.version}, read_requirements(args.requirements))
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(json.dumps(bom, indent=2, sort_keys=True) + "\\n", encoding="utf-8")
+        print(json.dumps({"generated": True, "components": len(bom["components"]), "sha256": sbom_digest(bom)})); return
+    if args.command == "check":
+        bom = json.loads(args.sbom.read_text(encoding="utf-8"))
+        result = {"validation": validate_sbom(bom), "policy": evaluate_policy(bom, require_pinned=not args.allow_unpinned, denied_packages=tuple(args.deny_package))}
+        print(json.dumps(result, indent=2))
+        if not result["validation"]["valid"] or not result["policy"]["passed"]:
+            raise SystemExit(1)
+        return
+
+if __name__ == "__main__":
+    main()
