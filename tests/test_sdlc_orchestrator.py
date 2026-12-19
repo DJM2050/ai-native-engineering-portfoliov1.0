@@ -74,4 +74,10 @@ def test_root_cli_exposes_ai_native_sdlc_demo():
     assert result["workspace"]["file_count"] == 2
     assert result["attestation"]["verification"]["valid"] is True
     assert result["attestation"]["private_key_persisted"] is False
+    assert result["sbom"]["validation"]["valid"] is True
+    assert result["sbom"]["policy"]["passed"] is True
+    assert any(
+        material["name"] == "cyclonedx-sbom-1.5" and material["sha256"] == result["sbom"]["sha256"]
+        for material in result["attestation"]["envelope"]["predicate"]["materials"]
+    )
     assert any("tests.test_api" in step for step in result["sdlc"]["plan"])
