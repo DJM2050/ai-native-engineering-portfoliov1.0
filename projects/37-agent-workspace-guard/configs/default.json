@@ -1,0 +1,18 @@
+{
+  "project_id": "37",
+  "slug": "37-agent-workspace-guard",
+  "title": "Agent Workspace Guard & Change Staging",
+  "release": "2.5.0",
+  "mode": "bounded-file-staging",
+  "allowed_prefixes": ["src", "tests", "docs", "configs", "examples"],
+  "max_files": 50,
+  "max_file_bytes": 131072,
+  "max_total_bytes": 1048576,
+  "execution": {
+    "source_execution": false,
+    "shell": false,
+    "repository_mutation": false,
+    "merge": false,
+    "deployment": false
+  }
+}
