@@ -219,3 +219,60 @@ def validate_sbom(sbom: dict[str, Any]) -> dict[str, Any]:
 def sbom_digest(sbom: dict[str, Any]) -> str:
     canonical = json.dumps(sbom, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
     return hashlib.sha256(canonical).hexdigest()
+
+
+def verify_artifacts(lockfile: str | Path, artifacts_dir: str | Path) -> dict[str, Any]:
+    """Verify downloaded distribution bytes against hashes declared by a strict lockfile.
+
+    This verifies digest membership only. It does not inspect package metadata or prove
+    that a separately deployed artifact was built from these distributions.
+    """
+    packages = read_lockfile(lockfile)
+    expected: dict[str, set[str]] = {}
+    packages_without_hashes = []
+    for package in packages:
+        hashes = set(package.get("hashes", []))
+        if not hashes:
+            packages_without_hashes.append(package["name"])
+        for digest in hashes:
+            expected.setdefault(digest, set()).add(package["name"])
+    if packages_without_hashes:
+        raise SBOMError("Lockfile packages missing SHA-256 hashes: " + ", ".join(sorted(packages_without_hashes)))
+
+    directory = Path(artifacts_dir)
+    if not directory.is_dir():
+        raise SBOMError(f"Artifact directory does not exist: {directory}")
+    suffixes = (".whl", ".tar.gz", ".tar.bz2", ".tar.xz", ".zip")
+    files = sorted(
+        item for item in directory.rglob("*")
+        if item.is_file() and item.name.lower().endswith(suffixes)
+    )
+    if not files:
+        raise SBOMError("No wheel or source-distribution artifacts found")
+
+    matched = []
+    unmatched = []
+    for artifact in files:
+        digest = hashlib.sha256()
+        with artifact.open("rb") as stream:
+            for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+                digest.update(chunk)
+        value = digest.hexdigest()
+        package_names = sorted(expected.get(value, set()))
+        record = {"file": artifact.name, "sha256": value}
+        if package_names:
+            record["matched_packages"] = package_names
+            matched.append(record)
+        else:
+            record["reason"] = "artifact hash is not present in the supplied lockfile"
+            unmatched.append(record)
+    return {
+        "passed": bool(matched) and not unmatched,
+        "lockfile_package_count": len(packages),
+        "packages_with_hashes": len(packages) - len(packages_without_hashes),
+        "artifacts_examined": len(files),
+        "artifacts_verified": len(matched),
+        "unmatched_artifacts": unmatched,
+        "verified_artifacts": matched,
+        "verification_scope": "downloaded distribution file SHA-256 membership against lockfile hashes; package metadata and deployed artifacts are not verified",
+    }
