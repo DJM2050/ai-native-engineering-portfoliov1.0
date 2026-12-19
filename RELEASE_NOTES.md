@@ -1,3 +1,14 @@
+# v2.4.0 — Repository Intelligence & Change Impact
+
+- Added Project 36: Repository Intelligence & Change Impact Analyzer.
+- Added read-only Python AST scanning, repository-local import graph construction, transitive reverse-dependency traversal and inferred affected-test mapping.
+- Added uncovered impacted module, unknown path and parse-error reporting.
+- Added path traversal protection and exclusions for common generated/cache directories.
+- Added standalone package, CLI, tests, threat model, evaluation plan, runbook and independent CI.
+- Integrated the repository intelligence demo and tests into the root QA gate.
+- Expanded the portfolio to 36 project packages and added release-aware validation for independent project package versions.
+- The analyzer does not execute source code, modify repositories or claim runtime test coverage.
+
 # v2.3.0 — AI-Native Engineering Specialization
 
 - Repositioned this repository as an active specialist track for AI-native software engineering and autonomous SDLC.
