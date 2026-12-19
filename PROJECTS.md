@@ -39,5 +39,4 @@ All links below are repository-relative so they remain valid if the repository i
 | 33 | [Production AI Platform Integration Stack](projects/33-production-ai-platform/) | real adapter boundaries for model serving, retrieval, tracking, telemetry and deployment | **FULL / EXECUTABLE** |
 | 34 | [Production RAG Service](projects/34-production-rag-service/) | grounded query service with pluggable embeddings/vector stores, model gateway, citations and tracing | **FULL / EXECUTABLE** |
 | 35 | [AI-Native SDLC Control System](projects/35-ai-native-sdlc-control-system/) | change contract, typed quality gates, independent review, acceptance verification and human release authorization | **TESTED REFERENCE PROTOTYPE** |
-
 | 36 | [Repository Intelligence & Change Impact Analyzer](projects/36-repository-intelligence-change-impact/) | Python AST dependency graph, transitive change-impact analysis, affected tests and uncovered modules | **TESTED REFERENCE PROTOTYPE** |
