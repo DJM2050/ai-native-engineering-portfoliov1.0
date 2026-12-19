@@ -1,3 +1,13 @@
+# v2.9.0 — Downloaded Artifact Integrity Verification
+
+- Extended Project 39 with a strict verifier for downloaded Python wheels and source distributions.
+- The verifier requires SHA-256 hashes for every lockfile package, streams artifact bytes through SHA-256, and rejects any downloaded distribution whose digest is absent from the lockfile.
+- Root CI now downloads the hash-locked distribution set with pip's hash enforcement and independently verifies the resulting files against the lockfile.
+- CI verified **45 of 45 downloaded distribution artifacts**, with zero unmatched files; the verification report is retained in the QA evidence artifact.
+- Consolidated Project 39's standalone suite to **26 unique tests**, including successful verification, tampered artifact rejection and missing-hash rejection.
+- Retained dual blocking pip-audit gates for the resolved lockfile and installed build environment; latest verified reports contain zero findings.
+- Scope boundary: hash verification establishes digest membership only. It does not inspect package metadata, attest to built/deployed application artifacts, or establish complete build provenance.
+
 # v2.8.0 — Resolved SBOMs & Enforced Supply-Chain Security
 
 - Extended Project 39 with a strict pip-compile-style resolved-lockfile parser.
