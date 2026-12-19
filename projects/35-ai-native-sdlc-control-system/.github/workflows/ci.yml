@@ -6,6 +6,9 @@ permissions:
   contents: read
 jobs:
   test:
+    defaults:
+      run:
+        working-directory: projects/35-ai-native-sdlc-control-system
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
