@@ -39,6 +39,9 @@ jobs:
           ai-native-sbom environment --name ai-native-portfolio-ci --version "$GITHUB_RUN_ID" --output reports/supply-chain/environment-sbom.json
           ai-native-sbom check --sbom reports/supply-chain/environment-sbom.json
           python -c "import json; from ai_native_sbom.sbom import sbom_digest; p='reports/supply-chain/environment-sbom.json'; print('SBOM_SHA256=' + sbom_digest(json.load(open(p, encoding='utf-8'))))" | tee reports/supply-chain/environment-sbom.sha256
+      - name: Audit resolved lockfile against PyPI Advisory Database
+        run: |
+          pip-audit -r reports/supply-chain/requirements.lock --format cyclonedx-json --output reports/supply-chain/lockfile-vulnerability-audit.cdx.json
       - name: Audit installed environment against PyPI Advisory Database
         run: |
           pip-audit --skip-editable --format cyclonedx-json --output reports/supply-chain/vulnerability-audit.cdx.json
@@ -59,6 +62,7 @@ jobs:
             reports/supply-chain/lockfile-sbom.sha256
             reports/supply-chain/environment-sbom.json
             reports/supply-chain/environment-sbom.sha256
+            reports/supply-chain/lockfile-vulnerability-audit.cdx.json
             reports/supply-chain/vulnerability-audit.cdx.json
             dashboard/index.html
             dist/*.whl
