@@ -80,7 +80,8 @@ python -m pip install -e ".[dev,service,observability]"
 make qa
 python -m ai_native_portfolio.cli ai-native-sdlc
 python -m ai_native_portfolio.cli repo-intelligence
-python -m ai_native_portfolio.cli agent-workspace\npython -m ai_native_portfolio.cli release-attestation
+python -m ai_native_portfolio.cli agent-workspace
+python -m ai_native_portfolio.cli release-attestation
 ```
 
 Run Project 35 independently:
