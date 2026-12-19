@@ -23,10 +23,16 @@ The highest remediation floor across the four advisories is 50.0.0. The project 
 
 ## Verification evidence
 
-The blocking audit passed in [root CI run 50529363007](https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/actions/runs/50529363007). Its retained CycloneDX vulnerability report contains **zero vulnerability records** and identifies the resolved environment package as `cryptography 50.0.2`. The installed-environment SBOM contains 50 components and records dependency relationships as not asserted.
+Both blocking pip-audit scans passed in [root CI run 50530574323](https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/actions/runs/50530574323):
+- Resolved lockfile audit: **0 findings across 44 locked packages**.
+- Installed-environment audit: **0 findings across 71 installed components**.
+- Resolved dependency version: `cryptography 50.0.2`.
+- Lockfile SBOM: 45 packages and 1,101 SHA-256 package hashes.
+- Installed-environment SBOM: 73 components.
 
 Project 38 standalone CI passed after its dependency floor was raised: [run 50529306627](https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/actions/runs/50529306627). Project 39 standalone CI passed after lockfile parser and CLI tests were added (19/19): [run 50529667335](https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/actions/runs/50529667335).
 
 ## Scope and limitations
 
+Zero-finding pip-audit reports are point-in-time results for the resolved lockfile and installed CI environment, based on advisory data available at scan time. They do not prove that every artifact, optional extra, deployment image, or future dependency resolution is vulnerability-free. Production release controls should additionally scan the exact built artifact/image, preserve immutable dependency resolution and hashes, and enforce an approved exception process.
 A zero-finding pip-audit report is a point-in-time result for the installed CI environment and the advisory data available to the scanner at execution time. It is not proof that every artifact, optional extra, deployment image, or future dependency resolution is vulnerability-free. Production release controls should additionally scan the exact built artifact/image, preserve immutable dependency resolution and hashes, and enforce an approved exception process.
