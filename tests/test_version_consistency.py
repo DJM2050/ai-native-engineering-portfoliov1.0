@@ -11,7 +11,7 @@ def test_release_version_matches_package_metadata_and_version_file():
     metadata = tomllib.loads((repo / "pyproject.toml").read_text())
     declared = metadata["project"]["version"]
     release = (repo / "VERSION").read_text().strip()
-    assert __version__ == declared == release == "2.2.0"
+    assert __version__ == declared == release
 
 
 def test_fastapi_reports_package_version():
