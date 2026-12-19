@@ -1,0 +1,11 @@
+id: "37"
+slug: "37-agent-workspace-guard"
+title: "Agent Workspace Guard & Change Staging"
+release: "2.5.0"
+status: "tested-reference-prototype"
+primary_demo: "agent-workspace"
+engineering_signal: "path policy → isolated staging → size/secret/symlink controls → integrity manifest → test evidence"
+data_classification: "synthetic/reference"
+nda_boundary: "public-safe"
+standalone: true
+root_dependency: false
