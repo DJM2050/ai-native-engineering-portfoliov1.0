@@ -1,16 +1,16 @@
 # QA & Demonstration Report
 
-**Release:** v2.2.0
+**Release:** v2.5.0
 
 **Status:** PASS
 
-**Portfolio projects:** 34
+**Portfolio projects:** 37
 
-**Runnable demos exercised:** 35
+**Runnable demos exercised:** 38
 
-**Automated tests:** 129/129 PASS
+**Automated tests:** 165/165 PASS
 
-**Code coverage:** 99%
+**Code coverage:** 98%
 
 ## Measured quality-harness result
 
@@ -20,9 +20,9 @@ The local profile-flow demonstration reduced datastore requests from **2 to 1 pe
 
 - Python byte-code compilation: PASS
 - Offline editable package installation (`--no-build-isolation`): PASS
-- Unit/regression tests: 129/129 PASS
-- Overall automated coverage: 99%
-- Thirty-four portfolio projects / thirty-five runnable demos: PASS
+- Unit/regression tests: 165/165 PASS
+- Overall automated coverage: 98%
+- 37 portfolio projects / 38 runnable demos: PASS
 - Public-safe/NDA release review: PASS
 - Secret-hygiene scan: PASS
 - YAML/deployment-manifest syntax validation: PASS
@@ -44,6 +44,6 @@ A normal editable-install check initially attempted to contact the package index
 
 ## Publication boundary
 
-This v2.2.0 build is suitable for public portfolio review after repository-owner approval. The public release has been reviewed so enterprise examples use BARI Technologies and synthetic/reference data without carrying originating organization identifiers into the portfolio.
+This v2.5.0 build is suitable for public portfolio review after repository-owner approval. The public release has been reviewed so enterprise examples use BARI Technologies and synthetic/reference data without carrying originating organization identifiers into the portfolio.
 
-Public claims remain limited to measured local QA evidence; these BARI Technologies and generic AI/ML reference implementations are portfolio systems. v2.1 adds production integration adapters and deployment artifacts, but external databases, GPU serving and Kubernetes runtime behavior still require environment-specific validation before a deployment is called production-ready.
+Public claims remain limited to measured local QA evidence. This repository's active v2.5.0 track focuses on AI-native software engineering, repository intelligence and bounded candidate staging. The 34 inherited AI/ML reference projects remain historical portfolio material and overlap with the broader BARI Technologies AI/ML portfolio. The production integration adapters retained from v2.1 still require environment-specific validation of external databases, GPU serving and Kubernetes runtime behavior before any deployment can be described as production-ready.
