@@ -1,8 +1,8 @@
 # QA & Demonstration Report
 
-**Release:** v2.8.0
+**Release:** v2.9.0
 
-**Status:** PASS — [root GitHub Actions run 50531373095](https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/actions/runs/50531373095) · [Project 39 standalone run 50531373062](https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/actions/runs/50531373062) — [root GitHub Actions run 50530574323](https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/actions/runs/50530574323)
+**Status:** PASS — [root GitHub Actions run 50531845271](https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/actions/runs/50531845271) · [Project 39 standalone run 50531845121](https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/actions/runs/50531845121)
 
 **Portfolio projects:** 39
 
@@ -14,14 +14,14 @@
 
 **Project 38 standalone tests:** 11/11 PASS — [standalone CI](https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/actions/runs/50529306627)
 
-**Project 39 standalone tests:** 19/19 PASS — [standalone CI](https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/actions/runs/50529667335)
+**Project 39 standalone tests:** 26/26 PASS — [standalone CI](https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/actions/runs/50529667335)
 
 ## Verified engineering gates
 
 - Root Python byte-code compilation, package installation and dependency consistency: PASS
 - Root unit/regression tests: 165/165 PASS
 - Project 38 signed-evidence standalone package and tests: 11/11 PASS
-- Project 39 SBOM standalone package and tests: 19/19 PASS
+- Project 39 SBOM standalone package and tests: 26/26 PASS
 - 39 project package layout and release consistency: PASS
 - 40 runnable demonstrations: PASS
 - Public-safe and secret-hygiene scans: PASS
@@ -42,14 +42,16 @@ The root CI run resolves the selected project extras into a hash-locked pip-comp
 |---|---:|
 | Resolved lockfile packages | 45 |
 | SHA-256 package hashes retained | 1,101 |
+| Downloaded artifacts verified | 45/45 |
+| Unmatched downloaded artifacts | 0 |
 | Installed environment components | 73 |
 | Lockfile pip-audit findings | 0 across 44 locked packages |
 | Environment pip-audit findings | 0 across 71 installed components |
 | Resolved cryptography | 50.0.2 |
 
-Lockfile SBOM SHA-256: `f262d4c6be59b5f758f4dc58c7a3ae2c46f009abebe8fbe96038169cf6620433`.
+Lockfile SBOM SHA-256: `37aa254424b842d1839ba95f41d41734188b31933f7cf34ace6d6cbbeaf23381`.
 
-The lockfile parser preserves exact package versions, environment markers and SHA-256 hashes. It does not infer parent-child dependency edges that are not encoded by the supported lockfile format. Both pip-audit reports are point-in-time scans of the resolved lockfile and installed CI environment; they are not guarantees about separately deployed artifacts or future dependency resolutions.
+The lockfile parser preserves exact package versions, environment markers and SHA-256 hashes. CI downloaded 45 distribution files and verified all 45 file digests against the lockfile, with zero unmatched artifacts. The verifier confirms hash membership only; it does not inspect package metadata or verify the final application wheel/container. It does not infer parent-child dependency edges that are not encoded by the supported lockfile format. Both pip-audit reports are point-in-time scans of the resolved lockfile and installed CI environment; they are not guarantees about separately deployed artifacts or future dependency resolutions.
 
 ## Integrated Project 35–39 demonstration
 
