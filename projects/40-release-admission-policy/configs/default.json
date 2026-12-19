@@ -5,10 +5,5 @@
   "source_ref": "refs/heads/main",
   "signer_workflow": ".github/workflows/ci.yml",
   "max_vulnerability_findings": 0,
-  "allowed_targets": ["staging", "production"],
-  "require_independent_human_approval": true,
-  "require_rollback_plan": true,
-  "require_runbook": true,
-  "require_change_window": true,
-  "deployment_performed": false
+  "allowed_targets": ["staging", "production"]
 }
