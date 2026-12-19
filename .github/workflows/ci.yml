@@ -23,14 +23,22 @@ jobs:
           pip check
       - name: Install Project 39 SBOM tool
         run: pip install -e projects/39-sbom-dependency-policy
-      - name: Generate and validate build-environment SBOM
+      - name: Install lockfile and vulnerability audit tools
+        run: python -m pip install 'pip-tools>=7,<8' 'pip-audit>=2.9,<3'
+      - name: Resolve project dependencies into a hash-locked requirements file
         run: |
           mkdir -p reports/supply-chain
+          pip-compile --generate-hashes --no-emit-index-url --extra dev --extra service --extra observability --output-file reports/supply-chain/requirements.lock pyproject.toml
+      - name: Generate and validate resolved-lockfile SBOM
+        run: |
+          ai-native-sbom lockfile --lockfile reports/supply-chain/requirements.lock --name ai-native-engineering-portfolio --version "$GITHUB_SHA" --output reports/supply-chain/lockfile-sbom.json
+          ai-native-sbom check --sbom reports/supply-chain/lockfile-sbom.json
+          python -c "import json; from ai_native_sbom.sbom import sbom_digest; p='reports/supply-chain/lockfile-sbom.json'; print('LOCKFILE_SBOM_SHA256=' + sbom_digest(json.load(open(p, encoding='utf-8'))))" | tee reports/supply-chain/lockfile-sbom.sha256
+      - name: Generate and validate build-environment SBOM
+        run: |
           ai-native-sbom environment --name ai-native-portfolio-ci --version "$GITHUB_RUN_ID" --output reports/supply-chain/environment-sbom.json
           ai-native-sbom check --sbom reports/supply-chain/environment-sbom.json
           python -c "import json; from ai_native_sbom.sbom import sbom_digest; p='reports/supply-chain/environment-sbom.json'; print('SBOM_SHA256=' + sbom_digest(json.load(open(p, encoding='utf-8'))))" | tee reports/supply-chain/environment-sbom.sha256
-      - name: Install vulnerability audit tool
-        run: python -m pip install 'pip-audit>=2.9,<3'
       - name: Audit installed environment against PyPI Advisory Database
         run: |
           pip-audit --skip-editable --format cyclonedx-json --output reports/supply-chain/vulnerability-audit.cdx.json
@@ -46,6 +54,9 @@ jobs:
             reports/QA_REPORT.md
             reports/coverage.json
             reports/demo-results.json
+            reports/supply-chain/requirements.lock
+            reports/supply-chain/lockfile-sbom.json
+            reports/supply-chain/lockfile-sbom.sha256
             reports/supply-chain/environment-sbom.json
             reports/supply-chain/environment-sbom.sha256
             reports/supply-chain/vulnerability-audit.cdx.json
