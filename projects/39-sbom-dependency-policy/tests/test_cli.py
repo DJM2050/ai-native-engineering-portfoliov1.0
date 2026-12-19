@@ -24,3 +24,17 @@ def test_check_cli_fails_unpinned_policy(tmp_path):
     with pytest.raises(SystemExit) as error:
         main(["check", "--sbom", str(path)])
     assert error.value.code == 1
+
+def test_lockfile_cli_generates_and_checks_sbom(tmp_path, capsys):
+    lockfile = tmp_path / "requirements.lock"
+    lockfile.write_text("pytest==9.2.0\n", encoding="utf-8")
+    output = tmp_path / "dist" / "locked-sbom.json"
+    main(["lockfile", "--lockfile", str(lockfile), "--name", "locked-service", "--version", "1.0.0", "--output", str(output)])
+    generated = json.loads(capsys.readouterr().out)
+    assert generated["generated"] is True
+    sbom = json.loads(output.read_text(encoding="utf-8"))
+    assert sbom["metadata"]["properties"][0]["value"] == "resolved-lockfile"
+    main(["check", "--sbom", str(output)])
+    checked = json.loads(capsys.readouterr().out)
+    assert checked["validation"]["valid"] is True
+    assert checked["policy"]["passed"] is True
