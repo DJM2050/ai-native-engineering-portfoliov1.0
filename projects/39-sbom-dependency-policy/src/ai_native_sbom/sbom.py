@@ -1,0 +1,104 @@
+from __future__ import annotations
+import hashlib, json, re, tomllib, uuid
+from pathlib import Path
+from typing import Any
+
+CYCLONEDX_VERSION = "1.5"
+SERIAL_NAMESPACE = uuid.UUID("e2c3a14b-3e0b-4d93-a3b7-2a7b14a1e8e0")
+
+class SBOMError(ValueError):
+    pass
+
+def parse_requirement(line: str) -> dict[str, Any] | None:
+    raw = line.split("#", 1)[0].strip()
+    if not raw or raw.startswith("#"):
+        return None
+    if raw.startswith(("-r ", "--requirement", "-e ", "--editable")):
+        raise SBOMError(f"Nested includes and editable requirements need pre-resolution: {raw}")
+    raw = raw.split(";", 1)[0].strip()
+    match = re.match(r"^([A-Za-z0-9][A-Za-z0-9_.-]*)(?:\[[^\]]+\])?\s*(.*)$", raw)
+    if not match:
+        raise SBOMError(f"Unsupported requirement syntax: {line.strip()}")
+    name, constraint = match.groups()
+    name = re.sub(r"[-_.]+", "-", name).lower()
+    exact = re.search(r"(?:^|,)\s*==\s*([A-Za-z0-9][A-Za-z0-9.!+_-]*)", constraint)
+    version = exact.group(1) if exact else None
+    return {"name": name, "version": version, "constraint": constraint.strip() or "unspecified"}
+
+def read_requirements(path: str | Path) -> list[dict[str, Any]]:
+    items = [parse_requirement(line) for line in Path(path).read_text(encoding="utf-8").splitlines()]
+    return [item for item in items if item is not None]
+
+def read_pyproject(path: str | Path) -> tuple[dict[str, str], list[dict[str, Any]]]:
+    payload = tomllib.loads(Path(path).read_text(encoding="utf-8"))
+    project = payload.get("project", {})
+    root = {"name": project.get("name", Path(path).parent.name), "version": project.get("version", "0.0.0")}
+    requirements = list(project.get("dependencies", []))
+    for group in project.get("optional-dependencies", {}).values():
+        requirements.extend(group)
+    components = [parse_requirement(item) for item in requirements]
+    return root, [item for item in components if item is not None]
+
+def _purl(name: str, version: str | None) -> str:
+    return f"pkg:pypi/{name}" + (f"@{version}" if version else "")
+
+def build_sbom(root: dict[str, str], dependencies: list[dict[str, Any]], *, timestamp: str = "2026-12-19T00:00:00Z") -> dict[str, Any]:
+    normalized = sorted(dependencies, key=lambda item: (item["name"], item.get("version") or "", item.get("constraint", "")))
+    seen: set[str] = set()
+    components = []
+    refs = []
+    for item in normalized:
+        name, version = item["name"], item.get("version")
+        if name in seen:
+            continue
+        seen.add(name)
+        ref = _purl(name, version)
+        component = {"type": "library", "name": name, "bom-ref": ref, "purl": ref,
+                     "properties": [{"name": "dependency:constraint", "value": item.get("constraint", "unspecified")}]}
+        if version:
+            component["version"] = version
+        components.append(component)
+        refs.append(ref)
+    root_ref = _purl(root["name"].lower().replace("_", "-"), root.get("version"))
+    identity = json.dumps({"root": root_ref, "components": refs}, sort_keys=True, separators=(",", ":"))
+    serial = "urn:uuid:" + str(uuid.uuid5(SERIAL_NAMESPACE, identity))
+    return {
+        "bomFormat": "CycloneDX",
+        "specVersion": CYCLONEDX_VERSION,
+        "serialNumber": serial,
+        "version": 1,
+        "metadata": {"timestamp": timestamp, "component": {"type": "application", "name": root["name"], "version": root.get("version", "0.0.0"), "bom-ref": root_ref, "purl": root_ref}},
+        "components": components,
+        "dependencies": [{"ref": root_ref, "dependsOn": refs}] + [{"ref": ref, "dependsOn": []} for ref in refs],
+    }
+
+def evaluate_policy(sbom: dict[str, Any], *, require_pinned: bool = True, denied_packages: tuple[str, ...] = ()) -> dict[str, Any]:
+    violations = []
+    denied = {re.sub(r"[-_.]+", "-", name).lower() for name in denied_packages}
+    components = sbom.get("components", [])
+    for item in components:
+        name = item.get("name", "")
+        if name in denied:
+            violations.append(f"denied package: {name}")
+        if require_pinned and not item.get("version"):
+            violations.append(f"dependency is not exactly pinned: {name}")
+    return {"passed": not violations, "component_count": len(components), "violations": violations,
+            "checks": {"pinned_versions_required": require_pinned, "denied_packages": sorted(denied)}}
+
+def validate_sbom(sbom: dict[str, Any]) -> dict[str, Any]:
+    errors = []
+    if sbom.get("bomFormat") != "CycloneDX": errors.append("bomFormat must be CycloneDX")
+    if sbom.get("specVersion") != CYCLONEDX_VERSION: errors.append("specVersion must be 1.5")
+    if not sbom.get("serialNumber", "").startswith("urn:uuid:"): errors.append("serialNumber must be a UUID URN")
+    if not isinstance(sbom.get("components"), list): errors.append("components must be a list")
+    refs = {item.get("bom-ref") for item in sbom.get("components", [])}
+    for edge in sbom.get("dependencies", []):
+        if edge.get("ref") not in refs and edge.get("ref") != sbom.get("metadata", {}).get("component", {}).get("bom-ref"):
+            errors.append("dependency graph references an unknown component")
+        if any(ref not in refs for ref in edge.get("dependsOn", [])):
+            errors.append("dependency edge references an unknown component")
+    return {"valid": not errors, "errors": errors}
+
+def sbom_digest(sbom: dict[str, Any]) -> str:
+    canonical = json.dumps(sbom, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    return hashlib.sha256(canonical).hexdigest()
