@@ -300,6 +300,12 @@ def demo(name: str) -> dict:
             (tests / "test_api.py").write_text("from api import handle\ndef test_handle(): assert handle(1) == 2\n", encoding="utf-8")
             snapshot = RepositoryAnalyzer(root).scan()
             return snapshot.analyze_changes(["service.py"]).to_dict()
+    if name == "sbom-policy":
+        import sys
+        project_src = Path(__file__).resolve().parents[2] / "projects/39-sbom-dependency-policy/src"
+        sys.path.insert(0, str(project_src))
+        from ai_native_sbom.cli import demo as sbom_demo
+        return sbom_demo()
     if name == "release-attestation":
         import sys
         project_src = Path(__file__).resolve().parents[2] / "projects/38-signed-evidence-attestation/src"
@@ -325,7 +331,7 @@ def main() -> None:
         "multimodal-rag", "inference-optimizer", "synthetic-privacy", "redteam-lab",
         "long-horizon-agent", "research-agent", "time-series-ml", "distillation-lab",
         "reward-optimization", "autonomous-ml-engineer", "production-model-gateway",
-        "production-rag", "production-readiness", "ai-native-sdlc", "repo-intelligence", "agent-workspace", "release-attestation"
+        "production-rag", "production-readiness", "ai-native-sdlc", "repo-intelligence", "agent-workspace", "release-attestation", "sbom-policy"
     ])
     args = parser.parse_args()
     print(json.dumps(demo(args.demo), indent=2, default=str))
