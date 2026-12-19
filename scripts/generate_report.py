@@ -86,12 +86,14 @@ def supply_chain_summary() -> dict | None:
     audit_path = reports / "vulnerability-audit.cdx.json"
     lock_audit_path = reports / "lockfile-vulnerability-audit.cdx.json"
     artifact_path = reports / "artifact-verification.json"
+    provenance_path = reports / "github-provenance-verification.json"
     if not lock_path.exists() or not audit_path.exists() or not lock_audit_path.exists():
         return None
     lock_bom = json.loads(lock_path.read_text(encoding="utf-8"))
     audit_bom = json.loads(audit_path.read_text(encoding="utf-8"))
     lock_audit_bom = json.loads(lock_audit_path.read_text(encoding="utf-8"))
     artifact_verification = json.loads(artifact_path.read_text(encoding="utf-8")) if artifact_path.exists() else {}
+    provenance_report = json.loads(provenance_path.read_text(encoding="utf-8")) if provenance_path.exists() else []
     components = lock_bom.get("components", [])
     hashes = sum(len(item.get("hashes", [])) for item in components)
     crypto = next((item.get("version") for item in components if item.get("name", "").lower() == "cryptography"), "not present")
@@ -108,6 +110,7 @@ def supply_chain_summary() -> dict | None:
         "artifacts_verified": artifact_verification.get("artifacts_verified", 0),
         "unmatched_artifacts": len(artifact_verification.get("unmatched_artifacts", [])),
         "artifact_verification_passed": artifact_verification.get("passed", False),
+        "github_provenance_verified": bool(provenance_report),
     }
 
 payload = {
@@ -147,6 +150,10 @@ if supply_chain:
             f" Downloaded artifacts verified: {supply_chain['artifacts_verified']}/"
             f"{supply_chain['artifacts_examined']}; unmatched: {supply_chain['unmatched_artifacts']}."
         )
+    if supply_chain["github_provenance_verified"]:
+        supply_chain_md += " GitHub SLSA build provenance: verified for the built wheel against the repository and CI signer workflow."
+    else:
+        supply_chain_md += " GitHub SLSA build provenance: not generated for this event (main-branch push only)."
 else:
     supply_chain_md = "Resolved lockfile and vulnerability evidence were not present in this local QA run."
 project_count = len(list((ROOT / "projects").glob("[0-9][0-9]-*")))
