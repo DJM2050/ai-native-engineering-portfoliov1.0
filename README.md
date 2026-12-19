@@ -2,13 +2,13 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/AI--Native%20Engineering-Active-0F766E?style=for-the-badge" alt="Active AI-native engineering portfolio" />
-  <img src="https://img.shields.io/badge/Release-2.3.0-1D4ED8?style=for-the-badge" alt="Release 2.3.0" />
-  <img src="https://img.shields.io/badge/Projects-35-334155?style=for-the-badge" alt="35 project packages" />
+  <img src="https://img.shields.io/badge/Release-2.4.0-1D4ED8?style=for-the-badge" alt="Release 2.3.0" />
+  <img src="https://img.shields.io/badge/Projects-36-334155?style=for-the-badge" alt="35 project packages" />
 </p>
 
 **An engineering portfolio focused on AI-native software delivery, autonomous development workflows, agent governance, quality engineering and verifiable release controls.**
 
-This repository is evolving into a specialist engineering track for the software development lifecycle. Its first independently developed project is the AI-Native SDLC Control System (Project 35). The earlier 34-project AI/ML catalogue is retained for continuity; those projects overlap substantially with the broader [BARI Technologies AI/ML & Agentic Engineering Portfolio](https://github.com/DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0) and are not presented as 34 additional unique capabilities.
+This repository is evolving into a specialist engineering track for the software development lifecycle. Its first two independently developed engineering projects are the AI-Native SDLC Control System (Project 35) and Repository Intelligence & Change Impact Analyzer (Project 36). The earlier 34-project AI/ML catalogue is retained for continuity; those projects overlap substantially with the broader [BARI Technologies AI/ML & Agentic Engineering Portfolio](https://github.com/DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0) and are not presented as 34 additional unique capabilities.
 
 ## Featured engineering track
 
@@ -43,7 +43,7 @@ flowchart TD
 
 </details>
 
-## Engineering domains
+## Project 36 — Repository Intelligence & Change Impact Analyzer\n\nA read-only Python AST analyzer that builds local import graphs, follows transitive dependencies, maps affected tests and flags uncovered impacted modules. It is designed to provide deterministic repository context to Project 35's planning and verification adapters.\n\n[Explore Project 36](projects/36-repository-intelligence-change-impact/) · [Architecture](projects/36-repository-intelligence-change-impact/docs/ARCHITECTURE.md)\n\n## Engineering domains
 
 | Domain | Focus |
 |---|---|
@@ -60,7 +60,7 @@ Requires Python 3.11+.
 ```bash
 python -m pip install -e ".[dev,service,observability]"
 make qa
-python -m ai_native_portfolio.cli ai-native-sdlc
+python -m ai_native_portfolio.cli ai-native-sdlc\npython -m ai_native_portfolio.cli repo-intelligence
 ```
 
 Run Project 35 independently:
