@@ -1,7 +1,7 @@
 from __future__ import annotations
 import argparse, json, tempfile
 from pathlib import Path
-from .sbom import build_sbom, evaluate_policy, read_environment, read_requirements, validate_sbom, sbom_digest
+from .sbom import build_sbom, evaluate_policy, read_environment, read_lockfile, read_requirements, validate_sbom, sbom_digest
 
 def demo() -> dict:
     with tempfile.TemporaryDirectory(prefix="sbom-demo-") as directory:
@@ -23,6 +23,11 @@ def main(argv: list[str] | None = None) -> None:
     environment.add_argument("--name", default="python-runtime-environment")
     environment.add_argument("--version", default="0.0.0")
     environment.add_argument("--output", type=Path, required=True)
+    lockfile = sub.add_parser("lockfile", help="Generate an SBOM from a strict pip-compile-style resolved lockfile")
+    lockfile.add_argument("--lockfile", type=Path, required=True)
+    lockfile.add_argument("--name", required=True)
+    lockfile.add_argument("--version", required=True)
+    lockfile.add_argument("--output", type=Path, required=True)
     check = sub.add_parser("check")
     check.add_argument("--sbom", type=Path, required=True)
     check.add_argument("--allow-unpinned", action="store_true")
@@ -36,6 +41,9 @@ def main(argv: list[str] | None = None) -> None:
     elif args.command == "environment":
         packages = read_environment()
         bom = build_sbom({"name": args.name, "version": args.version}, packages, root_dependencies=False, inventory_mode="installed-python-environment")
+    elif args.command == "lockfile":
+        packages = read_lockfile(args.lockfile)
+        bom = build_sbom({"name": args.name, "version": args.version}, packages, root_dependencies=False, inventory_mode="resolved-lockfile")
     elif args.command == "check":
         bom = json.loads(args.sbom.read_text(encoding="utf-8"))
         result = {"validation": validate_sbom(bom), "policy": evaluate_policy(bom, require_pinned=not args.allow_unpinned, denied_packages=tuple(args.deny_package))}
