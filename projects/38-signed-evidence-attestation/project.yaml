@@ -1,0 +1,11 @@
+id: "38"
+slug: "38-signed-evidence-attestation"
+title: "Signed Evidence Bundle & Release Attestation"
+release: "2.6.0"
+status: "tested-reference-prototype"
+primary_demo: "release-attestation"
+engineering_signal: "artifact digest + test/policy evidence + trusted signer + Ed25519 verification"
+data_classification: "synthetic/reference"
+nda_boundary: "public-safe"
+standalone: true
+root_dependency: false
