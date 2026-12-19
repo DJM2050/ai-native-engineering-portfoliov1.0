@@ -70,6 +70,27 @@ def coverage_percent() -> float | None:
     return float(payload["totals"]["percent_covered"])
 
 
+
+def supply_chain_summary() -> dict | None:
+    reports = ROOT / "reports" / "supply-chain"
+    lock_path = reports / "lockfile-sbom.json"
+    audit_path = reports / "vulnerability-audit.cdx.json"
+    if not lock_path.exists() or not audit_path.exists():
+        return None
+    lock_bom = json.loads(lock_path.read_text(encoding="utf-8"))
+    audit_bom = json.loads(audit_path.read_text(encoding="utf-8"))
+    components = lock_bom.get("components", [])
+    hashes = sum(len(item.get("hashes", [])) for item in components)
+    crypto = next((item.get("version") for item in components if item.get("name", "").lower() == "cryptography"), "not present")
+    return {
+        "lockfile_components": len(components),
+        "lockfile_hashes": hashes,
+        "cryptography_version": crypto,
+        "vulnerabilities": len(audit_bom.get("vulnerabilities", [])),
+        "audit_components": len(audit_bom.get("components", [])),
+        "lockfile_digest": (reports / "lockfile-sbom.sha256").read_text(encoding="utf-8").strip() if (reports / "lockfile-sbom.sha256").exists() else "not recorded",
+    }
+
 payload = {
     "generated_at": datetime.now(timezone.utc).isoformat(),
     "status": "PASS",
@@ -82,6 +103,18 @@ reduction = next(s["value"] for s in qh["signals"] if s["name"] == "query_reduct
 count = test_count()
 cov = coverage_percent()
 cov_text = f"{cov:.0f}%" if cov is not None else "not recorded"
+supply_chain = supply_chain_summary()
+if supply_chain:
+    supply_chain_md = (
+        f"Resolved lockfile SBOM: {supply_chain['lockfile_components']} packages with "
+        f"{supply_chain['lockfile_hashes']} SHA-256 package hashes. "
+        f"Resolved cryptography: {supply_chain['cryptography_version']}. "
+        f"pip-audit findings: {supply_chain['vulnerabilities']} across "
+        f"{supply_chain['audit_components']} installed components. "
+        f"Lockfile SBOM digest: {supply_chain['lockfile_digest']}."
+    )
+else:
+    supply_chain_md = "Resolved lockfile and vulnerability evidence were not present in this local QA run."
 project_count = len(list((ROOT / "projects").glob("[0-9][0-9]-*")))
 release = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
 md = f"""# QA & Demonstration Report
@@ -101,6 +134,12 @@ md = f"""# QA & Demonstration Report
 ## Measured quality-harness result
 
 The local profile-flow demonstration reduced datastore requests from **2 to 1 per operation**, a measured **{reduction:.0f}% reduction** while preserving the same user-visible output. This is a local controlled benchmark only; it is not presented as team-wide or production impact.
+
+## Software supply-chain evidence
+
+{supply_chain_md}
+
+The lockfile SBOM records exact package versions and SHA-256 hashes. The supported parser does not infer parent-child dependency relationships. The vulnerability report is a point-in-time pip-audit result for the installed CI environment, not a guarantee about separately deployed artifacts.
 
 ## QA gates
 
@@ -136,6 +175,6 @@ Public claims remain limited to measured local QA evidence; these BARI Technolog
 """
 (ROOT / "reports" / "QA_REPORT.md").write_text(md, encoding="utf-8")
 
-html = f"""<!doctype html><html><head><meta charset='utf-8'><title>AI-Native Portfolio QA</title><style>body{{font-family:system-ui;max-width:1000px;margin:40px auto;padding:0 20px}}.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}}.card{{border:1px solid #ddd;border-radius:12px;padding:16px}}code{{background:#f4f4f4;padding:2px 4px}}h1{{margin-bottom:6px}}</style></head><body><h1>AI-Native Engineering Portfolio</h1><p>QA status: <strong>PASS</strong></p><p>{count} automated tests · {cov_text} coverage · {len(NAMES)} runnable demos</p><p>Measured demo: profile-flow datastore requests reduced from <strong>2 to 1</strong> ({reduction:.0f}%).</p><div class='grid'>""" + "".join(f"<div class='card'><h3>{n}</h3><p>Runnable demo + automated test coverage.</p></div>" for n in NAMES) + "</div><p><small>Local demonstration metrics are not claims of production-wide impact.</small></p></body></html>"
+html = f"""<!doctype html><html><head><meta charset='utf-8'><title>AI-Native Portfolio QA</title><style>body{{font-family:system-ui;max-width:1000px;margin:40px auto;padding:0 20px}}.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}}.card{{border:1px solid #ddd;border-radius:12px;padding:16px}}code{{background:#f4f4f4;padding:2px 4px}}h1{{margin-bottom:6px}}</style></head><body><h1>AI-Native Engineering Portfolio</h1><p>QA status: <strong>PASS</strong></p><p>{count} automated tests · {cov_text} coverage · {len(NAMES)} runnable demos</p><p>Measured demo: profile-flow datastore requests reduced from <strong>2 to 1</strong> ({reduction:.0f}%).</p><p>Supply-chain evidence: {supply_chain['lockfile_components'] if supply_chain else 'not recorded'} lockfile packages · {supply_chain['lockfile_hashes'] if supply_chain else 'not recorded'} hashes · {supply_chain['vulnerabilities'] if supply_chain else 'not recorded'} advisory findings.</p><div class='grid'>""" + "".join(f"<div class='card'><h3>{n}</h3><p>Runnable demo + automated test coverage.</p></div>" for n in NAMES) + "</div><p><small>Local demonstration metrics are not claims of production-wide impact.</small></p></body></html>"
 (ROOT / "dashboard" / "index.html").write_text(html, encoding="utf-8")
 print("generated reports/demo-results.json, reports/QA_REPORT.md, dashboard/index.html")
