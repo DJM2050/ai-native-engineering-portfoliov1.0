@@ -1,7 +1,7 @@
 from pathlib import Path
 import json, tomllib
 ROOT = Path(__file__).resolve().parents[1]
-REQUIRED = ("README.md","pyproject.toml","project.yaml","Makefile","Dockerfile","SECURITY.md","CONTRIBUTING.md","configs/default.json","examples/requirements.txt","docs/ARCHITECTURE.md","docs/EVALUATION.md","docs/EVIDENCE.md","docs/THREAT_MODEL.md","docs/RUNBOOK.md","src/ai_native_sbom/sbom.py","tests/test_sbom.py",".github/workflows/ci.yml")
+REQUIRED = ("README.md","pyproject.toml","project.yaml","Makefile","Dockerfile","SECURITY.md","CONTRIBUTING.md","configs/default.json","examples/requirements.txt","docs/ARCHITECTURE.md","docs/EVALUATION.md","docs/EVIDENCE.md","docs/THREAT_MODEL.md","docs/RUNBOOK.md","src/ai_native_sbom/sbom.py","src/ai_native_sbom/__main__.py","tests/test_sbom.py","tests/test_cli.py",".github/workflows/ci.yml")
 def main():
     missing = [p for p in REQUIRED if not (ROOT/p).exists()]
     if missing: raise SystemExit(f"PROJECT_VALIDATION=FAIL missing={missing}")
