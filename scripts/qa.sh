@@ -3,9 +3,11 @@ set -euo pipefail
 export PYTHONPATH="${PYTHONPATH:-}:src"
 python -m compileall -q src
 python -m pip install -e . --no-build-isolation >/tmp/bari_portfolio_install.log
+python -m pip install -e projects/40-release-admission-policy --no-build-isolation
 pytest --cov=ai_native_portfolio --cov-report=json:reports/coverage.json -q
 PYTHONPATH="projects/38-signed-evidence-attestation/src:src" python -m pytest -o addopts= -q projects/38-signed-evidence-attestation/tests | tee reports/project-38-tests.txt
 PYTHONPATH="projects/39-sbom-dependency-policy/src:src" python -m pytest -o addopts= -q projects/39-sbom-dependency-policy/tests | tee reports/project-39-tests.txt
+PYTHONPATH="projects/40-release-admission-policy/src:src" python -m pytest -o addopts= -q projects/40-release-admission-policy/tests | tee reports/project-40-tests.txt
 # generate_report executes every registered demo and fails if any demo fails.
 python scripts/generate_report.py
 python scripts/public_safe_scan.py
