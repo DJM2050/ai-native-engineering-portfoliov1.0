@@ -1,3 +1,13 @@
+# v2.10.0 — GitHub SLSA Build Provenance
+
+- Added GitHub Artifact Attestations to the main-branch release-wheel workflow using `actions/attest@v4`.
+- Generated SLSA v1 build provenance for the built Python wheel using GitHub OIDC and Sigstore-backed signing.
+- Added a blocking `gh attestation verify` step scoped to this repository and the exact `.github/workflows/ci.yml` signer workflow.
+- Verified the attestation certificate, SLSA predicate type and subject SHA-256 digest against the actual built wheel; the transparency-log timestamp was present in the verified result.
+- Persisted the GitHub provenance verification JSON in the `qa-evidence` artifact and included the result in the generated QA report.
+- Attestation generation is limited to pushes to `main`; pull-request CI still runs dependency, artifact-hash and vulnerability checks without creating release provenance.
+- This establishes build provenance and workflow identity for the wheel. It does not prove the source is vulnerability-free, replace code review, or authorize deployment.
+
 # v2.9.0 — Downloaded Artifact Integrity Verification
 
 - Extended Project 39 with a strict verifier for downloaded Python wheels and source distributions.
