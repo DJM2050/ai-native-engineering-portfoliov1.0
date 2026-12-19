@@ -1,0 +1,11 @@
+id: "36"
+slug: "36-repository-intelligence-change-impact"
+title: "Repository Intelligence & Change Impact Analyzer"
+release: "2.4.0"
+status: "tested-reference-prototype"
+primary_demo: "repo-intelligence"
+engineering_signal: "Python AST import graph → transitive impact analysis → affected test mapping"
+data_classification: "source-code-read-only"
+nda_boundary: "public-safe"
+standalone: true
+root_dependency: false
