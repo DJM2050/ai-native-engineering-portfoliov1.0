@@ -22,6 +22,13 @@ ai-native-sbom lockfile --lockfile requirements.lock --name sample-app --version
 ai-native-sbom check --sbom dist/lockfile-sbom.cdx.json
 ```
 
+Download and verify resolved distribution artifacts:
+
+```bash
+pip download --require-hashes --no-deps -r requirements.lock --dest dist/packages
+ai-native-sbom verify-artifacts --lockfile requirements.lock --artifacts-dir dist/packages --output dist/artifact-verification.json
+```
+
 Inventory the active Python environment:
 
 ```bash
@@ -36,4 +43,11 @@ pip-audit -r requirements.lock --format cyclonedx-json --output dist/lockfile-au
 pip-audit --skip-editable --format cyclonedx-json --output dist/environment-audit.cdx.json
 ```
 
-Review both audit reports and all policy violations before release. Include the SBOM digest as a material in the Project 38 signed attestation. A passing scan is point-in-time evidence, not a guarantee about separately deployed artifacts. This tool does not download packages, verify hashes against package bytes, infer dependency ancestry or determine license compliance.
+Verify GitHub SLSA provenance after GitHub CLI verification:
+
+```bash
+gh attestation verify dist/sample.whl --repo OWNER/REPO --signer-workflow github.com/OWNER/REPO/.github/workflows/ci.yml --source-ref refs/heads/main --cert-oidc-issuer https://token.actions.githubusercontent.com --deny-self-hosted-runners --format json > dist/attestation-verified.json
+ai-native-sbom verify-provenance --attestation-json dist/attestation-verified.json --artifact dist/sample.whl --policy configs/github-attestation-policy.json --source-commit GIT_COMMIT_SHA --output dist/provenance-policy.json
+```
+
+The provenance policy command consumes output from a successful GitHub CLI verification; it does not verify signatures itself. It validates certificate identity, source commit, SLSA predicate, wheel digest and verified Rekor timestamp. Review the JSON report and both vulnerability scans before release. None of these controls authorizes deployment or establishes license compliance.
