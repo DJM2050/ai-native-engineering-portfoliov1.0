@@ -63,7 +63,7 @@ Creates Ed25519-signed evidence envelopes binding a candidate SHA-256 digest to 
 
 ## Project 39 — SBOM Generator & Dependency Policy Gate
 
-Generates CycloneDX 1.5 inventories from Python project metadata or requirements inputs, validates dependency references and enforces exact-version pinning and deny-list policies. Its SBOM digest can be included as a signed material in Project 38. It inventories declared dependencies only; it does not resolve transitive packages, scan CVEs or infer license compliance.
+Generates CycloneDX 1.5 SBOMs from declared dependencies, strict pip-compile-style resolved lockfiles, and installed Python environments. Lockfile mode preserves exact package versions, SHA-256 artifact hashes and environment markers; it does not invent parent-child dependency edges. Root CI also runs pip-audit as a blocking advisory gate. The SBOM digest can be included as a signed material in Project 38. License compliance is not inferred.
 
 [Explore Project 39](projects/39-sbom-dependency-policy/) · [Architecture](projects/39-sbom-dependency-policy/docs/ARCHITECTURE.md)
 
