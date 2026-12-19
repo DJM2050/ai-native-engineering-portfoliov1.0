@@ -70,3 +70,33 @@ def test_pyproject_reader_includes_base_and_optional_dependencies(tmp_path):
     root, dependencies = read_pyproject(path)
     assert root == {"name": "demo_app", "version": "1.2.0"}
     assert {item["name"] for item in dependencies} == {"requests", "pytest"}
+
+def test_installed_environment_inventory_does_not_assert_dependency_edges(monkeypatch):
+    from ai_native_sbom.sbom import build_sbom, read_environment
+    class FakeDistribution:
+        def __init__(self, name, version, license_value=None):
+            self.metadata = {"Name": name}
+            if license_value:
+                self.metadata["License"] = license_value
+            self.version = version
+    monkeypatch.setattr("ai_native_sbom.sbom.metadata.distributions", lambda: [
+        FakeDistribution("Example_Pkg", "1.2.3", "Apache-2.0"),
+        FakeDistribution("Other-Lib", "4.5.6"),
+    ])
+    inventory = read_environment()
+    assert [item["name"] for item in inventory] == ["example-pkg", "other-lib"]
+    bom = build_sbom({"name": "runtime", "version": "1"}, inventory, root_dependencies=False, inventory_mode="installed-python-environment")
+    assert bom["dependencies"][0]["dependsOn"] == []
+    assert bom["metadata"]["properties"][1]["value"] == "not-asserted"
+    example = next(item for item in bom["components"] if item["name"] == "example-pkg")
+    assert {"name": "license:declared-metadata", "value": "Apache-2.0"} in example["properties"]
+
+def test_environment_inventory_rejects_multiple_installed_versions(monkeypatch):
+    from ai_native_sbom.sbom import SBOMError, read_environment
+    class FakeDistribution:
+        def __init__(self, version):
+            self.metadata = {"Name": "duplicate_pkg"}
+            self.version = version
+    monkeypatch.setattr("ai_native_sbom.sbom.metadata.distributions", lambda: [FakeDistribution("1.0"), FakeDistribution("2.0")])
+    with pytest.raises(SBOMError, match="Multiple installed versions"):
+        read_environment()
