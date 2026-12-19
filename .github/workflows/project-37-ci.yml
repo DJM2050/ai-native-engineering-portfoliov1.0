@@ -1,0 +1,29 @@
+name: project-37-agent-workspace-guard-ci
+
+on:
+  push:
+    paths:
+      - "projects/37-agent-workspace-guard/**"
+      - ".github/workflows/project-37-ci.yml"
+  pull_request:
+    paths:
+      - "projects/37-agent-workspace-guard/**"
+      - ".github/workflows/project-37-ci.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  standalone:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: projects/37-agent-workspace-guard
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --upgrade pip
+      - run: pip install -e ".[test]"
+      - run: make qa
