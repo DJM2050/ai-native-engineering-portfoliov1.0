@@ -102,15 +102,34 @@ class RepositoryAnalyzer:
             raise ValueError(f"Repository root is not a directory: {self.root}")
 
     @staticmethod
+    def _scope_prefix(relative: Path) -> str:
+        if len(relative.parts) >= 2 and relative.parts[0] == "projects":
+            return "project_" + relative.parts[1].replace("-", "_")
+        return ""
+
+    @staticmethod
     def _module_name(relative: Path) -> str:
         parts = list(relative.with_suffix("").parts)
+        scope = ""
+        if len(parts) >= 3 and parts[0] == "projects":
+            scope = "project_" + parts[1].replace("-", "_")
+            parts = parts[2:]
+            if parts and parts[0] == "src":
+                parts = parts[1:]
         if parts and parts[-1] == "__init__":
             parts.pop()
-        return ".".join(parts)
+        module = ".".join(parts)
+        return f"{scope}.{module}" if scope and module else scope or module
 
     @staticmethod
     def _local_imports(tree: ast.AST, module: str, relative: Path, known: set[str]) -> tuple[str, ...]:
         found: set[str] = set()
+        scope = RepositoryAnalyzer._scope_prefix(relative)
+
+        def scoped(candidate: str) -> str:
+            if scope and (candidate == "ai_native_portfolio" or candidate.startswith("ai_native_portfolio.")):
+                return f"{scope}.{candidate}"
+            return candidate
         if relative.name == "__init__.py":
             package_parts = module.split(".") if module else []
         else:
@@ -127,7 +146,7 @@ class RepositoryAnalyzer:
         for node in ast.walk(tree):
             if isinstance(node, ast.Import):
                 for alias in node.names:
-                    add_candidate(alias.name)
+                    add_candidate(scoped(alias.name))
             elif isinstance(node, ast.ImportFrom):
                 if node.level:
                     keep = max(0, len(package_parts) - (node.level - 1))
@@ -138,6 +157,7 @@ class RepositoryAnalyzer:
                 else:
                     base = node.module or ""
                 if base:
+                    base = scoped(base)
                     add_candidate(base)
                     for alias in node.names:
                         if alias.name != "*":
