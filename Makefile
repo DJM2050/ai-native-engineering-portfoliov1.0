@@ -1,4 +1,4 @@
-.PHONY: test qa demo report production-readiness
+.PHONY: test qa demo report production-readiness ai-native-sdlc
 
 DEMOS := quality-harness code-review-sentinel self-healing eval-lab context-memory finops-router control-plane secure-tool-gateway incident-copilot legacy-refactor bari-agentic-os process-mining workforce-control-tower data-ai-marketplace sovereign-factory financial-ops-os virtual-office-os harness-engineering advanced-rag fine-tuning ml-drift mlops-registry multimodal-rag inference-optimizer synthetic-privacy redteam-lab long-horizon-agent research-agent time-series-ml distillation-lab reward-optimization autonomous-ml-engineer production-model-gateway production-rag production-readiness
 
