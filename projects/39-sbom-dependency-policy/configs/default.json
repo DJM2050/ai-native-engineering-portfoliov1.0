@@ -1,9 +1,10 @@
 {
   "project_id": "39",
-  "release": "2.8.0",
+  "release": "2.9.0",
   "sbom_format": "CycloneDX",
   "sbom_spec_version": "1.5",
   "require_exact_pins": true,
+  "require_sha256_for_artifact_verification": true,
   "deny_packages": [],
   "vulnerability_database": null,
   "license_metadata": "not-inferred"
