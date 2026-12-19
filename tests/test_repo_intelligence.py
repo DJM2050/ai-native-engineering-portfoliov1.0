@@ -79,6 +79,6 @@ def test_absolute_paths_are_rejected(tmp_path):
 def test_root_cli_exposes_repository_intelligence_demo():
     from ai_native_portfolio.cli import demo
     result = demo("repo-intelligence")
-    assert result["changed_modules"] == ["service"]
-    assert result["affected_tests"] == ["tests.test_api"]
-    assert result["uncovered_modules"] == []
+    assert result["changed_modules"] == ("service",)
+    assert result["affected_tests"] == ("tests.test_api",)
+    assert result["uncovered_modules"] == ()
