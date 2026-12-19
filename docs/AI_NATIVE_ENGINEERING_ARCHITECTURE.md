@@ -34,9 +34,13 @@ flowchart LR
   L --> D[Downloaded distributions]
   D --> VFY[Project 39 artifact hash verifier]
   H --> VFY
+  L --> D[Downloaded distributions]
+  D --> VFY[Project 39 artifact hash verifier]
+  H --> VFY
   E[Installed CI environment] --> I[Environment inventory]
   I --> A[pip-audit advisory scan]
   S --> V[SBOM validation and policy]
+  VFY --> G[Artifact integrity gate]
   VFY --> R[Artifact integrity gate]
   V --> X[Canonical SBOM digest]
   A --> R[CI security gate]
