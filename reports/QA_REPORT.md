@@ -2,7 +2,7 @@
 
 **Release:** v2.8.0
 
-**Status:** PASS — [root GitHub Actions run 50530290960](https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/actions/runs/50530290960)
+**Status:** PASS — [root GitHub Actions run 50530574323](https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/actions/runs/50530574323)
 
 **Portfolio projects:** 39
 
@@ -43,12 +43,13 @@ The root CI run resolves the selected project extras into a hash-locked pip-comp
 | Resolved lockfile packages | 45 |
 | SHA-256 package hashes retained | 1,101 |
 | Installed environment components | 73 |
-| pip-audit advisory findings | 0 |
+| Lockfile pip-audit findings | 0 across 44 locked packages |
+| Environment pip-audit findings | 0 across 71 installed components |
 | Resolved cryptography | 50.0.2 |
 
-Lockfile SBOM SHA-256: `940c54360134950b95c32345a04a8ffaec0afa82271ea49c1066b04bbc84c611`.
+Lockfile SBOM SHA-256: `f262d4c6be59b5f758f4dc58c7a3ae2c46f009abebe8fbe96038169cf6620433`.
 
-The lockfile parser preserves exact package versions, environment markers and SHA-256 hashes. It does not infer parent-child dependency edges that are not encoded by the supported lockfile format. The pip-audit result is a point-in-time scan of the installed CI environment; it is not a guarantee about separately deployed artifacts or future dependency resolutions.
+The lockfile parser preserves exact package versions, environment markers and SHA-256 hashes. It does not infer parent-child dependency edges that are not encoded by the supported lockfile format. Both pip-audit reports are point-in-time scans of the resolved lockfile and installed CI environment; they are not guarantees about separately deployed artifacts or future dependency resolutions.
 
 ## Integrated Project 35–39 demonstration
 
