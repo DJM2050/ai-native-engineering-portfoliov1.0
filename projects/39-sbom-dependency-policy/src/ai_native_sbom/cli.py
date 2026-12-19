@@ -2,6 +2,7 @@ from __future__ import annotations
 import argparse, json, tempfile
 from pathlib import Path
 from .sbom import build_sbom, evaluate_policy, read_environment, read_lockfile, read_requirements, validate_sbom, sbom_digest, verify_artifacts
+from .provenance import load_policy, verify_github_attestation
 
 def demo() -> dict:
     with tempfile.TemporaryDirectory(prefix="sbom-demo-") as directory:
@@ -32,6 +33,12 @@ def main(argv: list[str] | None = None) -> None:
     verify.add_argument("--lockfile", type=Path, required=True)
     verify.add_argument("--artifacts-dir", type=Path, required=True)
     verify.add_argument("--output", type=Path, required=True)
+    provenance = sub.add_parser("verify-provenance", help="Apply repository and SLSA policy to verified GitHub CLI attestation JSON")
+    provenance.add_argument("--attestation-json", type=Path, required=True)
+    provenance.add_argument("--artifact", type=Path, required=True)
+    provenance.add_argument("--policy", type=Path, required=True)
+    provenance.add_argument("--source-commit", required=True)
+    provenance.add_argument("--output", type=Path, required=True)
     check = sub.add_parser("check")
     check.add_argument("--sbom", type=Path, required=True)
     check.add_argument("--allow-unpinned", action="store_true")
@@ -53,6 +60,20 @@ def main(argv: list[str] | None = None) -> None:
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
         print(json.dumps({key: value for key, value in result.items() if key not in ("verified_artifacts", "unmatched_artifacts")}, indent=2))
+        if not result["passed"]:
+            raise SystemExit(1)
+        return
+    elif args.command == "verify-provenance":
+        attestation_results = json.loads(args.attestation_json.read_text(encoding="utf-8"))
+        result = verify_github_attestation(
+            attestation_results,
+            args.artifact,
+            load_policy(args.policy),
+            source_commit=args.source_commit,
+        )
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        print(json.dumps({key: value for key, value in result.items() if key not in ("verified", "rejected")}, indent=2))
         if not result["passed"]:
             raise SystemExit(1)
         return
