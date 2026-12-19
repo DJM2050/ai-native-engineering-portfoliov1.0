@@ -1,3 +1,14 @@
+# v2.7.0 — SBOM Generator & Dependency Policy Gate
+
+- Added Project 39: CycloneDX 1.5 SBOM generation from Python project metadata and requirements inputs.
+- Added package-name normalization, dependency constraint capture, duplicate conflict detection and deterministic SBOM identity.
+- Added exact-version pinning and package deny-list policy checks with explicit unpinned dependency findings.
+- Added SBOM structure validation and canonical SHA-256 digest output.
+- Integrated SBOM policy validation and SBOM digest into the Project 35–39 demonstration chain; Project 38 signs the SBOM digest as a material.
+- Added standalone package, CLI, tests, threat model, evaluation, runbook and CI.
+- Expanded the repository to 39 project packages and 40 runnable demos.
+- Scope boundary: declared dependency inventory only; no transitive resolution, vulnerability database, license compliance determination or package execution.
+
 # v2.6.0 — Signed Evidence Bundle & Release Attestation
 
 - Added Project 38: Ed25519-signed evidence bundles and release attestations.
