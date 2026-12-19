@@ -1,0 +1,11 @@
+id: "39"
+slug: "39-sbom-dependency-policy"
+title: "SBOM Generator & Dependency Policy Gate"
+release: "2.7.0"
+status: "tested-reference-prototype"
+primary_demo: "sbom-policy"
+engineering_signal: "dependency inventory → CycloneDX SBOM → pinning policy → release evidence"
+data_classification: "synthetic/reference"
+nda_boundary: "public-safe"
+standalone: true
+root_dependency: false
