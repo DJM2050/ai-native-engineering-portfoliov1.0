@@ -1,5 +1,6 @@
 from __future__ import annotations
 import hashlib, json, re, tomllib, uuid
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -42,16 +43,18 @@ def read_pyproject(path: str | Path) -> tuple[dict[str, str], list[dict[str, Any
 def _purl(name: str, version: str | None) -> str:
     return f"pkg:pypi/{name}" + (f"@{version}" if version else "")
 
-def build_sbom(root: dict[str, str], dependencies: list[dict[str, Any]], *, timestamp: str = "2026-12-19T00:00:00Z") -> dict[str, Any]:
+def build_sbom(root: dict[str, str], dependencies: list[dict[str, Any]], *, timestamp: str | None = None) -> dict[str, Any]:
     normalized = sorted(dependencies, key=lambda item: (item["name"], item.get("version") or "", item.get("constraint", "")))
-    seen: set[str] = set()
+    by_name: dict[str, dict[str, Any]] = {}
+    for item in normalized:
+        prior = by_name.get(item["name"])
+        if prior is not None and (prior.get("version") != item.get("version") or prior.get("constraint") != item.get("constraint")):
+            raise SBOMError(f"Conflicting dependency declarations for {item['name']}")
+        by_name[item["name"]] = item
     components = []
     refs = []
-    for item in normalized:
-        name, version = item["name"], item.get("version")
-        if name in seen:
-            continue
-        seen.add(name)
+    for name, item in sorted(by_name.items()):
+        version = item.get("version")
         ref = _purl(name, version)
         component = {"type": "library", "name": name, "bom-ref": ref, "purl": ref,
                      "properties": [{"name": "dependency:constraint", "value": item.get("constraint", "unspecified")}]}
@@ -59,15 +62,17 @@ def build_sbom(root: dict[str, str], dependencies: list[dict[str, Any]], *, time
             component["version"] = version
         components.append(component)
         refs.append(ref)
-    root_ref = _purl(root["name"].lower().replace("_", "-"), root.get("version"))
+    root_name = re.sub(r"[-_.]+", "-", root["name"]).lower()
+    root_ref = _purl(root_name, root.get("version"))
     identity = json.dumps({"root": root_ref, "components": refs}, sort_keys=True, separators=(",", ":"))
     serial = "urn:uuid:" + str(uuid.uuid5(SERIAL_NAMESPACE, identity))
+    generated_at = timestamp or datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
     return {
         "bomFormat": "CycloneDX",
         "specVersion": CYCLONEDX_VERSION,
         "serialNumber": serial,
         "version": 1,
-        "metadata": {"timestamp": timestamp, "component": {"type": "application", "name": root["name"], "version": root.get("version", "0.0.0"), "bom-ref": root_ref, "purl": root_ref}},
+        "metadata": {"timestamp": generated_at, "component": {"type": "application", "name": root["name"], "version": root.get("version", "0.0.0"), "bom-ref": root_ref, "purl": root_ref}},
         "components": components,
         "dependencies": [{"ref": root_ref, "dependsOn": refs}] + [{"ref": ref, "dependsOn": []} for ref in refs],
     }
