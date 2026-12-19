@@ -112,7 +112,7 @@ def supply_chain_summary() -> dict | None:
         "environment_audit_components": len(audit_bom.get("components", [])),
         "lockfile_vulnerabilities": len(lock_audit_bom.get("vulnerabilities", [])),
         "lockfile_audit_components": len(lock_audit_bom.get("components", [])),
-        "lockfile_digest": (reports / "lockfile-sbom.sha256").read_text(encoding="utf-8").strip() if (reports / "lockfile-sbom.sha256").exists() else "not recorded",
+        "lockfile_digest": (reports / "lockfile-sbom.sha256").read_text(encoding="utf-8").strip().split("=", 1)[-1] if (reports / "lockfile-sbom.sha256").exists() else "not recorded",
         "artifacts_examined": artifact_verification.get("artifacts_examined", 0),
         "artifacts_verified": artifact_verification.get("artifacts_verified", 0),
         "unmatched_artifacts": len(artifact_verification.get("unmatched_artifacts", [])),
