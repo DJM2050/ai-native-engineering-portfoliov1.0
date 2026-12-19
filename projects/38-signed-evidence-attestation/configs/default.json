@@ -1,0 +1,11 @@
+{
+  "project_id": "38",
+  "slug": "38-signed-evidence-attestation",
+  "release": "2.6.0",
+  "signature_algorithm": "Ed25519",
+  "digest_algorithm": "SHA-256",
+  "trust_mode": "explicit-trusted-key-registry",
+  "required_evidence": ["test_results", "policy_checks"],
+  "automatic_deployment": false,
+  "private_key_persistence": false
+}
