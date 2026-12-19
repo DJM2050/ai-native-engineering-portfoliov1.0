@@ -1,3 +1,15 @@
+# v2.8.0 — Resolved SBOMs & Enforced Supply-Chain Security
+
+- Extended Project 39 with a strict pip-compile-style resolved-lockfile parser.
+- Preserved exact package versions, optional environment markers and SHA-256 distribution hashes in CycloneDX 1.5 component records.
+- Added lockfile CLI generation and fail-closed handling for unsupported directives, non-exact pins, malformed hashes and unsupported hash algorithms.
+- Added installed Python environment inventory with explicit unknown dependency ancestry and package license metadata only when supplied by distribution metadata.
+- Updated root CI to resolve selected project extras with pip-compile, publish the lockfile and both SBOMs, and run pip-audit as a blocking PyPI Advisory Database gate.
+- Remediated four cryptography advisories by raising the dependency floor to cryptography 50.0.0; CI resolved 50.0.2 and the verified advisory report contains zero findings.
+- Added security remediation record and supply-chain evidence to the QA report/dashboard.
+- Project 39 standalone suite expanded to 19 tests; root portfolio remains 39 projects and 40 runnable demos.
+- Scope boundary: the supported lockfile parser does not infer complete parent-child dependency edges; zero findings apply to the scanned CI environment at scan time, not every deployed artifact.
+
 # v2.7.0 — SBOM Generator & Dependency Policy Gate
 
 - Added Project 39: CycloneDX 1.5 SBOM generation from Python project metadata and requirements inputs.
