@@ -7,6 +7,8 @@
 - Emits machine-readable ALLOW/BLOCK decision, per-control results and blockers.
 - Explicitly never deploys, merges, publishes or executes candidate code; the approval record is intended for a separately protected deployment controller.
 - Added standalone package, CLI, examples, architecture, threat model, evaluation, runbook, evidence record and CI.
+- Added **33 Project 40 tests** covering authorization, denial paths, malformed evidence and CLI behavior.
+- Root QA now executes Project 40 tests and validates both ALLOW and BLOCK examples.
 - Expanded portfolio to **40 projects** and **41 runnable demos**.
 
 # v2.11.0 — Reusable SLSA Provenance Policy Gate
