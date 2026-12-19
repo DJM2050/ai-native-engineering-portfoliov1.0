@@ -1,7 +1,7 @@
 # Repository Status — Active Specialist Engineering Portfolio
 
 **Status:** Active development  
-**Release:** 2.3.0  
+**Release:** 2.4.0  
 **Specialization:** AI-native software engineering and autonomous SDLC
 
 ## Portfolio role
@@ -19,7 +19,7 @@ The prior 34-project AI/ML catalogue is preserved as historical continuity and r
 
 ## Current differentiated work
 
-Project 35, **AI-Native SDLC Control System**, establishes a deterministic reference pipeline with typed test/review/verification evidence, fail-closed promotion, artifact fingerprinting and explicit human release approval. It does not execute generated code, merge branches or deploy.
+Project 35, **AI-Native SDLC Control System**, establishes a deterministic reference pipeline with typed test/review/verification evidence, fail-closed promotion, artifact fingerprinting and explicit human release approval. Project 36, **Repository Intelligence & Change Impact Analyzer**, builds Python import graphs and infers transitive code/test impact without executing or modifying source. Both are tested reference prototypes, not production autonomous systems.
 
 ## Change policy
 
