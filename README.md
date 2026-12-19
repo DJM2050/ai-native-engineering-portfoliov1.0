@@ -8,7 +8,7 @@
 
 **An engineering portfolio focused on AI-native software delivery, autonomous development workflows, agent governance, quality engineering and verifiable release controls.**
 
-This repository is evolving into a specialist engineering track for the software development lifecycle. Its four independently developed engineering projects now cover SDLC control (Project 35), repository intelligence (Project 36), bounded agent workspaces (Project 37) and signed release evidence (Project 38) and software supply-chain inventory/policy (Project 39). The earlier 34-project AI/ML catalogue is retained for continuity; those projects overlap substantially with the broader [BARI Technologies AI/ML & Agentic Engineering Portfolio](https://github.com/DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0) and are not presented as 34 additional unique capabilities.
+This repository is evolving into a specialist engineering track for the software development lifecycle. Its five independently developed engineering projects now cover SDLC control (Project 35), repository intelligence (Project 36), bounded agent workspaces (Project 37), signed release evidence (Project 38) and software supply-chain inventory and dependency policy (Project 39). The earlier 34-project AI/ML catalogue is retained for continuity; those projects overlap substantially with the broader [BARI Technologies AI/ML & Agentic Engineering Portfolio](https://github.com/DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0) and are not presented as 34 additional unique capabilities.
 
 ## Featured engineering track
 
