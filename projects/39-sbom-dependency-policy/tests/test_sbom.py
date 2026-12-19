@@ -203,3 +203,38 @@ def test_lockfile_rejects_unsupported_directives_and_missing_hash_parent(tmp_pat
     path.write_text("--hash=sha256:" + "a" * 64 + "\n", encoding="utf-8")
     with pytest.raises(SBOMError, match="Hash without"):
         read_lockfile(path)
+
+def test_downloaded_artifact_hashes_are_verified_against_lockfile(tmp_path):
+    import hashlib
+    from ai_native_sbom.sbom import verify_artifacts
+    payload = b"synthetic wheel bytes"
+    digest = hashlib.sha256(payload).hexdigest()
+    lockfile = tmp_path / "requirements.lock"
+    lockfile.write_text(f"sample==1.0.0 --hash=sha256:{digest}\\n", encoding="utf-8")
+    artifacts = tmp_path / "downloads"
+    artifacts.mkdir()
+    (artifacts / "sample-1.0.0-py3-none-any.whl").write_bytes(payload)
+    result = verify_artifacts(lockfile, artifacts)
+    assert result["passed"] is True
+    assert result["artifacts_verified"] == 1
+    assert result["verified_artifacts"][0]["matched_packages"] == ["sample"]
+
+def test_downloaded_artifact_with_unlisted_hash_fails(tmp_path):
+    from ai_native_sbom.sbom import verify_artifacts
+    lockfile = tmp_path / "requirements.lock"
+    lockfile.write_text("sample==1.0.0 --hash=sha256:" + "a" * 64 + "\\n", encoding="utf-8")
+    artifacts = tmp_path / "downloads"
+    artifacts.mkdir()
+    (artifacts / "sample-1.0.0.whl").write_bytes(b"tampered bytes")
+    result = verify_artifacts(lockfile, artifacts)
+    assert result["passed"] is False
+    assert len(result["unmatched_artifacts"]) == 1
+
+def test_artifact_verification_requires_hashes_for_every_lock_entry(tmp_path):
+    from ai_native_sbom.sbom import SBOMError, verify_artifacts
+    lockfile = tmp_path / "requirements.lock"
+    lockfile.write_text("sample==1.0.0\\n", encoding="utf-8")
+    artifacts = tmp_path / "downloads"
+    artifacts.mkdir()
+    with pytest.raises(SBOMError, match="missing SHA-256 hashes"):
+        verify_artifacts(lockfile, artifacts)
