@@ -49,6 +49,7 @@ NAMES = [
     "ai-native-sdlc",
     "repo-intelligence",
     "agent-workspace",
+    "release-attestation",
 ]
 
 
