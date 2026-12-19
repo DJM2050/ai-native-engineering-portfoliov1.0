@@ -1,4 +1,4 @@
-# Project Index — v2.5.0 AI-Native Engineering Specialization
+# Project Index — v2.6.0 AI-Native Engineering Specialization
 
 All links below are repository-relative so they remain valid if the repository is renamed or forked.
 
@@ -41,3 +41,4 @@ All links below are repository-relative so they remain valid if the repository i
 | 35 | [AI-Native SDLC Control System](projects/35-ai-native-sdlc-control-system/) | change contract, typed quality gates, independent review, acceptance verification and human release authorization | **TESTED REFERENCE PROTOTYPE** |
 | 36 | [Repository Intelligence & Change Impact Analyzer](projects/36-repository-intelligence-change-impact/) | Python AST dependency graph, transitive change-impact analysis, affected tests and uncovered modules | **TESTED REFERENCE PROTOTYPE** |
 | 37 | [Agent Workspace Guard & Change Staging](projects/37-agent-workspace-guard/) | bounded file staging, path/secret/symlink policy, resource budgets, SHA-256 integrity and test-evidence gate | **TESTED REFERENCE PROTOTYPE** |
+| 38 | [Signed Evidence Bundle & Release Attestation](projects/38-signed-evidence-attestation/) | Ed25519 signature, SHA-256 artifact digest, signed test/policy evidence and trusted-key verification | **TESTED REFERENCE PROTOTYPE** |
