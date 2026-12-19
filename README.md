@@ -2,13 +2,13 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/AI--Native%20Engineering-Active-0F766E?style=for-the-badge" alt="Active AI-native engineering portfolio" />
-  <img src="https://img.shields.io/badge/Release-2.6.0-1D4ED8?style=for-the-badge" alt="Release 2.6.0" />
-  <img src="https://img.shields.io/badge/Projects-38-334155?style=for-the-badge" alt="38 project packages" />
+  <img src="https://img.shields.io/badge/Release-2.7.0-1D4ED8?style=for-the-badge" alt="Release 2.6.0" />
+  <img src="https://img.shields.io/badge/Projects-39-334155?style=for-the-badge" alt="38 project packages" />
 </p>
 
 **An engineering portfolio focused on AI-native software delivery, autonomous development workflows, agent governance, quality engineering and verifiable release controls.**
 
-This repository is evolving into a specialist engineering track for the software development lifecycle. Its four independently developed engineering projects now cover SDLC control (Project 35), repository intelligence (Project 36), bounded agent workspaces (Project 37) and signed release evidence (Project 38). The earlier 34-project AI/ML catalogue is retained for continuity; those projects overlap substantially with the broader [BARI Technologies AI/ML & Agentic Engineering Portfolio](https://github.com/DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0) and are not presented as 34 additional unique capabilities.
+This repository is evolving into a specialist engineering track for the software development lifecycle. Its four independently developed engineering projects now cover SDLC control (Project 35), repository intelligence (Project 36), bounded agent workspaces (Project 37) and signed release evidence (Project 38) and software supply-chain inventory/policy (Project 39). The earlier 34-project AI/ML catalogue is retained for continuity; those projects overlap substantially with the broader [BARI Technologies AI/ML & Agentic Engineering Portfolio](https://github.com/DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0) and are not presented as 34 additional unique capabilities.
 
 ## Featured engineering track
 
@@ -61,6 +61,12 @@ Creates Ed25519-signed evidence envelopes binding a candidate SHA-256 digest to 
 
 [Explore Project 38](projects/38-signed-evidence-attestation/) · [Architecture](projects/38-signed-evidence-attestation/docs/ARCHITECTURE.md)
 
+## Project 39 — SBOM Generator & Dependency Policy Gate
+
+Generates CycloneDX 1.5 inventories from Python project metadata or requirements inputs, validates dependency references and enforces exact-version pinning and deny-list policies. Its SBOM digest can be included as a signed material in Project 38. It inventories declared dependencies only; it does not resolve transitive packages, scan CVEs or infer license compliance.
+
+[Explore Project 39](projects/39-sbom-dependency-policy/) · [Architecture](projects/39-sbom-dependency-policy/docs/ARCHITECTURE.md)
+
 ## Engineering domains
 
 | Domain | Focus |
@@ -82,6 +88,7 @@ python -m ai_native_portfolio.cli ai-native-sdlc
 python -m ai_native_portfolio.cli repo-intelligence
 python -m ai_native_portfolio.cli agent-workspace
 python -m ai_native_portfolio.cli release-attestation
+python -m ai_native_portfolio.cli sbom-policy
 ```
 
 Run Project 35 independently:
