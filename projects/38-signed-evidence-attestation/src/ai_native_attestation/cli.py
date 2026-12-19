@@ -72,7 +72,7 @@ def main(argv: list[str] | None = None) -> None:
             private_key_pem=_read_private_key(args.private_key),
         )
         args.output.parent.mkdir(parents=True, exist_ok=True)
-        args.output.write_text(json.dumps(envelope, indent=2, sort_keys=True) + "\\n", encoding="utf-8")
+        args.output.write_text(json.dumps(envelope, indent=2, sort_keys=True) + "\n", encoding="utf-8")
         print(json.dumps({"signed": True, "output": str(args.output), "key_id": envelope["signer"]["key_id"]}))
         return
     if args.command == "verify":
