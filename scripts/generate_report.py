@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import ast
 import json
+import os
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -124,6 +125,12 @@ cov_text = f"{cov:.0f}%" if cov is not None else "not recorded"
 project38_tests = project_test_count("38-signed-evidence-attestation")
 project39_tests = project_test_count("39-sbom-dependency-policy")
 supply_chain = supply_chain_summary()
+run_id = os.getenv("GITHUB_RUN_ID")
+repository = os.getenv("GITHUB_REPOSITORY", "DJM2050/ai-native-engineering-portfoliov1.0")
+server_url = os.getenv("GITHUB_SERVER_URL", "https://github.com").rstrip("/")
+run_url = f"{server_url}/{repository}/actions/runs/{run_id}" if run_id else None
+status_md = f"**Status:** PASS — [GitHub Actions run {run_id}]({run_url})" if run_url else "**Status:** PASS (local QA run)"
+status_html = f"<p>QA status: <strong>PASS</strong> · <a href='{run_url}'>GitHub Actions run {run_id}</a></p>" if run_url else "<p>QA status: <strong>PASS</strong> (local run)</p>"
 if supply_chain:
     supply_chain_md = (
         f"Resolved lockfile SBOM: {supply_chain['lockfile_components']} packages with "
@@ -148,7 +155,7 @@ md = f"""# QA & Demonstration Report
 
 **Release:** v{release}
 
-**Status:** PASS
+{status_md}
 
 **Portfolio projects:** {project_count}
 
@@ -208,6 +215,6 @@ Public claims remain limited to measured local QA evidence; these BARI Technolog
 """
 (ROOT / "reports" / "QA_REPORT.md").write_text(md, encoding="utf-8")
 
-html = f"""<!doctype html><html><head><meta charset='utf-8'><title>AI-Native Portfolio QA</title><style>body{{font-family:system-ui;max-width:1000px;margin:40px auto;padding:0 20px}}.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}}.card{{border:1px solid #ddd;border-radius:12px;padding:16px}}code{{background:#f4f4f4;padding:2px 4px}}h1{{margin-bottom:6px}}</style></head><body><h1>AI-Native Engineering Portfolio</h1><p>QA status: <strong>PASS</strong></p><p>{count} automated tests · {cov_text} coverage · {len(NAMES)} runnable demos</p><p>Measured demo: profile-flow datastore requests reduced from <strong>2 to 1</strong> ({reduction:.0f}%).</p><p>Supply-chain evidence: {supply_chain['lockfile_components'] if supply_chain else 'not recorded'} lockfile packages · {supply_chain['lockfile_hashes'] if supply_chain else 'not recorded'} hashes · {supply_chain['artifacts_verified'] if supply_chain else 'not recorded'}/{supply_chain['artifacts_examined'] if supply_chain else 'not recorded'} downloaded artifacts verified · {supply_chain['lockfile_vulnerabilities'] if supply_chain else 'not recorded'} lockfile findings / {supply_chain['environment_vulnerabilities'] if supply_chain else 'not recorded'} environment findings.</p><p>Standalone tests: Project 38 {project38_tests}/{project38_tests} · Project 39 {project39_tests}/{project39_tests}.</p><div class='grid'>""" + "".join(f"<div class='card'><h3>{n}</h3><p>Runnable demo + automated test coverage.</p></div>" for n in NAMES) + "</div><p><small>Local demonstration metrics are not claims of production-wide impact.</small></p></body></html>"
+html = f"""<!doctype html><html><head><meta charset='utf-8'><title>AI-Native Portfolio QA</title><style>body{{font-family:system-ui;max-width:1000px;margin:40px auto;padding:0 20px}}.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}}.card{{border:1px solid #ddd;border-radius:12px;padding:16px}}code{{background:#f4f4f4;padding:2px 4px}}h1{{margin-bottom:6px}}</style></head><body><h1>AI-Native Engineering Portfolio</h1>{status_html}<p>{count} automated tests · {cov_text} coverage · {len(NAMES)} runnable demos</p><p>Measured demo: profile-flow datastore requests reduced from <strong>2 to 1</strong> ({reduction:.0f}%).</p><p>Supply-chain evidence: {supply_chain['lockfile_components'] if supply_chain else 'not recorded'} lockfile packages · {supply_chain['lockfile_hashes'] if supply_chain else 'not recorded'} hashes · {supply_chain['artifacts_verified'] if supply_chain else 'not recorded'}/{supply_chain['artifacts_examined'] if supply_chain else 'not recorded'} downloaded artifacts verified · {supply_chain['lockfile_vulnerabilities'] if supply_chain else 'not recorded'} lockfile findings / {supply_chain['environment_vulnerabilities'] if supply_chain else 'not recorded'} environment findings.</p><p>Standalone tests: Project 38 {project38_tests}/{project38_tests} · Project 39 {project39_tests}/{project39_tests}.</p><div class='grid'>""" + "".join(f"<div class='card'><h3>{n}</h3><p>Runnable demo + automated test coverage.</p></div>" for n in NAMES) + "</div><p><small>Local demonstration metrics are not claims of production-wide impact.</small></p></body></html>"
 (ROOT / "dashboard" / "index.html").write_text(html, encoding="utf-8")
 print("generated reports/demo-results.json, reports/QA_REPORT.md, dashboard/index.html")
