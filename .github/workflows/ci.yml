@@ -29,6 +29,12 @@ jobs:
           ai-native-sbom environment --name ai-native-portfolio-ci --version "$GITHUB_RUN_ID" --output reports/supply-chain/environment-sbom.json
           ai-native-sbom check --sbom reports/supply-chain/environment-sbom.json
           python -c "import json; from ai_native_sbom.sbom import sbom_digest; p='reports/supply-chain/environment-sbom.json'; print('SBOM_SHA256=' + sbom_digest(json.load(open(p, encoding='utf-8'))))" | tee reports/supply-chain/environment-sbom.sha256
+      - name: Install vulnerability audit tool
+        run: python -m pip install 'pip-audit>=2.9,<3'
+      - name: Audit installed environment against PyPI Advisory Database
+        continue-on-error: true
+        run: |
+          pip-audit --skip-editable --format cyclonedx-json --output reports/supply-chain/vulnerability-audit.cdx.json
       - name: Full QA gate
         run: make qa
       - name: Build wheel without external build isolation
@@ -43,5 +49,6 @@ jobs:
             reports/demo-results.json
             reports/supply-chain/environment-sbom.json
             reports/supply-chain/environment-sbom.sha256
+            reports/supply-chain/vulnerability-audit.cdx.json
             dashboard/index.html
             dist/*.whl
