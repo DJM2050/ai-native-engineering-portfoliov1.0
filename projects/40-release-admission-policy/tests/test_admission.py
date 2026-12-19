@@ -144,3 +144,18 @@ def test_evidence_is_not_mutated_by_evaluation():
     before = deepcopy(evidence)
     evaluate_release(evidence, POLICY)
     assert evidence == before
+
+def test_malformed_nested_evidence_fails_closed_without_exception():
+    evidence = approved_evidence()
+    evidence["attestation"] = None
+    result = evaluate_release(evidence, POLICY)
+    assert result["release_authorized"] is False
+    assert "GitHub provenance policy verification has not passed" in result["blockers"]
+
+def test_malformed_allowed_targets_fails_closed():
+    evidence = approved_evidence()
+    policy = deepcopy(POLICY)
+    policy["allowed_targets"] = "production"
+    result = evaluate_release(evidence, policy)
+    assert result["release_authorized"] is False
+    assert "deployment target is not allowed by policy" in result["blockers"]
