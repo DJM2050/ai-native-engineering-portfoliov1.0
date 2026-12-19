@@ -84,16 +84,16 @@ def test_root_cli_exposes_repository_intelligence_demo():
     assert result["uncovered_modules"] == ()
 
 
+
 def test_project_subtrees_are_namespaced_in_monorepo_scan(tmp_path):
     package = tmp_path / "projects" / "01-example" / "src" / "ai_native_portfolio"
     package.mkdir(parents=True)
-    (package / "module.py").write_text("def run(): return True\\n", encoding="utf-8")
+    (package / "module.py").write_text("def run(): return True" + chr(10), encoding="utf-8")
     tests = tmp_path / "projects" / "01-example" / "tests"
     tests.mkdir(parents=True)
-    (tests / "test_module.py").write_text(
-        "from ai_native_portfolio.module import run\\ndef test_run(): assert run()\\n",
-        encoding="utf-8",
-    )
+    test_source = "from ai_native_portfolio.module import run" + chr(10)
+    test_source += "def test_run(): assert run()" + chr(10)
+    (tests / "test_module.py").write_text(test_source, encoding="utf-8")
     snapshot = RepositoryAnalyzer(tmp_path).scan()
     assert snapshot.dependencies["project_01_example.tests.test_module"] == (
         "project_01_example.ai_native_portfolio.module",
