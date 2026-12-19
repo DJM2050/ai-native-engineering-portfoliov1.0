@@ -2,8 +2,8 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/AI--Native%20Engineering-Active-0F766E?style=for-the-badge" alt="Active AI-native engineering portfolio" />
-  <img src="https://img.shields.io/badge/Release-2.7.0-1D4ED8?style=for-the-badge" alt="Release 2.6.0" />
-  <img src="https://img.shields.io/badge/Projects-39-334155?style=for-the-badge" alt="38 project packages" />
+  <img src="https://img.shields.io/badge/Release-2.7.0-1D4ED8?style=for-the-badge" alt="Release 2.7.0" />
+  <img src="https://img.shields.io/badge/Projects-39-334155?style=for-the-badge" alt="39 project packages" />
 </p>
 
 **An engineering portfolio focused on AI-native software delivery, autonomous development workflows, agent governance, quality engineering and verifiable release controls.**
