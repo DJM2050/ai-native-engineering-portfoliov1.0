@@ -6,7 +6,7 @@ from .sbom import build_sbom, evaluate_policy, read_environment, read_requiremen
 def demo() -> dict:
     with tempfile.TemporaryDirectory(prefix="sbom-demo-") as directory:
         req = Path(directory) / "requirements.txt"
-        req.write_text("cryptography==46.0.7\npytest==9.2.0\n", encoding="utf-8")
+        req.write_text("cryptography==50.0.0\npytest==9.2.0\n", encoding="utf-8")
         bom = build_sbom({"name": "synthetic-agent-service", "version": "0.1.0"}, read_requirements(req), timestamp="2026-12-19T00:00:00Z")
         return {"sbom": bom, "validation": validate_sbom(bom), "policy": evaluate_policy(bom), "sha256": sbom_digest(bom)}
 
