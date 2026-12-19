@@ -258,6 +258,12 @@ def demo(name: str) -> dict:
             (tests / "test_api.py").write_text("from api import handle\ndef test_handle(): assert handle(1) == 2\n", encoding="utf-8")
             snapshot = RepositoryAnalyzer(root).scan()
             return snapshot.analyze_changes(["service.py"]).to_dict()
+    if name == "release-attestation":
+        import sys
+        project_src = Path(__file__).resolve().parents[2] / "projects/38-signed-evidence-attestation/src"
+        sys.path.insert(0, str(project_src))
+        from ai_native_attestation.cli import demo as attestation_demo
+        return attestation_demo()
     if name == "agent-workspace":
         with WorkspaceSession.temporary() as workspace:
             workspace.stage_file("src/service.py", "def run(): return True")
@@ -277,7 +283,7 @@ def main() -> None:
         "multimodal-rag", "inference-optimizer", "synthetic-privacy", "redteam-lab",
         "long-horizon-agent", "research-agent", "time-series-ml", "distillation-lab",
         "reward-optimization", "autonomous-ml-engineer", "production-model-gateway",
-        "production-rag", "production-readiness", "ai-native-sdlc", "repo-intelligence", "agent-workspace"
+        "production-rag", "production-readiness", "ai-native-sdlc", "repo-intelligence", "agent-workspace", "release-attestation"
     ])
     args = parser.parse_args()
     print(json.dumps(demo(args.demo), indent=2, default=str))
