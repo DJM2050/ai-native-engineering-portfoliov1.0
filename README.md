@@ -2,7 +2,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/AI--Native%20Engineering-Active-0F766E?style=for-the-badge" alt="Active AI-native engineering portfolio" />
-  <img src="https://img.shields.io/badge/Release-2.5.0-1D4ED8?style=for-the-badge" alt="Release 2.4.0" />
+  <img src="https://img.shields.io/badge/Release-2.5.0-1D4ED8?style=for-the-badge" alt="Release 2.5.0" />
   <img src="https://img.shields.io/badge/Projects-37-334155?style=for-the-badge" alt="37 project packages" />
 </p>
 
