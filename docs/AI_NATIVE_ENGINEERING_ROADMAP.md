@@ -6,7 +6,7 @@ Build an independently evolving portfolio for AI-native software engineering and
 ## Phases
 1. **Delivery control plane:** change contracts, task decomposition, typed gates, approval semantics and immutable artifact fingerprints. Project 35 establishes the deterministic reference core.
 2. **Repository intelligence:** Project 36 delivers Python AST import graphs, transitive dependency impact and inferred affected-test mapping. ADR retrieval, ownership-aware planning and multi-language indexing remain future extensions.
-3. **Isolated implementation workers:** provider-agnostic coding adapters operating in disposable workspaces with scoped credentials and explicit resource limits.
+3. **Isolated implementation workers:** Project 37 establishes bounded candidate-file staging, path/secret/symlink policy, resource limits and integrity checks. Actual untrusted-code execution still requires a separately hardened OS/container sandbox and scoped credentials.
 4. **Verification fabric:** unit/integration/security/performance tests, mutation testing, independent reviewers and acceptance traceability.
 5. **Release governance:** signed evidence bundles, protected-branch integration, approval identity, canary policy and rollback orchestration. No automatic deployment until separately authorized and validated.
 
