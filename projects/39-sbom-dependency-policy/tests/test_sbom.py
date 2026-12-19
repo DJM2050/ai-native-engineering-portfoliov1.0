@@ -182,3 +182,24 @@ def test_sbom_validation_rejects_malformed_component_hash():
     bom = build_sbom({"name": "app", "version": "1"}, [parse_requirement("pytest==9.2.0")])
     bom["components"][0]["hashes"] = [{"alg": "SHA-256", "content": "not-a-hash"}]
     assert not validate_sbom(bom)["valid"]
+
+def test_lockfile_merges_hashes_for_duplicate_package_lines(tmp_path):
+    from ai_native_sbom.sbom import build_sbom, read_lockfile
+    a, b = "a" * 64, "b" * 64
+    path = tmp_path / "requirements.lock"
+    path.write_text(f"sample==1.2.3 --hash=sha256:{a}\nsample==1.2.3 --hash=sha256:{b}\n", encoding="utf-8")
+    packages = read_lockfile(path)
+    assert len(packages) == 2
+    bom = build_sbom({"name": "app", "version": "1"}, packages, root_dependencies=False, inventory_mode="resolved-lockfile")
+    component = bom["components"][0]
+    assert component["hashes"] == [{"alg": "SHA-256", "content": a}, {"alg": "SHA-256", "content": b}]
+
+def test_lockfile_rejects_unsupported_directives_and_missing_hash_parent(tmp_path):
+    from ai_native_sbom.sbom import SBOMError, read_lockfile
+    path = tmp_path / "requirements.lock"
+    path.write_text("--index-url https://example.invalid/simple\nsample==1.2.3\n", encoding="utf-8")
+    with pytest.raises(SBOMError):
+        read_lockfile(path)
+    path.write_text("--hash=sha256:" + "a" * 64 + "\n", encoding="utf-8")
+    with pytest.raises(SBOMError, match="Hash without"):
+        read_lockfile(path)
