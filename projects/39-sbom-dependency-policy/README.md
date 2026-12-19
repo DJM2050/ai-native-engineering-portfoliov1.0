@@ -7,21 +7,21 @@ Generates CycloneDX 1.5 software bills of materials from declared dependencies, 
 | Mode | Input | What it establishes | What it does not establish |
 |---|---|---|---|
 | `generate` | requirements file | Declared dependency constraints | Resolution or installed package state |
-| `lockfile` | pip-compile-style requirements lock | Exact versions and optional SHA-256 package hashes | Parent-child dependency edges or proof that downloaded artifacts match hashes |
+| `lockfile` | pip-compile-style requirements lock | Exact versions and optional SHA-256 package hashes | Parent-child dependency edges; artifact bytes require the separate verification command |
 | `environment` | Active Python interpreter | Installed distribution names, versions and published license metadata | Reproducible resolution or dependency ancestry |
 
 ## Resolved lockfile
 
 The strict lockfile parser accepts exact `name==version` pins and optional `--hash=sha256:` entries. It preserves hashes and environment markers in CycloneDX components. It rejects unpinned dependencies, unsupported directives, non-SHA-256 hashes and malformed digests.
 
-A flat requirements lock does not reliably encode dependency ancestry. Project 39 therefore marks lockfile and environment dependency relationships as **not asserted** rather than inventing a graph. Hashes are recorded as supplied; they are not verified against downloaded wheel or source artifacts.
+A flat requirements lock does not reliably encode dependency ancestry. Project 39 therefore marks lockfile and environment dependency relationships as **not asserted** rather than inventing a graph. Hashes are recorded as supplied. The separate `verify-artifacts` command checks downloaded wheel/source-distribution bytes against the lockfile hash set.
 
 ```bash
 ai-native-sbom lockfile --lockfile requirements.lock --name sample-service --version 1.0.0 --output dist/lockfile-sbom.json
 ai-native-sbom check --sbom dist/lockfile-sbom.json
 ```
 
-## Other workflows
+Verify downloaded package artifacts after a hash-locked download:\n\n```bash\npip download --require-hashes --no-deps -r requirements.lock --dest dist/packages\nai-native-sbom verify-artifacts --lockfile requirements.lock --artifacts-dir dist/packages --output dist/artifact-verification.json\n```\n\nThe verifier requires SHA-256 hashes for every lock entry, rejects any downloaded distribution whose digest is not listed, and reports each matched package. It verifies digest membership only; it does not inspect wheel metadata or attest to separately deployed files. Root CI performs this check and publishes the verification report.\n\n## Other workflows
 
 Declared dependencies:
 
@@ -46,11 +46,11 @@ make qa
 
 - Validates CycloneDX component references and SHA-256 hash syntax.
 - Evaluates exact-version pinning and denied-package policies.
-- Produces a canonical SHA-256 digest suitable for inclusion as a material in the Project 38 signed evidence envelope.
+- Produces a canonical SHA-256 digest suitable for inclusion as a material in the Project 38 signed evidence envelope.\n- Verifies downloaded wheel/source-distribution file hashes against the resolved lockfile.
 - Root CI runs pip-audit against the installed build environment and publishes the CycloneDX vulnerability report alongside the environment SBOM.
 
 License values are copied from installed distribution metadata when present; they are declarations, not verified SPDX conclusions or legal compliance determinations. Vulnerability results are point-in-time advisory-feed findings and must be evaluated against the exact artifact and deployment environment.
 
 ## Production boundaries
 
-This is a tested reference implementation. It does not yet verify downloaded package hashes, resolve lockfiles itself, infer dependency ancestry, provide full CycloneDX schema validation, or establish artifact-level provenance. Production use should additionally scan immutable build artifacts/container images, enforce vulnerability severity and exception policy, ingest authoritative license data, and bind signed provenance to protected CI identities and deployment approvals.
+This is a tested reference implementation. It does not resolve lockfiles itself, infer dependency ancestry, provide full CycloneDX schema validation, inspect package metadata during artifact verification, or establish end-to-end build/deployment provenance. Production use should additionally scan immutable build artifacts/container images, enforce vulnerability severity and exception policy, ingest authoritative license data, and bind signed provenance to protected CI identities and deployment approvals.
