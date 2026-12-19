@@ -1,0 +1,26 @@
+name: project-39-sbom-policy
+on:
+  push:
+    paths:
+      - "projects/39-sbom-dependency-policy/**"
+      - ".github/workflows/project-39-ci.yml"
+  pull_request:
+    paths:
+      - "projects/39-sbom-dependency-policy/**"
+      - ".github/workflows/project-39-ci.yml"
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: projects/39-sbom-dependency-policy
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --upgrade pip
+      - run: pip install -e ".[test]"
+      - run: make qa
