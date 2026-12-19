@@ -2,7 +2,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/AI--Native%20Engineering-Active-0F766E?style=for-the-badge" alt="Active AI-native engineering portfolio" />
-  <img src="https://img.shields.io/badge/Release-2.9.0-1D4ED8?style=for-the-badge" alt="Release 2.9.0" />
+  <img src="https://img.shields.io/badge/Release-2.10.0-1D4ED8?style=for-the-badge" alt="Release 2.10.0" />
   <img src="https://img.shields.io/badge/Projects-39-334155?style=for-the-badge" alt="39 project packages" />
 </p>
 
@@ -69,7 +69,7 @@ Generates CycloneDX 1.5 SBOMs from declared dependencies, strict pip-compile-sty
 
 ## CI software-supply-chain evidence
 
-The root CI workflow resolves selected project extras into a hash-locked pip-compile requirements file, generates and validates a lockfile SBOM, downloads the locked distributions and verifies their SHA-256 digests, inventories the actual Python build-runner environment, and runs pip-audit against the PyPI Advisory Database as a blocking security gate. The latest verified run checked 45 of 45 downloaded distributions against 1,101 recorded hashes and reported zero findings in both vulnerability scans. The `qa-evidence` artifact retains the lockfile, lockfile SBOM, environment SBOM, downloaded-artifact verification report, vulnerability reports and canonical SBOM digests. The lockfile parser preserves hashes but does not infer dependency ancestry; the environment SBOM is a separate installed-environment snapshot.
+The root CI workflow resolves selected project extras into a hash-locked pip-compile requirements file, generates and validates a lockfile SBOM, downloads the locked distributions and verifies their SHA-256 digests, inventories the actual Python build-runner environment, and runs pip-audit against the PyPI Advisory Database as a blocking security gate. The latest verified run checked 45 of 45 downloaded distributions against 1,101 recorded hashes and reported zero findings in both vulnerability scans. On main-branch pushes, the built wheel also receives a GitHub SLSA v1 provenance attestation; CI verifies the signature, repository identity and exact signer workflow using the GitHub CLI. The `qa-evidence` artifact retains the lockfile, lockfile SBOM, environment SBOM, downloaded-artifact verification report, vulnerability reports and canonical SBOM digests. The lockfile parser preserves hashes but does not infer dependency ancestry; the environment SBOM is a separate installed-environment snapshot.
 
 Security remediation evidence: [Cryptography advisory findings, dependency floor and verified zero-finding CI audit](docs/SECURITY_ADVISORY_REMEDIATION.md).
 
