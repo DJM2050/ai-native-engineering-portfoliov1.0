@@ -18,8 +18,8 @@ def test_nested_requirements_are_rejected():
 def test_cyclonedx_sbom_is_valid_and_deterministic():
     root = {"name": "sample-app", "version": "1.0.0"}
     deps = [parse_requirement("pytest==9.2.0"), parse_requirement("cryptography==46.0.7")]
-    first = build_sbom(root, deps)
-    second = build_sbom(root, deps)
+    first = build_sbom(root, deps, timestamp="2026-12-19T00:00:00Z")
+    second = build_sbom(root, deps, timestamp="2026-12-19T00:00:00Z")
     assert validate_sbom(first)["valid"]
     assert first["serialNumber"] == second["serialNumber"]
     assert sbom_digest(first) == sbom_digest(second)
@@ -49,3 +49,11 @@ def test_requirements_file_reader(tmp_path):
     path = tmp_path / "requirements.txt"
     path.write_text("# fixture\npytest==9.2.0\nrequests>=2.0\n")
     assert len(read_requirements(path)) == 2
+
+
+def test_conflicting_duplicate_dependency_declarations_are_rejected():
+    with pytest.raises(SBOMError, match="Conflicting dependency"):
+        build_sbom({"name": "app", "version": "1"}, [
+            parse_requirement("pytest==8.0"),
+            parse_requirement("pytest==9.0"),
+        ])
