@@ -4,6 +4,7 @@ import argparse
 import json
 from dataclasses import asdict
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from .quality_harness import QualityProblem, choose_problem, measure_query_improvement
 from .code_review_sentinel import review_python, risk_score
@@ -11,6 +12,7 @@ from .self_healing import ServiceSignal, diagnose
 from .eval_lab import run_eval, summarize
 from .models import EvalCase, Risk, ToolRequest
 from .sdlc_orchestrator import AINativeSDLCOrchestrator, GateResult, SDLCRequest
+from .repo_intelligence import RepositoryAnalyzer
 from .context_memory import ContextDoc, RepositoryMemory
 from .finops_router import ModelProfile, RouteRequest, route
 from .control_plane import ControlPlane, Mission
@@ -217,6 +219,16 @@ def demo(name: str) -> dict:
             "synthetic/example-service", "synthetic-base-sha",
             ("tests pass", "review passes", "acceptance verified"), "medium", True)
         return flow.run(request).to_dict()
+    if name == "repo-intelligence":
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "service.py").write_text("def calculate(x): return x + 1\\n", encoding="utf-8")
+            (root / "api.py").write_text("from service import calculate\\ndef handle(x): return calculate(x)\\n", encoding="utf-8")
+            tests = root / "tests"
+            tests.mkdir()
+            (tests / "test_api.py").write_text("from api import handle\\ndef test_handle(): assert handle(1) == 2\\n", encoding="utf-8")
+            snapshot = RepositoryAnalyzer(root).scan()
+            return snapshot.analyze_changes(["service.py"]).to_dict()
     raise SystemExit(f"Unknown demo: {name}")
 
 
@@ -231,7 +243,7 @@ def main() -> None:
         "multimodal-rag", "inference-optimizer", "synthetic-privacy", "redteam-lab",
         "long-horizon-agent", "research-agent", "time-series-ml", "distillation-lab",
         "reward-optimization", "autonomous-ml-engineer", "production-model-gateway",
-        "production-rag", "production-readiness", "ai-native-sdlc"
+        "production-rag", "production-readiness", "ai-native-sdlc", "repo-intelligence"
     ])
     args = parser.parse_args()
     print(json.dumps(demo(args.demo), indent=2, default=str))
