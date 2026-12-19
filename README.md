@@ -69,7 +69,7 @@ Generates CycloneDX 1.5 SBOMs from declared dependencies, strict pip-compile-sty
 
 ## CI software-supply-chain evidence
 
-The root CI workflow installs Project 39, inventories the actual Python build-runner environment, validates the generated CycloneDX SBOM, runs pip-audit against the PyPI Advisory Database as a blocking security gate, and publishes both CycloneDX reports plus the SBOM's canonical SHA-256 digest in `qa-evidence`. The environment SBOM is an installed-environment snapshot; it does not claim a resolved project dependency graph or artifact-level provenance.
+The root CI workflow resolves selected project extras into a hash-locked pip-compile requirements file, generates and validates a lockfile SBOM, inventories the actual Python build-runner environment, and runs pip-audit against the PyPI Advisory Database as a blocking security gate. The `qa-evidence` artifact retains the lockfile, lockfile SBOM, environment SBOM, vulnerability report and canonical SBOM digests. The lockfile parser preserves hashes but does not infer dependency ancestry; the environment SBOM is a separate installed-environment snapshot.
 
 Security remediation evidence: [Cryptography advisory findings, dependency floor and verified zero-finding CI audit](docs/SECURITY_ADVISORY_REMEDIATION.md).
 
