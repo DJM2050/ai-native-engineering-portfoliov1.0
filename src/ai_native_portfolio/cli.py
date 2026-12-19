@@ -208,8 +208,23 @@ def demo(name: str) -> dict:
         artifacts = validate_deployment_artifacts(repo_root).to_dict()
         return {"config": config, "deployment_artifacts": artifacts}
     if name == "ai-native-sdlc":
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "service.py").write_text("def calculate(x): return x + 1" + chr(10), encoding="utf-8")
+            (root / "api.py").write_text("from service import calculate" + chr(10) + "def handle(x): return calculate(x)" + chr(10), encoding="utf-8")
+            tests = root / "tests"
+            tests.mkdir()
+            (tests / "test_api.py").write_text("from api import handle" + chr(10) + "def test_handle(): assert handle(1) == 2" + chr(10), encoding="utf-8")
+            impact = RepositoryAnalyzer(root).scan().analyze_changes(["service.py"])
         flow = AINativeSDLCOrchestrator(
-            planner=lambda req: ("inspect repository", "implement scoped change", "run tests", "independent review", "verify acceptance"),
+            planner=lambda req: (
+                f"inspect changed modules: {', '.join(impact.changed_modules)}",
+                f"run affected tests: {', '.join(impact.affected_tests)}",
+                "implement the scoped change",
+                "run automated tests",
+                "complete independent review",
+                "verify acceptance criteria",
+            ),
             implementer=lambda req, plan: "synthetic-candidate-artifact",
             tester=lambda req, art: GateResult(True, "Synthetic tests passed", "test://local/35"),
             reviewer=lambda req, art: GateResult(True, "Independent review passed", "review://local/35"),
@@ -218,7 +233,7 @@ def demo(name: str) -> dict:
         request = SDLCRequest("DEMO-35", "Demonstrate governed AI-native delivery",
             "synthetic/example-service", "synthetic-base-sha",
             ("tests pass", "review passes", "acceptance verified"), "medium", True)
-        return flow.run(request).to_dict()
+        return {"repository_impact": impact.to_dict(), "sdlc": flow.run(request).to_dict()}
     if name == "repo-intelligence":
         with TemporaryDirectory() as directory:
             root = Path(directory)
