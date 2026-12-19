@@ -67,7 +67,7 @@ Generates CycloneDX 1.5 inventories from Python project metadata or requirements
 
 [Explore Project 39](projects/39-sbom-dependency-policy/) · [Architecture](projects/39-sbom-dependency-policy/docs/ARCHITECTURE.md)
 
-## Engineering domains
+## CI software-supply-chain evidence\n\nThe root CI workflow installs Project 39, inventories the actual Python build-runner environment, validates the generated CycloneDX SBOM and publishes the SBOM plus its canonical SHA-256 digest as part of the `qa-evidence` artifact. This is an installed-environment snapshot; it does not claim a resolved project dependency graph, CVE clearance or artifact-level provenance.\n\n## Engineering domains
 
 | Domain | Focus |
 |---|---|
