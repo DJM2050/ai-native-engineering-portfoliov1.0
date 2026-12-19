@@ -82,3 +82,21 @@ def test_root_cli_exposes_repository_intelligence_demo():
     assert result["changed_modules"] == ("service",)
     assert result["affected_tests"] == ("tests.test_api",)
     assert result["uncovered_modules"] == ()
+
+
+def test_project_subtrees_are_namespaced_in_monorepo_scan(tmp_path):
+    package = tmp_path / "projects" / "01-example" / "src" / "ai_native_portfolio"
+    package.mkdir(parents=True)
+    (package / "module.py").write_text("def run(): return True\\n", encoding="utf-8")
+    tests = tmp_path / "projects" / "01-example" / "tests"
+    tests.mkdir(parents=True)
+    (tests / "test_module.py").write_text(
+        "from ai_native_portfolio.module import run\\ndef test_run(): assert run()\\n",
+        encoding="utf-8",
+    )
+    snapshot = RepositoryAnalyzer(tmp_path).scan()
+    assert snapshot.dependencies["project_01_example.tests.test_module"] == (
+        "project_01_example.ai_native_portfolio.module",
+    )
+    impact = snapshot.analyze_changes(["projects/01-example/src/ai_native_portfolio/module.py"])
+    assert "project_01_example.tests.test_module" in impact.affected_tests
