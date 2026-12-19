@@ -217,24 +217,37 @@ def demo(name: str) -> dict:
             tests.mkdir()
             (tests / "test_api.py").write_text("from api import handle" + chr(10) + "def test_handle(): assert handle(1) == 2" + chr(10), encoding="utf-8")
             impact = RepositoryAnalyzer(root).scan().analyze_changes(["service.py"])
+        with WorkspaceSession.temporary() as workspace:
+            workspace.stage_file("src/service.py", "def calculate(x): return x + 1")
+            workspace.stage_file("tests/test_service.py", "def test_calculate(): assert True")
+            workspace_report = workspace.validate().to_dict()
+        workspace_artifact = json.dumps(workspace_report, sort_keys=True)
         flow = AINativeSDLCOrchestrator(
             planner=lambda req: (
                 f"inspect changed modules: {', '.join(impact.changed_modules)}",
                 f"run affected tests: {', '.join(impact.affected_tests)}",
-                "implement the scoped change",
-                "run automated tests",
+                "stage candidate files in the bounded workspace",
+                "submit candidate for external CI test execution",
                 "complete independent review",
                 "verify acceptance criteria",
             ),
-            implementer=lambda req, plan: "synthetic-candidate-artifact",
-            tester=lambda req, art: GateResult(True, "Synthetic tests passed", "test://local/35"),
-            reviewer=lambda req, art: GateResult(True, "Independent review passed", "review://local/35"),
-            verifier=lambda req, art: GateResult(True, "Acceptance verified", "eval://local/35"),
+            implementer=lambda req, plan: workspace_artifact,
+            tester=lambda req, art: GateResult(
+                workspace_report["valid"] and workspace_report["test_evidence_present"],
+                "Workspace and test-file policy checks passed; this demo does not execute tests",
+                "workspace://local/37",
+            ),
+            reviewer=lambda req, art: GateResult(True, "Reference review adapter passed; no external reviewer invoked", "review://local/35"),
+            verifier=lambda req, art: GateResult(bool(impact.affected_tests), "Synthetic acceptance-context check passed", "eval://local/35"),
         )
         request = SDLCRequest("DEMO-35", "Demonstrate governed AI-native delivery",
             "synthetic/example-service", "synthetic-base-sha",
-            ("tests pass", "review passes", "acceptance verified"), "medium", True)
-        return {"repository_impact": impact.to_dict(), "sdlc": flow.run(request).to_dict()}
+            ("tests pass in external CI", "review passes", "acceptance verified"), "medium", True)
+        return {
+            "repository_impact": impact.to_dict(),
+            "workspace": workspace_report,
+            "sdlc": flow.run(request).to_dict(),
+        }
     if name == "repo-intelligence":
         with TemporaryDirectory() as directory:
             root = Path(directory)
