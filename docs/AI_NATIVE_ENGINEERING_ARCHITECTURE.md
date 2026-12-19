@@ -28,3 +28,21 @@ flowchart TD
 - High and critical risk changes require human approval.
 - The core records an artifact SHA-256 fingerprint and does not execute, merge or deploy it.
 - Repository credentials and release authority belong to separately secured integrations.
+
+## Integrated Project 35 + Project 36 flow
+
+Project 36 supplies read-only repository context to a separately authorized planning/implementation workflow. It does not grant repository write access or execute generated code.
+
+```mermaid
+flowchart LR
+  R[Repository source] --> I[Project 36: AST import graph]
+  I --> C[Changed-module impact + affected tests]
+  C --> P[Project 35: change contract and planner]
+  P --> W[Isolated implementation adapter]
+  W --> T[Automated tests]
+  T --> V[Independent review + acceptance verification]
+  V --> H[Human release approval]
+  H --> A[Release authorization record]
+```
+
+The two projects are separately testable. Project 36 is a context-analysis input; Project 35 owns the release-gate state machine. Neither component performs Git writes, merges or deployments.
