@@ -75,6 +75,8 @@ jobs:
           name: qa-evidence
           path: |
             reports/QA_REPORT.md
+            reports/project-38-tests.txt
+            reports/project-39-tests.txt
             reports/coverage.json
             reports/demo-results.json
             reports/supply-chain/requirements.lock
