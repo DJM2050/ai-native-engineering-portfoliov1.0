@@ -72,4 +72,6 @@ def test_root_cli_exposes_ai_native_sdlc_demo():
     assert result["sdlc"]["release_authorized"] is False
     assert result["workspace"]["valid"] is True
     assert result["workspace"]["file_count"] == 2
+    assert result["attestation"]["verification"]["valid"] is True
+    assert result["attestation"]["private_key_persisted"] is False
     assert any("tests.test_api" in step for step in result["sdlc"]["plan"])
