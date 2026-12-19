@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-EXPECTED_PROJECTS = 38
+EXPECTED_PROJECTS = 39
 REQUIRED = (
     "README.md",
     "pyproject.toml",
