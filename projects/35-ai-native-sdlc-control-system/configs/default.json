@@ -1,0 +1,16 @@
+{
+  "project_id": "35",
+  "slug": "35-ai-native-sdlc-control-system",
+  "title": "AI-Native SDLC Control System",
+  "release": "2.3.0",
+  "mode": "deterministic-reference",
+  "data_classification": "synthetic/reference",
+  "approval_required_by_default": true,
+  "high_risk_requires_approval": true,
+  "execution": {
+    "generated_code_execution": false,
+    "repository_mutation": false,
+    "merge_enabled": false,
+    "deployment_enabled": false
+  }
+}
