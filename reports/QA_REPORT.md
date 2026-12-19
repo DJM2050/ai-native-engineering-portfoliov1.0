@@ -1,49 +1,41 @@
 # QA & Demonstration Report
 
-**Release:** v2.5.0
+**Release:** v2.6.0
 
-**Status:** PASS
+**Status:** PASS — GitHub Actions run [50515901301](https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/actions/runs/50515901301)
 
-**Portfolio projects:** 37
+**Portfolio projects:** 38
 
-**Runnable demos exercised:** 38
+**Runnable demos exercised:** 39
 
 **Automated tests:** 165/165 PASS
 
 **Code coverage:** 98%
 
-## Measured quality-harness result
-
-The local profile-flow demonstration reduced datastore requests from **2 to 1 per operation**, a measured **50% reduction** while preserving the same user-visible output. This is a local controlled benchmark only; it is not presented as team-wide or production impact.
-
-## QA gates
+## Verified engineering gates
 
 - Python byte-code compilation: PASS
-- Offline editable package installation (`--no-build-isolation`): PASS
+- Editable package installation and dependency check: PASS
 - Unit/regression tests: 165/165 PASS
-- Overall automated coverage: 98%
-- 37 portfolio projects / 38 runnable demos: PASS
-- Public-safe/NDA release review: PASS
-- Secret-hygiene scan: PASS
+- 38 project package layout: PASS
+- Release consistency: PASS (root v2.6.0; 38 project metadata sets)
+- 39 runnable demonstrations: PASS
+- Public-safe and secret-hygiene scans: PASS
 - YAML/deployment-manifest syntax validation: PASS
-- Production model-gateway failover/error paths: PASS
-- Qdrant/pgvector/Neo4j adapter contract tests: PASS
-- Grounded vector + graph RAG orchestration: PASS
-- AgentOps/OpenTelemetry tracing paths: PASS
-- FastAPI health/readiness/RAG endpoint tests: PASS
-- Unsafe tool-policy denial and workspace-escape tests: PASS
-- High-risk action human-approval path: PASS
-- Bounded retry/escalation behavior: PASS
-- Tester, critic and independent verifier rejection paths: PASS
-- Agent evaluation regression detection: PASS
-- FinOps quality/latency/budget constraint handling: PASS
+- Production model-gateway and RAG adapter contract tests: PASS
+- AgentOps/OpenTelemetry and FastAPI integration tests: PASS
+- Tool-policy denial, workspace-escape and human-approval tests: PASS
+- Project 38 Ed25519 signing and trusted-key verification: PASS
+- Wheel build: PASS
 
-## Environment note
+## Project 38 evidence boundary
 
-A normal editable-install check initially attempted to contact the package index for build isolation and failed because this execution environment has no package-network access. Re-running the same package installation with `--no-build-isolation` succeeded using the locally installed build tooling. This is an environment/network constraint, not a source-code failure.
+The signed attestation prototype binds a candidate SHA-256 digest to test results, policy checks, materials, signer identity and timestamp. Verification requires an independently configured trusted public key. The demo uses an ephemeral key and does not persist it.
 
-## Publication boundary
+The prototype does not establish that a test runner or policy scanner is honest, does not provide a managed trust registry, trusted timestamp, key rotation/revocation, SBOM generation, protected-branch enforcement or deployment authorization. A valid signature proves that the trusted key signed the recorded claims; it does not independently prove the claims are true.
 
-This v2.5.0 build is suitable for public portfolio review after repository-owner approval. The public release has been reviewed so enterprise examples use BARI Technologies and synthetic/reference data without carrying originating organization identifiers into the portfolio.
+## Portfolio publication boundary
 
-Public claims remain limited to measured local QA evidence. This repository's active v2.5.0 track focuses on AI-native software engineering, repository intelligence and bounded candidate staging. The 34 inherited AI/ML reference projects remain historical portfolio material and overlap with the broader BARI Technologies AI/ML portfolio. The production integration adapters retained from v2.1 still require environment-specific validation of external databases, GPU serving and Kubernetes runtime behavior before any deployment can be described as production-ready.
+The 34 inherited AI/ML packages are retained for continuity and overlap with the broader BARI Technologies portfolio; they are not 34 additional unique AI-native software-delivery capabilities. Projects 35–38 are the differentiated specialist engineering track.
+
+These results demonstrate local automated QA and tested reference prototypes. They do not establish production operation, customer deployment or independently audited supply-chain provenance.
