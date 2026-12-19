@@ -1,40 +1,99 @@
-# AI-Native Engineering Portfolio — Legacy Companion
+# AI-Native Engineering Portfolio
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Status-Legacy%20Companion-6B7280?style=for-the-badge" alt="Legacy companion status" />
-  <a href="https://github.com/DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0"><img src="https://img.shields.io/badge/Canonical%20Portfolio-BARI%20Technologies-5B4B8A?style=for-the-badge&logo=github&logoColor=white" alt="Canonical BARI portfolio" /></a>
+  <img src="https://img.shields.io/badge/AI--Native%20Engineering-Active-0F766E?style=for-the-badge" alt="Active AI-native engineering portfolio" />
+  <img src="https://img.shields.io/badge/Release-2.3.0-1D4ED8?style=for-the-badge" alt="Release 2.3.0" />
+  <img src="https://img.shields.io/badge/Projects-35-334155?style=for-the-badge" alt="35 project packages" />
 </p>
 
-This repository is retained for historical continuity and existing links. It is **not a separate, independently maintained AI/ML portfolio**.
+**An engineering portfolio focused on AI-native software delivery, autonomous development workflows, agent governance, quality engineering and verifiable release controls.**
 
-## Canonical source of truth
+This repository is evolving into a specialist engineering track for the software development lifecycle. Its first independently developed project is the AI-Native SDLC Control System (Project 35). The earlier 34-project AI/ML catalogue is retained for continuity; those projects overlap substantially with the broader [BARI Technologies AI/ML & Agentic Engineering Portfolio](https://github.com/DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0) and are not presented as 34 additional unique capabilities.
 
-All active AI engineering, ML engineering, RAG, fine-tuning, agentic systems, evaluation, MLOps, enterprise Agentic OS work, project status and QA evidence are maintained in:
+## Featured engineering track
 
-**[BARI Technologies — AI Engineering, ML Engineering & Agentic Systems Portfolio](https://github.com/DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0)**
+<details open>
+<summary><strong>Project 35 — AI-Native SDLC Control System</strong></summary>
 
-The canonical repository owns the current project catalogue, source code, runnable demonstrations, tests, architecture documentation, validation reports, release history and roadmap.
+A deterministic control layer for coordinating AI-assisted change delivery:
 
-## Repository relationship
+```mermaid
+flowchart TD
+  A[Change request + acceptance criteria] --> B[Planning]
+  B --> C[Implementation adapter]
+  C --> D[Artifact fingerprint]
+  D --> E[Automated tests]
+  E --> F[Independent review]
+  F --> G[Acceptance verification]
+  G --> H{Human approval}
+  H -->|Pending| I[Awaiting approval]
+  H -->|Approved| J[Release authorization]
+  E -->|Fail| X[Blocked with trace]
+  F -->|Fail| X
+  G -->|Fail| X
+```
 
-- This repository is a legacy companion and reference point only.
-- Do not count its projects or tests separately from the canonical BARI portfolio.
-- Do not add new projects or duplicate fixes here.
-- New issues, features, security fixes and QA evidence belong in the canonical repository.
-- Existing history and attribution are preserved; this repository is not being deleted or force-overwritten.
+- Fail-closed quality gates with typed evidence.
+- Independent test, review and acceptance checks.
+- SHA-256 candidate fingerprint.
+- Explicit human approval, mandatory for high/critical risk.
+- No generated-code execution, automatic merge or deployment.
 
-## Domain boundaries
+[Explore Project 35](projects/35-ai-native-sdlc-control-system/) · [Architecture](docs/AI_NATIVE_ENGINEERING_ARCHITECTURE.md) · [Roadmap](docs/AI_NATIVE_ENGINEERING_ROADMAP.md)
 
-The BARI portfolio is the general-purpose AI/ML and agentic engineering home. Sector-specific implementations remain separate:
+</details>
 
-- [Telecom ML & AI Engineering](https://github.com/DJM2050/Telecom-ML-AI-Engineering)
-- [Digital Health AI Portfolio](https://github.com/DJM2050/digital-health-ai-portfolio)
-- [Data Science & Applied ML](https://github.com/DJM2050/Data-Science-Project)
+## Engineering domains
 
-## Maintenance policy
+| Domain | Focus |
+|---|---|
+| AI-native SDLC | Requirements, task decomposition, coding agents, test automation, independent review, release governance |
+| Agentic engineering | Bounded autonomy, human-agent control planes, secure tool interfaces, evidence-driven execution |
+| Quality engineering | Regression testing, evaluation, code review, verification and reliability |
+| Repository intelligence | Architecture context, dependency/change impact and engineering memory (roadmap) |
+| AI/ML engineering references | Retained catalogue of RAG, MLOps, fine-tuning, inference and model evaluation examples |
 
-This repository may receive link-preservation or archival clarification updates only. The canonical BARI repository is the sole active engineering track for this portfolio.
+## Quick start
 
----
+Requires Python 3.11+.
+
+```bash
+python -m pip install -e ".[dev,service,observability]"
+make qa
+python -m ai_native_portfolio.cli ai-native-sdlc
+```
+
+Run Project 35 independently:
+
+```bash
+cd projects/35-ai-native-sdlc-control-system
+python -m pip install -e ".[test]"
+make qa
+```
+
+The sample workflow intentionally returns `awaiting_approval`. It does not fabricate a human approval or perform a release.
+
+## Repository map
+
+- [Project catalogue](PROJECTS.md)
+- [AI-native engineering architecture](docs/AI_NATIVE_ENGINEERING_ARCHITECTURE.md)
+- [AI-native engineering roadmap](docs/AI_NATIVE_ENGINEERING_ROADMAP.md)
+- [Packaging architecture](docs/PACKAGING_ARCHITECTURE.md)
+- [Release notes](RELEASE_NOTES.md)
+- [QA reports](reports/QA_REPORT.md)
+- [Security policy](SECURITY.md)
+- [Contribution guide](CONTRIBUTING.md)
+
+## Portfolio boundaries
+
+- **This repository:** specialist AI-native software engineering and SDLC automation.
+- **BARI Technologies portfolio:** broader AI/ML engineering, RAG, MLOps, enterprise AI and agentic systems.
+- **Telecom:** [Telecom ML & AI Engineering](https://github.com/DJM2050/Telecom-ML-AI-Engineering).
+- **Digital health:** [Digital Health AI Portfolio](https://github.com/DJM2050/digital-health-ai-portfolio).
+- **Data science:** [Data Science Project](https://github.com/DJM2050/Data-Science-Project).
+
+## Evidence standard
+
+Project status is labeled according to actual implementation and validation. A passing local test suite establishes tested prototype evidence, not production operation. Production claims require target-environment testing, security review, operational ownership and measured service outcomes.
 
 Maintained by [DJM2050](https://github.com/DJM2050).
