@@ -21,7 +21,16 @@ ai-native-sbom lockfile --lockfile requirements.lock --name sample-service --ver
 ai-native-sbom check --sbom dist/lockfile-sbom.json
 ```
 
-Verify downloaded package artifacts after a hash-locked download:\n\n```bash\npip download --require-hashes --no-deps -r requirements.lock --dest dist/packages\nai-native-sbom verify-artifacts --lockfile requirements.lock --artifacts-dir dist/packages --output dist/artifact-verification.json\n```\n\nThe verifier requires SHA-256 hashes for every lock entry, rejects any downloaded distribution whose digest is not listed, and reports each matched package. It verifies digest membership only; it does not inspect wheel metadata or attest to separately deployed files. Root CI performs this check and publishes the verification report.\n\n## Other workflows
+Verify downloaded package artifacts after a hash-locked download:
+
+```bash
+pip download --require-hashes --no-deps -r requirements.lock --dest dist/packages
+ai-native-sbom verify-artifacts --lockfile requirements.lock --artifacts-dir dist/packages --output dist/artifact-verification.json
+```
+
+The verifier requires SHA-256 hashes for every lock entry, rejects any downloaded distribution whose digest is not listed, and reports each matched package. It verifies digest membership only; it does not inspect wheel metadata or attest to separately deployed files. Root CI performs this check and publishes the verification report.
+
+## Other workflows
 
 Declared dependencies:
 
@@ -46,7 +55,8 @@ make qa
 
 - Validates CycloneDX component references and SHA-256 hash syntax.
 - Evaluates exact-version pinning and denied-package policies.
-- Produces a canonical SHA-256 digest suitable for inclusion as a material in the Project 38 signed evidence envelope.\n- Verifies downloaded wheel/source-distribution file hashes against the resolved lockfile.
+- Produces a canonical SHA-256 digest suitable for inclusion as a material in the Project 38 signed evidence envelope.
+- Verifies downloaded wheel/source-distribution file hashes against the resolved lockfile.
 - Root CI runs pip-audit against the installed build environment and publishes the CycloneDX vulnerability report alongside the environment SBOM.
 
 License values are copied from installed distribution metadata when present; they are declarations, not verified SPDX conclusions or legal compliance determinations. Vulnerability results are point-in-time advisory-feed findings and must be evaluated against the exact artifact and deployment environment.
