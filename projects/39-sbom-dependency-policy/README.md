@@ -36,6 +36,6 @@ The environment inventory is a snapshot of installed distributions in the interp
 
 ## Boundaries and production requirements
 
-This reference implementation does not resolve lockfiles, download package artifacts, verify wheel hashes, query OSV or another vulnerability intelligence source, establish license compliance, or provide full CycloneDX schema validation. Production adoption should add a lockfile-specific parser, immutable artifact digests, authoritative vulnerability/license feeds, signed provenance, trusted key custody and protected CI identity controls.
+This reference implementation does not resolve lockfiles, download package artifacts, verify wheel hashes, query OSV or another vulnerability intelligence source, establish license compliance, or provide full CycloneDX schema validation. Root CI also runs pip-audit against the installed build environment using the PyPI Advisory Database and publishes its CycloneDX vulnerability report. This first integration is advisory-only (continue-on-error), so scanner/API outages or findings do not masquerade as a passing release gate; operators must inspect the report. Production adoption should add a lockfile-specific parser, immutable artifact digests, enforced vulnerability policy and SLA-based exceptions, authoritative license feeds, signed provenance, trusted key custody and protected CI identity controls.
 
 Maturity: tested reference prototype; environment inventory is useful for build-runner visibility, not a substitute for a lockfile or artifact-level attestation.
