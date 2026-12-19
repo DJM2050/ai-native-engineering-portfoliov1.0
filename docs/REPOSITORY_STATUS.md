@@ -1,13 +1,30 @@
-# Repository Status: Legacy Companion
+# Repository Status — Active Specialist Engineering Portfolio
 
-This repository is retained for historical continuity and existing links. It is not an independently maintained portfolio.
+**Status:** Active development  
+**Release:** 2.3.0  
+**Specialization:** AI-native software engineering and autonomous SDLC
 
-The canonical active source of truth is:
+## Portfolio role
 
-https://github.com/DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0
+This repository is an active specialist engineering track focused on AI-assisted software delivery: requirements, planning, implementation orchestration, automated tests, independent review, acceptance verification, human authorization and release evidence.
 
-All new development, project status, test evidence, security fixes, releases and roadmap work belong in the canonical BARI repository.
+The prior 34-project AI/ML catalogue is preserved as historical continuity and reference material. It overlaps substantially with the broad AI/ML and agentic engineering scope in the BARI Technologies portfolio; its project count is not presented as 34 unique additional capabilities.
 
-Do not count this repository's duplicated projects, demos or tests separately. Preserve its Git history and attribution. Only maintenance needed for link continuity or archival clarification should occur here.
+## Relationship to BARI Technologies
 
-See the canonical repository's `docs/PORTFOLIO_GOVERNANCE.md` for the portfolio ownership and change-control rules.
+- This repository develops specialist AI-native SDLC capabilities.
+- [BARI Technologies AI/ML & Agentic Engineering Portfolio](https://github.com/DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0) remains the broader home for general AI/ML, RAG, MLOps, fine-tuning and enterprise agentic systems.
+- New work should have a clear domain boundary and should not duplicate the same implementation or evidence across both repositories.
+- Sector-specific telecom and digital-health engineering remains in its own repositories.
+
+## Current differentiated work
+
+Project 35, **AI-Native SDLC Control System**, establishes a deterministic reference pipeline with typed test/review/verification evidence, fail-closed promotion, artifact fingerprinting and explicit human release approval. It does not execute generated code, merge branches or deploy.
+
+## Change policy
+
+1. Add new capabilities only when they materially advance AI-native software engineering.
+2. Keep integrations behind typed adapters and explicit trust boundaries.
+3. Require tests, threat model, evaluation criteria and runbook for new project capabilities.
+4. Preserve the Git history and attribution of the existing portfolio.
+5. Do not claim production readiness without environment-specific evidence.
