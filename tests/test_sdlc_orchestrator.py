@@ -70,4 +70,6 @@ def test_root_cli_exposes_ai_native_sdlc_demo():
     assert result["repository_impact"]["affected_tests"] == ("tests.test_api",)
     assert result["sdlc"]["status"] == "awaiting_approval"
     assert result["sdlc"]["release_authorized"] is False
+    assert result["workspace"]["valid"] is True
+    assert result["workspace"]["file_count"] == 2
     assert any("tests.test_api" in step for step in result["sdlc"]["plan"])
