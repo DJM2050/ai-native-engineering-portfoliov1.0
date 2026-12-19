@@ -1,5 +1,7 @@
+import hashlib
 import json
 import pytest
+
 from ai_native_sbom.cli import main
 
 def test_generate_and_check_cli_round_trip(tmp_path, capsys):
@@ -39,20 +41,6 @@ def test_lockfile_cli_generates_and_checks_sbom(tmp_path, capsys):
     assert checked["validation"]["valid"] is True
     assert checked["policy"]["passed"] is True
 
-def test_lockfile_cli_generates_and_checks_sbom(tmp_path, capsys):
-    lockfile = tmp_path / "requirements.lock"
-    lockfile.write_text("pytest==9.2.0\n", encoding="utf-8")
-    output = tmp_path / "dist" / "locked-sbom.json"
-    main(["lockfile", "--lockfile", str(lockfile), "--name", "locked-service", "--version", "1.0.0", "--output", str(output)])
-    generated = json.loads(capsys.readouterr().out)
-    assert generated["generated"] is True
-    sbom = json.loads(output.read_text(encoding="utf-8"))
-    assert sbom["metadata"]["properties"][0]["value"] == "resolved-lockfile"
-    main(["check", "--sbom", str(output)])
-    checked = json.loads(capsys.readouterr().out)
-    assert checked["validation"]["valid"] is True
-    assert checked["policy"]["passed"] is True
-
 def test_lockfile_cli_rejects_invalid_lockfile(tmp_path):
     lockfile = tmp_path / "requirements.lock"
     lockfile.write_text("requests>=2.0\n", encoding="utf-8")
@@ -62,7 +50,6 @@ def test_lockfile_cli_rejects_invalid_lockfile(tmp_path):
     assert not output.exists()
 
 def test_verify_artifacts_cli_writes_a_verification_report(tmp_path, capsys):
-    import hashlib
     payload = b"wheel payload"
     digest = hashlib.sha256(payload).hexdigest()
     lockfile = tmp_path / "requirements.lock"
