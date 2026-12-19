@@ -85,7 +85,7 @@ request = SDLCRequest(
 
 This is the first independently developed AI-native software delivery project in this repository. The earlier 34 AI/ML reference projects remain in Git history and are not presented as 34 additional unique capabilities relative to the BARI Technologies portfolio.
 
-- [Project 36 — Repository Intelligence & Change Impact Analyzer](../36-repository-intelligence-change-impact/)\n- [Project index](../../PROJECTS.md)
+- [Project 36 — Repository Intelligence & Change Impact Analyzer](../36-repository-intelligence-change-impact/)\n- [Project 37 — Agent Workspace Guard & Change Staging](../37-agent-workspace-guard/)\n- [Project index](../../PROJECTS.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Evaluation plan](docs/EVALUATION.md)
 - [Threat model](docs/THREAT_MODEL.md)
