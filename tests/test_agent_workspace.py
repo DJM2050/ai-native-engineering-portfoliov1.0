@@ -117,3 +117,11 @@ def test_symlink_escape_is_rejected_when_supported(tmp_path):
     workspace = WorkspaceSession(workspace_root)
     with pytest.raises(WorkspacePolicyError, match="Symlink"):
         workspace.stage_file("src/escape.py", "not allowed")
+
+
+def test_root_cli_exposes_agent_workspace_demo():
+    from ai_native_portfolio.cli import demo
+    result = demo("agent-workspace")
+    assert result["valid"] is True
+    assert result["file_count"] == 2
+    assert result["test_evidence_present"] is True
