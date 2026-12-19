@@ -34,6 +34,12 @@ jobs:
           ai-native-sbom lockfile --lockfile reports/supply-chain/requirements.lock --name ai-native-engineering-portfolio --version "$GITHUB_SHA" --output reports/supply-chain/lockfile-sbom.json
           ai-native-sbom check --sbom reports/supply-chain/lockfile-sbom.json
           python -c "import json; from ai_native_sbom.sbom import sbom_digest; p='reports/supply-chain/lockfile-sbom.json'; print('LOCKFILE_SBOM_SHA256=' + sbom_digest(json.load(open(p, encoding='utf-8'))))" | tee reports/supply-chain/lockfile-sbom.sha256
+      - name: Download hash-locked distribution artifacts
+        run: |
+          python -m pip download --require-hashes --no-deps -r reports/supply-chain/requirements.lock --dest reports/supply-chain/downloaded-artifacts
+      - name: Verify downloaded artifacts against lockfile hashes
+        run: |
+          ai-native-sbom verify-artifacts --lockfile reports/supply-chain/requirements.lock --artifacts-dir reports/supply-chain/downloaded-artifacts --output reports/supply-chain/artifact-verification.json
       - name: Generate and validate build-environment SBOM
         run: |
           ai-native-sbom environment --name ai-native-portfolio-ci --version "$GITHUB_RUN_ID" --output reports/supply-chain/environment-sbom.json
@@ -60,6 +66,7 @@ jobs:
             reports/supply-chain/requirements.lock
             reports/supply-chain/lockfile-sbom.json
             reports/supply-chain/lockfile-sbom.sha256
+            reports/supply-chain/artifact-verification.json
             reports/supply-chain/environment-sbom.json
             reports/supply-chain/environment-sbom.sha256
             reports/supply-chain/lockfile-vulnerability-audit.cdx.json
