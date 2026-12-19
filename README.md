@@ -45,7 +45,11 @@ flowchart TD
 
 ## Project 36 — Repository Intelligence & Change Impact Analyzer
 
-A read-only Python AST analyzer that builds local import graphs, follows transitive dependencies, maps affected tests and flags uncovered impacted modules. It is designed to provide deterministic repository context to Project 35's planning and verification adapters.\n\n[Explore Project 36](projects/36-repository-intelligence-change-impact/) · [Architecture](projects/36-repository-intelligence-change-impact/docs/ARCHITECTURE.md)\n\n## Engineering domains
+A read-only Python AST analyzer that builds local import graphs, follows transitive dependencies, maps affected tests and flags uncovered impacted modules. It is designed to provide deterministic repository context to Project 35's planning and verification adapters.
+
+[Explore Project 36](projects/36-repository-intelligence-change-impact/) · [Architecture](projects/36-repository-intelligence-change-impact/docs/ARCHITECTURE.md)
+
+## Engineering domains
 
 | Domain | Focus |
 |---|---|
@@ -62,7 +66,8 @@ Requires Python 3.11+.
 ```bash
 python -m pip install -e ".[dev,service,observability]"
 make qa
-python -m ai_native_portfolio.cli ai-native-sdlc\npython -m ai_native_portfolio.cli repo-intelligence
+python -m ai_native_portfolio.cli ai-native-sdlc
+python -m ai_native_portfolio.cli repo-intelligence
 ```
 
 Run Project 35 independently:
