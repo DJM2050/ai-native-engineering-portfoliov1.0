@@ -62,3 +62,10 @@ def test_gate_requires_typed_evidence():
         lambda r, a: True, lambda r, a: GateResult(True, "ok"), lambda r, a: GateResult(True, "ok"))
     with pytest.raises(TypeError, match="must return GateResult"):
         pipeline.run(request())
+
+
+def test_root_cli_exposes_ai_native_sdlc_demo():
+    from ai_native_portfolio.cli import demo
+    result = demo("ai-native-sdlc")
+    assert result["status"] == "awaiting_approval"
+    assert result["release_authorized"] is False
