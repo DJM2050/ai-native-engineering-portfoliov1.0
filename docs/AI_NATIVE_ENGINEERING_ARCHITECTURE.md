@@ -22,7 +22,7 @@ flowchart TD
   K --> L[Separate CI/CD release system]
 ```
 
-## Core trust boundaries
+## Signed evidence and release attestation (Project 38)\n\nProject 38 signs a canonical evidence envelope binding the candidate SHA-256 digest to test results, policy checks, materials, signer key identifier and timestamp. The verifier requires an independently provisioned trusted public key; the key embedded in an envelope is not sufficient to establish trust. The reference implementation does not manage private keys, provide trusted timestamps, revoke keys, approve releases or deploy artifacts.\n\n```mermaid\nflowchart LR\n  A[Project 37 candidate workspace] --> D[Candidate digest]\n  T[CI test evidence] --> P[Canonical predicate]\n  Q[Policy scan evidence] --> P\n  D --> P --> S[Project 38 Ed25519 signer]\n  S --> E[Signed evidence envelope]\n  E --> V[Trusted-key verifier]\n  V --> H[Project 35 human approval gate]\n  H --> R[External protected release system]\n```\n\n## Core trust boundaries
 - Agents propose plans and candidate artifacts; they do not approve their own work.
 - Test, review and acceptance evidence are separate typed contracts.
 - High and critical risk changes require human approval.
