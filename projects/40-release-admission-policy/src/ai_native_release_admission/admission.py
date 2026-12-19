@@ -30,13 +30,16 @@ def evaluate_release(evidence: dict[str, Any], policy: dict[str, Any]) -> dict[s
     if not isinstance(evidence, dict) or not isinstance(policy, dict):
         raise AdmissionError("evidence and policy must be JSON objects")
 
-    candidate = evidence.get("candidate", {})
-    attestation = evidence.get("attestation", {})
-    sbom = evidence.get("sbom", {})
-    vulnerabilities = evidence.get("vulnerabilities", {})
-    quality = evidence.get("quality", {})
-    approval = evidence.get("approval", {})
-    operations = evidence.get("operations", {})
+    def object_or_empty(value: Any) -> dict[str, Any]:
+        return value if isinstance(value, dict) else {}
+
+    candidate = object_or_empty(evidence.get("candidate"))
+    attestation = object_or_empty(evidence.get("attestation"))
+    sbom = object_or_empty(evidence.get("sbom"))
+    vulnerabilities = object_or_empty(evidence.get("vulnerabilities"))
+    quality = object_or_empty(evidence.get("quality"))
+    approval = object_or_empty(evidence.get("approval"))
+    operations = object_or_empty(evidence.get("operations"))
 
     checks: dict[str, bool] = {}
     blockers: list[str] = []
@@ -86,7 +89,7 @@ def evaluate_release(evidence: dict[str, Any], policy: dict[str, Any]) -> dict[s
 
     target = evidence.get("target")
     allowed_targets = policy.get("allowed_targets", [])
-    check("operations.target_allowed", isinstance(target, str) and target in allowed_targets, "deployment target is not allowed by policy")
+    check("operations.target_allowed", isinstance(target, str) and isinstance(allowed_targets, list) and target in allowed_targets, "deployment target is not allowed by policy")
     check("operations.rollback_plan", operations.get("rollback_plan") is True, "rollback plan is missing")
     check("operations.runbook", operations.get("runbook") is True, "operational runbook is missing")
     check("operations.change_window", operations.get("change_window") is True, "approved change window is missing")
