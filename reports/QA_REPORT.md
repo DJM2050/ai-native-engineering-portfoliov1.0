@@ -2,7 +2,7 @@
 
 **Release:** v2.6.0
 
-**Status:** PASS — GitHub Actions run [50516171599](https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/actions/runs/50516171599)
+**Status:** PASS — GitHub Actions run [50516452010](https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/actions/runs/50516452010)
 
 **Portfolio projects:** 38
 
@@ -30,7 +30,7 @@
 - Project 38 Ed25519 signing and trusted-key verification: PASS (11/11 standalone tests)
 - Wheel build: PASS
 
-## Project 38 evidence boundary
+## Integrated Project 35–38 demonstration\n\nThe root QA run exercises the full reference chain: Project 36 repository impact analysis, Project 37 candidate workspace validation, Project 35 fail-closed SDLC gates and Project 38 signing/verification of the workspace-policy evidence. The signed evidence verifies, while the SDLC remains **awaiting human approval** and `release_authorized=false`. The demonstration explicitly does not execute staged source tests or authorize a release.\n\n## Project 38 evidence boundary
 
 The signed attestation prototype binds a candidate SHA-256 digest to test results, policy checks, materials, signer identity and timestamp. Verification requires an independently configured trusted public key. The demo uses an ephemeral key and does not persist it.
 
