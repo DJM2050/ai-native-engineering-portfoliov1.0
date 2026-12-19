@@ -74,3 +74,11 @@ def test_absolute_paths_are_rejected(tmp_path):
     snapshot = RepositoryAnalyzer(build_repo(tmp_path)).scan()
     with pytest.raises(ValueError, match="repository-relative"):
         snapshot.analyze_changes([str(tmp_path / "service.py")])
+
+
+def test_root_cli_exposes_repository_intelligence_demo():
+    from ai_native_portfolio.cli import demo
+    result = demo("repo-intelligence")
+    assert result["changed_modules"] == ["service"]
+    assert result["affected_tests"] == ["tests.test_api"]
+    assert result["uncovered_modules"] == []
