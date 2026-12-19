@@ -2,7 +2,7 @@
 
 **Release:** v2.10.0
 
-**Status:** PASS — [root GitHub Actions run 50533335229](https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/actions/runs/50533335229) · [Project 39 standalone run 50533335239](https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/actions/runs/50533335239)
+**Status:** PASS — [root GitHub Actions run 50533623815](https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/actions/runs/50533623815) · [Project 39 standalone run 50533335239](https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/actions/runs/50533335239)
 
 **Portfolio projects:** 39
 
@@ -50,9 +50,9 @@ The root CI run resolves the selected project extras into a hash-locked pip-comp
 | Environment pip-audit findings | 0 across 71 installed components |
 | Resolved cryptography | 50.0.2 |
 
-Lockfile SBOM SHA-256: `d46ff0bf525ee9305f2294de814f9645331b40dbdcc4e26a553334be7cd1fa25`.
+Lockfile SBOM SHA-256: `5ac08e5abc812be0e8f16aee49d80dc8ff5599ea37114afe9ea6544937bdbf07`.
 
-The lockfile parser preserves exact package versions, environment markers and SHA-256 hashes. CI downloaded 45 distribution files and verified all 45 file digests against the lockfile, with zero unmatched artifacts. The verifier confirms hash membership only; it does not inspect package metadata or verify the final application wheel/container. GitHub Artifact Attestations verified the built wheel's SLSA v1 provenance, certificate and exact signer workflow. The transparency-log verification result contained one verified timestamp. It does not infer parent-child dependency edges that are not encoded by the supported lockfile format. Both pip-audit reports are point-in-time scans of the resolved lockfile and installed CI environment; they are not guarantees about separately deployed artifacts or future dependency resolutions.
+The lockfile parser preserves exact package versions, environment markers and SHA-256 hashes. CI downloaded 45 distribution files and verified all 45 file digests against the lockfile, with zero unmatched artifacts. The verifier confirms hash membership only; it does not inspect package metadata or verify the final application wheel/container. GitHub Artifact Attestations verified the built wheel's SLSA v1 provenance, certificate, exact signer workflow, `refs/heads/main`, GitHub Actions OIDC issuer and GitHub-hosted runner identity. The transparency-log verification result contained one verified timestamp. It does not infer parent-child dependency edges that are not encoded by the supported lockfile format. Both pip-audit reports are point-in-time scans of the resolved lockfile and installed CI environment; they are not guarantees about separately deployed artifacts or future dependency resolutions.
 
 ## Integrated Project 35–39 demonstration
 
