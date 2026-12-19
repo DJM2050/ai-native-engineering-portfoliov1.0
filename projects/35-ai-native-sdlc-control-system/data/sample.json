@@ -1,0 +1,14 @@
+{
+  "project_id": "35",
+  "purpose": "synthetic software change request",
+  "records": [
+    {
+      "change_id": "DEMO-35",
+      "objective": "Add validated input handling",
+      "repository": "synthetic/example-service",
+      "base_commit": "synthetic-base-sha",
+      "acceptance_criteria": ["valid input accepted", "invalid input rejected"],
+      "risk_level": "medium"
+    }
+  ]
+}
