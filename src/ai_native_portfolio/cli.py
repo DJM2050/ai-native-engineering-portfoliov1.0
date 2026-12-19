@@ -330,6 +330,12 @@ def demo(name: str) -> dict:
         sys.path.insert(0, str(project_src))
         from ai_native_attestation.cli import demo as attestation_demo
         return attestation_demo()
+    if name == "release-admission":
+        import sys
+        project_src = Path(__file__).resolve().parents[2] / "projects/40-release-admission-policy/src"
+        sys.path.insert(0, str(project_src))
+        from ai_native_release_admission.cli import demo as release_admission_demo
+        return release_admission_demo()
     if name == "agent-workspace":
         with WorkspaceSession.temporary() as workspace:
             workspace.stage_file("src/service.py", "def run(): return True")
@@ -349,7 +355,7 @@ def main() -> None:
         "multimodal-rag", "inference-optimizer", "synthetic-privacy", "redteam-lab",
         "long-horizon-agent", "research-agent", "time-series-ml", "distillation-lab",
         "reward-optimization", "autonomous-ml-engineer", "production-model-gateway",
-        "production-rag", "production-readiness", "ai-native-sdlc", "repo-intelligence", "agent-workspace", "release-attestation", "sbom-policy"
+        "production-rag", "production-readiness", "ai-native-sdlc", "repo-intelligence", "agent-workspace", "release-attestation", "sbom-policy", "release-admission"
     ])
     args = parser.parse_args()
     print(json.dumps(demo(args.demo), indent=2, default=str))
