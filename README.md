@@ -2,13 +2,13 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/AI--Native%20Engineering-Active-0F766E?style=for-the-badge" alt="Active AI-native engineering portfolio" />
-  <img src="https://img.shields.io/badge/Release-2.11.0-1D4ED8?style=for-the-badge" alt="Release 2.11.0" />
-  <img src="https://img.shields.io/badge/Projects-39-334155?style=for-the-badge" alt="39 project packages" />
+  <img src="https://img.shields.io/badge/Release-2.12.0-1D4ED8?style=for-the-badge" alt="Release 2.12.0" />
+  <img src="https://img.shields.io/badge/Projects-40-334155?style=for-the-badge" alt="40 project packages" />
 </p>
 
 **An engineering portfolio focused on AI-native software delivery, autonomous development workflows, agent governance, quality engineering and verifiable release controls.**
 
-This repository is evolving into a specialist engineering track for the software development lifecycle. Its five independently developed engineering projects now cover SDLC control (Project 35), repository intelligence (Project 36), bounded agent workspaces (Project 37), signed release evidence (Project 38) and software supply-chain inventory and dependency policy (Project 39). The earlier 34-project AI/ML catalogue is retained for continuity; those projects overlap substantially with the broader [BARI Technologies AI/ML & Agentic Engineering Portfolio](https://github.com/DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0) and are not presented as 34 additional unique capabilities.
+This repository is evolving into a specialist engineering track for the software development lifecycle. Its six independently developed engineering projects now cover SDLC control (Project 35), repository intelligence (Project 36), bounded agent workspaces (Project 37), signed release evidence (Project 38), software supply-chain inventory and provenance policy (Project 39), and fail-closed release admission (Project 40). The earlier 34-project AI/ML catalogue is retained for continuity; those projects overlap substantially with the broader [BARI Technologies AI/ML & Agentic Engineering Portfolio](https://github.com/DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0) and are not presented as 34 additional unique capabilities.
 
 ## Featured engineering track
 
@@ -67,11 +67,16 @@ Generates CycloneDX 1.5 SBOMs from declared dependencies, strict pip-compile-sty
 
 [Explore Project 39](projects/39-sbom-dependency-policy/) · [Architecture](projects/39-sbom-dependency-policy/docs/ARCHITECTURE.md)
 
-## CI software-supply-chain evidence
+\n## Project 40 — Release Admission & Deployment Authorization Gate
+
+A deterministic, fail-closed decision engine that composes verified SLSA provenance, candidate artifact digest, SBOM validation, dependency policy, vulnerability results, tests, independent review, acceptance evidence, rollback readiness, runbook and change window. It requires traceable human approval from someone other than the requesting agent. It returns ALLOW or BLOCK with machine-readable checks and blockers; it never deploys, merges, publishes or executes candidate code.
+
+[Explore Project 40](projects/40-release-admission-policy/) · [Architecture](projects/40-release-admission-policy/docs/ARCHITECTURE.md) · [Threat model](projects/40-release-admission-policy/docs/THREAT_MODEL.md)
+\n## CI software-supply-chain evidence
 
 The root CI workflow resolves selected project extras into a hash-locked pip-compile requirements file, generates and validates a lockfile SBOM, downloads the locked distributions and verifies their SHA-256 digests, inventories the actual Python build-runner environment, and runs pip-audit against the PyPI Advisory Database as a blocking security gate. The latest verified run checked 45 of 45 downloaded distributions against 1,101 recorded hashes and reported zero findings in both vulnerability scans. On main-branch pushes, the built wheel also receives a GitHub SLSA v1 provenance attestation; CI verifies the signature with GitHub CLI, then Project 39 applies a reusable fail-closed policy to the repository identity, exact signer workflow, `refs/heads/main`, source commit, GitHub OIDC issuer, GitHub-hosted runner, SLSA predicate, actual wheel digest and Rekor timestamp. Latest verified wheel attestation: [GitHub Artifact Attestation 83991790](https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/attestations/83991790).
 
-The `qa-evidence` artifact retains the lockfile, lockfile SBOM, environment SBOM, downloaded-artifact verification report, vulnerability reports, GitHub provenance verification JSON and canonical SBOM digests. The lockfile parser preserves hashes but does not infer dependency ancestry; the environment SBOM is a separate installed-environment snapshot.
+The `qa-evidence` artifact retains the lockfile, lockfile SBOM, environment SBOM, downloaded-artifact verification report, vulnerability reports, GitHub provenance verification JSON, Project 38/39/40 standalone test summaries and canonical SBOM digests. Project 40's demonstration intentionally returns BLOCK while independent human approval is pending. The lockfile parser preserves hashes but does not infer dependency ancestry; the environment SBOM is a separate installed-environment snapshot.
 
 Security remediation evidence: [Cryptography advisory findings, dependency floor and verified zero-finding CI audit](docs/SECURITY_ADVISORY_REMEDIATION.md).
 
@@ -96,7 +101,7 @@ python -m ai_native_portfolio.cli ai-native-sdlc
 python -m ai_native_portfolio.cli repo-intelligence
 python -m ai_native_portfolio.cli agent-workspace
 python -m ai_native_portfolio.cli release-attestation
-python -m ai_native_portfolio.cli sbom-policy
+python -m ai_native_portfolio.cli sbom-policy\npython -m ai_native_portfolio.cli release-admission
 ```
 
 Run Project 35 independently:
