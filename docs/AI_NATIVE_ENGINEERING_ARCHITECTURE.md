@@ -28,7 +28,7 @@ Project 39 generates CycloneDX 1.5 SBOMs from declared Python dependencies, stri
 
 Root CI resolves selected project extras into a hash-locked requirements file, downloads the locked distributions with pip hash enforcement, and independently verifies each downloaded wheel/source archive against the lockfile SHA-256 set. It then validates lockfile and installed-environment SBOMs and runs blocking pip-audit scans against both the resolved lock and installed environment.
 
-On pushes to `main`, CI builds the portfolio wheel and generates a GitHub Artifact Attestation with `actions/attest@v4`. GitHub issues the short-lived OIDC/Sigstore signing identity. CI then runs `gh attestation verify` with the repository and exact `.github/workflows/ci.yml` signer workflow constrained. The workflow checks the verified certificate, SLSA v1 predicate and subject digest against the wheel. Pull-request runs do not generate release attestations.
+On pushes to `main`, CI builds the portfolio wheel and generates a GitHub Artifact Attestation with `actions/attest@v4`. GitHub issues the short-lived OIDC/Sigstore signing identity. CI then runs `gh attestation verify` with the repository and exact `.github/workflows/ci.yml` signer workflow constrained. The workflow constrains verification to `refs/heads/main`, the GitHub Actions OIDC issuer, GitHub-hosted runners, this repository and the exact `.github/workflows/ci.yml` signer. It checks the verified certificate, SLSA v1 predicate and subject digest against the wheel. Pull-request runs do not generate release attestations.
 
 ```mermaid
 flowchart TD
