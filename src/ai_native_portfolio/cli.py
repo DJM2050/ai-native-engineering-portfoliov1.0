@@ -10,6 +10,7 @@ from .code_review_sentinel import review_python, risk_score
 from .self_healing import ServiceSignal, diagnose
 from .eval_lab import run_eval, summarize
 from .models import EvalCase, Risk, ToolRequest
+from .sdlc_orchestrator import AINativeSDLCOrchestrator, GateResult, SDLCRequest
 from .context_memory import ContextDoc, RepositoryMemory
 from .finops_router import ModelProfile, RouteRequest, route
 from .control_plane import ControlPlane, Mission
@@ -204,6 +205,18 @@ def demo(name: str) -> dict:
         repo_root = Path(__file__).resolve().parents[2]
         artifacts = validate_deployment_artifacts(repo_root).to_dict()
         return {"config": config, "deployment_artifacts": artifacts}
+    if name == "ai-native-sdlc":
+        flow = AINativeSDLCOrchestrator(
+            planner=lambda req: ("inspect repository", "implement scoped change", "run tests", "independent review", "verify acceptance"),
+            implementer=lambda req, plan: "synthetic-candidate-artifact",
+            tester=lambda req, art: GateResult(True, "Synthetic tests passed", "test://local/35"),
+            reviewer=lambda req, art: GateResult(True, "Independent review passed", "review://local/35"),
+            verifier=lambda req, art: GateResult(True, "Acceptance verified", "eval://local/35"),
+        )
+        request = SDLCRequest("DEMO-35", "Demonstrate governed AI-native delivery",
+            "synthetic/example-service", "synthetic-base-sha",
+            ("tests pass", "review passes", "acceptance verified"), "medium", True)
+        return flow.run(request).to_dict()
     raise SystemExit(f"Unknown demo: {name}")
 
 
@@ -218,7 +231,7 @@ def main() -> None:
         "multimodal-rag", "inference-optimizer", "synthetic-privacy", "redteam-lab",
         "long-horizon-agent", "research-agent", "time-series-ml", "distillation-lab",
         "reward-optimization", "autonomous-ml-engineer", "production-model-gateway",
-        "production-rag", "production-readiness"
+        "production-rag", "production-readiness", "ai-native-sdlc"
     ])
     args = parser.parse_args()
     print(json.dumps(demo(args.demo), indent=2, default=str))
