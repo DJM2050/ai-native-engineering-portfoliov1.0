@@ -3,6 +3,7 @@ from __future__ import annotations
 import ast
 import json
 import os
+import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -64,11 +65,12 @@ def test_count() -> int:
 
 
 def project_test_count(project_slug: str) -> int:
-    total = 0
-    for path in (ROOT / "projects" / project_slug / "tests").glob("test_*.py"):
-        tree = ast.parse(path.read_text(encoding="utf-8"))
-        total += sum(isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and n.name.startswith("test_") for n in ast.walk(tree))
-    return total
+    project_number = project_slug.split("-", 1)[0]
+    result_file = ROOT / "reports" / f"project-{project_number}-tests.txt"
+    if not result_file.exists():
+        return 0
+    match = re.search(r"(\\d+) passed", result_file.read_text(encoding="utf-8"))
+    return int(match.group(1)) if match else 0
 
 
 def coverage_percent() -> float | None:
