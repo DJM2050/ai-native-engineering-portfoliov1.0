@@ -28,7 +28,7 @@ pip download --require-hashes --no-deps -r requirements.lock --dest dist/package
 ai-native-sbom verify-artifacts --lockfile requirements.lock --artifacts-dir dist/packages --output dist/artifact-verification.json
 ```
 
-The verifier requires SHA-256 hashes for every lock entry, rejects any downloaded distribution whose digest is not listed, and reports each matched package. It verifies digest membership only; it does not inspect wheel metadata or attest to separately deployed files. Root CI performs this check and publishes the verification report.
+The verifier requires SHA-256 hashes for every lock entry, rejects any downloaded distribution whose digest is not listed, and reports each matched package. It verifies digest membership only; it does not inspect wheel metadata or attest to separately deployed files. Root CI performs this check and publishes the verification report. On main-branch pushes, the root workflow also generates SLSA v1 provenance for the built portfolio wheel using GitHub Artifact Attestations and verifies it with the repository and exact CI signer workflow constrained. This is a root build control, not part of the standalone Project 39 CLI.
 
 ## Other workflows
 
