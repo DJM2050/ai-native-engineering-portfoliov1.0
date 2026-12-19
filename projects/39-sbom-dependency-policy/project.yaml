@@ -1,7 +1,7 @@
 id: "39"
 slug: "39-sbom-dependency-policy"
 title: "SBOM Generator & Dependency Policy Gate"
-release: "2.7.0"
+release: "2.8.0"
 status: "tested-reference-prototype"
 primary_demo: "sbom-policy"
 engineering_signal: "declared + hash-locked dependencies → CycloneDX SBOM → dual advisory scans → signed release evidence"
