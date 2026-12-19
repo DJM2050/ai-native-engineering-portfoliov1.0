@@ -10,7 +10,7 @@ Generates deterministic CycloneDX 1.5 software bills of materials from declared 
 - **Policy and integrity:** validates internal CycloneDX dependency references, checks version pinning and denied package names, and calculates a canonical SHA-256 digest.
 - **Project 38 integration:** the SBOM digest can be included as a material in the signed evidence envelope.
 
-## Quick start
+## Resolved lockfile mode\n\nThe parser accepts a strict pip-compile-style lockfile containing exact `name==version` pins and optional `--hash=sha256:` values. It preserves package hashes and environment markers in CycloneDX components. It deliberately does not infer parent/child dependency edges from comments or package ordering; the lockfile SBOM labels those relationships as not asserted. Unsupported directives, non-exact pins, non-SHA-256 hashes and malformed digests fail closed.\n\nGenerate and validate:\n\n```bash\nai-native-sbom lockfile --lockfile requirements.lock --name sample-service --version 1.0.0 --output dist/lockfile-sbom.json\nai-native-sbom check --sbom dist/lockfile-sbom.json\n```\n\n## Quick start
 
 ```bash
 pip install -e ".[test]"
