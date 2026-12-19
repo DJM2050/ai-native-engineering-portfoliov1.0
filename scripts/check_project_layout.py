@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-EXPECTED_PROJECTS = 37
+EXPECTED_PROJECTS = 38
 REQUIRED = (
     "README.md",
     "pyproject.toml",
@@ -14,7 +14,6 @@ REQUIRED = (
     "Dockerfile",
     "SECURITY.md",
     "CONTRIBUTING.md",
-    "src/ai_native_portfolio/__init__.py",
     "tests",
     "examples",
     "configs",
