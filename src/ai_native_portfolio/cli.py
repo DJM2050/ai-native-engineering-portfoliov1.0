@@ -243,10 +243,52 @@ def demo(name: str) -> dict:
         request = SDLCRequest("DEMO-35", "Demonstrate governed AI-native delivery",
             "synthetic/example-service", "synthetic-base-sha",
             ("tests pass in external CI", "review passes", "acceptance verified"), "medium", True)
+        import sys
+        import hashlib
+        project_src = Path(__file__).resolve().parents[2] / "projects/38-signed-evidence-attestation/src"
+        sys.path.insert(0, str(project_src))
+        from ai_native_attestation.attestation import (
+            create_attestation, generate_keypair_pem, public_key_id, verify_attestation, sha256_file
+        )
+        with TemporaryDirectory(prefix="ai-native-evidence-") as evidence_dir:
+            subject = Path(evidence_dir) / "workspace-evidence.json"
+            subject.write_text(workspace_artifact, encoding="utf-8")
+            private_pem, public_pem = generate_keypair_pem()
+            impact_material = hashlib.sha256(
+                json.dumps(impact.to_dict(), sort_keys=True, default=str).encode("utf-8")
+            ).hexdigest()
+            signed_evidence = create_attestation(
+                subject,
+                subject_name="synthetic-agent-workspace-evidence.json",
+                test_results=[{
+                    "suite": "workspace-policy-validation",
+                    "status": "passed",
+                    "assertions": 3,
+                    "note": "Staged source tests are not executed by this demonstration",
+                }],
+                policy_checks=[
+                    {"policy": "workspace-path-and-extension-policy", "status": "passed"},
+                    {"policy": "workspace-resource-budget", "status": "passed"},
+                    {"policy": "staged-test-file-presence", "status": "passed"},
+                ],
+                materials=[{"name": "synthetic-repository-impact-fixture", "sha256": impact_material}],
+                private_key_pem=private_pem,
+            )
+            signature_check = verify_attestation(
+                signed_evidence,
+                trusted_keys={public_key_id(public_pem): public_pem},
+                subject_path=subject,
+            )
         return {
             "repository_impact": impact.to_dict(),
             "workspace": workspace_report,
             "sdlc": flow.run(request).to_dict(),
+            "attestation": {
+                "verification": signature_check,
+                "envelope": signed_evidence,
+                "private_key_persisted": False,
+                "scope": "workspace policy evidence only; candidate source tests are not executed",
+            },
         }
     if name == "repo-intelligence":
         with TemporaryDirectory() as directory:
