@@ -1,0 +1,11 @@
+id: "35"
+slug: "35-ai-native-sdlc-control-system"
+title: "AI-Native SDLC Control System"
+release: "2.3.0"
+status: "tested-reference-prototype"
+primary_demo: "ai-native-sdlc"
+engineering_signal: "requirements → implementation → tests → independent review → acceptance → human release authorization"
+data_classification: "synthetic/reference"
+nda_boundary: "public-safe"
+standalone: true
+root_dependency: false
