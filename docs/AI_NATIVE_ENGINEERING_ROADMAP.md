@@ -8,7 +8,7 @@ Build an independently evolving portfolio for AI-native software engineering and
 2. **Repository intelligence:** Project 36 delivers Python AST import graphs, transitive dependency impact and inferred affected-test mapping. ADR retrieval, ownership-aware planning and multi-language indexing remain future extensions.
 3. **Isolated implementation workers:** Project 37 establishes bounded candidate-file staging, path/secret/symlink policy, resource limits and integrity checks. Actual untrusted-code execution still requires a separately hardened OS/container sandbox and scoped credentials.
 4. **Verification fabric:** unit/integration/security/performance tests, mutation testing, independent reviewers and acceptance traceability.
-5. **Release governance:** signed evidence bundles, protected-branch integration, approval identity, canary policy and rollback orchestration. No automatic deployment until separately authorized and validated.
+5. **Release governance:** Project 38 implements signed evidence bundles, artifact digests and Ed25519 verification against an explicit trusted-key registry. Protected-branch integration, approval identity binding, trusted timestamps, key rotation/revocation, SBOM provenance, canary policy and rollback orchestration remain future work. No automatic deployment until separately authorized and validated.
 
 ## Quality gates
 - Every capability has deterministic tests and an explicit threat model.
