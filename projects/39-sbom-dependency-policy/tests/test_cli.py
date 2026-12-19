@@ -52,3 +52,11 @@ def test_lockfile_cli_generates_and_checks_sbom(tmp_path, capsys):
     checked = json.loads(capsys.readouterr().out)
     assert checked["validation"]["valid"] is True
     assert checked["policy"]["passed"] is True
+
+def test_lockfile_cli_rejects_invalid_lockfile(tmp_path):
+    lockfile = tmp_path / "requirements.lock"
+    lockfile.write_text("requests>=2.0\n", encoding="utf-8")
+    output = tmp_path / "sbom.json"
+    with pytest.raises(Exception):
+        main(["lockfile", "--lockfile", str(lockfile), "--name", "app", "--version", "1", "--output", str(output)])
+    assert not output.exists()
