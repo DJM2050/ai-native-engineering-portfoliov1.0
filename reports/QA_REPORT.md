@@ -2,7 +2,7 @@
 
 **Release:** v2.9.0
 
-**Status:** PASS — [root GitHub Actions run 50532290662](https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/actions/runs/50532290662) · [Project 39 standalone run 50532290781](https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/actions/runs/50532290781)
+**Status:** PASS — [root GitHub Actions run 50532636844](https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/actions/runs/50532636844) · [Project 39 standalone run 50532290781](https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/actions/runs/50532290781)
 
 **Portfolio projects:** 39
 
@@ -49,7 +49,7 @@ The root CI run resolves the selected project extras into a hash-locked pip-comp
 | Environment pip-audit findings | 0 across 71 installed components |
 | Resolved cryptography | 50.0.2 |
 
-Lockfile SBOM SHA-256: `37aa254424b842d1839ba95f41d41734188b31933f7cf34ace6d6cbbeaf23381`.
+Lockfile SBOM SHA-256: `4f03a0b447c1c589e011a7c4d5b6bbcd9945d9746ff9210df738279579e8078c`.
 
 The lockfile parser preserves exact package versions, environment markers and SHA-256 hashes. CI downloaded 45 distribution files and verified all 45 file digests against the lockfile, with zero unmatched artifacts. The verifier confirms hash membership only; it does not inspect package metadata or verify the final application wheel/container. It does not infer parent-child dependency edges that are not encoded by the supported lockfile format. Both pip-audit reports are point-in-time scans of the resolved lockfile and installed CI environment; they are not guarantees about separately deployed artifacts or future dependency resolutions.
 
