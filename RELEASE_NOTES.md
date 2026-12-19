@@ -1,3 +1,14 @@
+# v2.6.0 — Signed Evidence Bundle & Release Attestation
+
+- Added Project 38: Ed25519-signed evidence bundles and release attestations.
+- Bound candidate SHA-256 digests to test results, policy checks, materials, signer identity and timestamp.
+- Added explicit trusted-public-key verification; an embedded key alone is not a trust anchor.
+- Added fail-closed handling for unknown signers, altered evidence, modified subject artifacts and failed test/policy results.
+- Added synthetic demo with ephemeral signing key and no private-key persistence.
+- Integrated Project 38 into the root CLI and automated demo evidence.
+- Expanded the repository to 38 project packages and 39 runnable demos.
+- Production key custody, rotation, revocation, trusted timestamping and release/deployment integration remain out of scope.
+
 # v2.5.0 — Agent Workspace Guard & Change Staging
 
 - Added Project 37: Agent Workspace Guard & Change Staging.
