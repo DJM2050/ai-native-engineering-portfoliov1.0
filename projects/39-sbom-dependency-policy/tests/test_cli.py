@@ -60,3 +60,18 @@ def test_lockfile_cli_rejects_invalid_lockfile(tmp_path):
     with pytest.raises(Exception):
         main(["lockfile", "--lockfile", str(lockfile), "--name", "app", "--version", "1", "--output", str(output)])
     assert not output.exists()
+
+def test_verify_artifacts_cli_writes_a_verification_report(tmp_path, capsys):
+    import hashlib
+    payload = b"wheel payload"
+    digest = hashlib.sha256(payload).hexdigest()
+    lockfile = tmp_path / "requirements.lock"
+    lockfile.write_text(f"sample==1.0.0 --hash=sha256:{digest}\\n", encoding="utf-8")
+    artifacts = tmp_path / "downloads"
+    artifacts.mkdir()
+    (artifacts / "sample-1.0.0.whl").write_bytes(payload)
+    output = tmp_path / "reports" / "artifact-verification.json"
+    main(["verify-artifacts", "--lockfile", str(lockfile), "--artifacts-dir", str(artifacts), "--output", str(output)])
+    result = json.loads(capsys.readouterr().out)
+    assert result["passed"] is True
+    assert json.loads(output.read_text(encoding="utf-8"))["artifacts_verified"] == 1
