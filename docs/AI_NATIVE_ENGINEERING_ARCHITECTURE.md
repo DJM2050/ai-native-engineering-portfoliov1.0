@@ -45,4 +45,4 @@ flowchart LR
   H --> A[Release authorization record]
 ```
 
-The two projects are separately testable. Project 36 is a context-analysis input; Project 35 owns the release-gate state machine. Neither component performs Git writes, merges or deployments.
+The three projects are separately testable. Project 36 supplies repository context; Project 35 owns the release-gate state machine; Project 37 validates candidate file staging. None executes candidate code, performs Git writes, merges or deploys.
