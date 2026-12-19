@@ -47,6 +47,7 @@ NAMES = [
     "production-rag",
     "production-readiness",
     "ai-native-sdlc",
+    "repo-intelligence",
 ]
 
 
