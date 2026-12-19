@@ -11,4 +11,4 @@ Automated tests cover:
 - Fail-closed behavior for missing certificates, empty verification results, wrong signer claims, wrong source commit, tampered subject digest and absent transparency timestamps.
 - CLI generation of a machine-readable provenance policy result.
 
-Acceptance: valid CycloneDX 1.5 structure; stable digest for identical inputs; unknown dependency references rejected; malformed hashes and unsupported lockfile syntax rejected; downloaded distribution bytes must match lockfile hashes; provenance must be backed by successful GitHub CLI verification and match the exact policy. Project 39 standalone suite: 48 tests.
+Acceptance: valid CycloneDX 1.5 structure; stable digest for identical inputs; unknown dependency references rejected; malformed hashes and unsupported lockfile syntax rejected; downloaded distribution bytes must match lockfile hashes; provenance must be backed by successful GitHub CLI verification and match the exact policy. Project 39 standalone suite: 47 tests.
