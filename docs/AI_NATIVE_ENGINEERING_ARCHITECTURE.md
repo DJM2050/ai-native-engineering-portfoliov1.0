@@ -73,6 +73,27 @@ flowchart LR
   H --> R[External protected release system]
 ```
 
+## Release admission and deployment authorization (Project 40)
+
+Project 40 composes upstream evidence into a deterministic release decision. It requires the candidate digest to match the attested artifact, the attestation source commit to match the candidate, validated SBOM and dependency policy, successful vulnerability scan within threshold, passing tests/review/acceptance, independent human approval, an allowed target, rollback plan, runbook and approved change window. Any failed check yields BLOCK; all checks must pass for ALLOW.
+
+The component emits a machine-readable authorization record with `deployment_performed=false`. It does not deploy, merge, publish or execute candidate code. A separately protected deployment controller must independently verify the original evidence and authorization record.
+
+```mermaid
+flowchart TD
+  A[Candidate digest + source commit] --> B[Project 39 SLSA provenance policy]
+  B --> C[Project 39 SBOM + dependency policy]
+  C --> D[Lockfile + environment vulnerability scans]
+  D --> E[Project 38 signed evidence]
+  E --> F[Tests + independent review + acceptance]
+  F --> G[Independent human approval]
+  G --> H[Rollback + runbook + change window]
+  H --> I[Project 40 admission decision]
+  I -->|BLOCK| J[Machine-readable blockers]
+  I -->|ALLOW| K[Release authorization record]
+  K --> L[External protected deployment controller]
+```
+
 ## Core trust boundaries
 - Agents propose plans and candidate artifacts; they do not approve their own work.
 - Test, review and acceptance evidence are separate typed contracts.
