@@ -1,7 +1,7 @@
 from __future__ import annotations
 import argparse, json, tempfile
 from pathlib import Path
-from .sbom import build_sbom, evaluate_policy, read_requirements, validate_sbom, sbom_digest
+from .sbom import build_sbom, evaluate_policy, read_environment, read_requirements, validate_sbom, sbom_digest
 
 def demo() -> dict:
     with tempfile.TemporaryDirectory(prefix="sbom-demo-") as directory:
@@ -19,6 +19,10 @@ def main(argv: list[str] | None = None) -> None:
     generate.add_argument("--name", required=True)
     generate.add_argument("--version", required=True)
     generate.add_argument("--output", type=Path, required=True)
+    environment = sub.add_parser("environment", help="Inventory installed Python distributions without asserting dependency edges")
+    environment.add_argument("--name", default="python-runtime-environment")
+    environment.add_argument("--version", default="0.0.0")
+    environment.add_argument("--output", type=Path, required=True)
     check = sub.add_parser("check")
     check.add_argument("--sbom", type=Path, required=True)
     check.add_argument("--allow-unpinned", action="store_true")
@@ -29,17 +33,19 @@ def main(argv: list[str] | None = None) -> None:
         return
     if args.command == "generate":
         bom = build_sbom({"name": args.name, "version": args.version}, read_requirements(args.requirements))
-        args.output.parent.mkdir(parents=True, exist_ok=True)
-        args.output.write_text(json.dumps(bom, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-        print(json.dumps({"generated": True, "components": len(bom["components"]), "sha256": sbom_digest(bom)}))
-        return
-    if args.command == "check":
+    elif args.command == "environment":
+        packages = read_environment()
+        bom = build_sbom({"name": args.name, "version": args.version}, packages, root_dependencies=False, inventory_mode="installed-python-environment")
+    elif args.command == "check":
         bom = json.loads(args.sbom.read_text(encoding="utf-8"))
         result = {"validation": validate_sbom(bom), "policy": evaluate_policy(bom, require_pinned=not args.allow_unpinned, denied_packages=tuple(args.deny_package))}
         print(json.dumps(result, indent=2))
         if not result["validation"]["valid"] or not result["policy"]["passed"]:
             raise SystemExit(1)
         return
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(bom, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    print(json.dumps({"generated": True, "components": len(bom["components"]), "sha256": sbom_digest(bom), "inventory_mode": bom.get("metadata", {}).get("properties", [{"value": "declared-dependencies"}])[0]["value"]}))
 
 if __name__ == "__main__":
     main()
