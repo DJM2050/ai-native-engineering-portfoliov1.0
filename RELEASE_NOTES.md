@@ -1,3 +1,15 @@
+# v2.11.0 — Reusable SLSA Provenance Policy Gate
+
+- Added a reusable Project 39 provenance-policy module and `ai-native-sbom verify-provenance` CLI command.
+- The policy consumes JSON emitted by a successful `gh attestation verify` invocation; cryptographic DSSE/Sigstore verification remains delegated to GitHub CLI.
+- Validates the certificate issuer, repository, main-branch ref, exact workflow URI/name, source commit/workflow digests, GitHub-hosted runner and push trigger.
+- Validates SLSA v1 predicate type, actual wheel filename/SHA-256 subject digest and verified Rekor transparency-log timestamp.
+- Replaced the inline workflow verification script with the reusable Project 39 policy gate.
+- Added 21 provenance-policy test cases and a CLI test; Project 39 now has **47 standalone tests**.
+- Root QA now executes Project 38 and Project 39 standalone test suites and retains their test summaries in the evidence artifact.
+- Latest verified root run passed 165 root tests, 11 Project 38 tests and 47 Project 39 tests; 45/45 downloaded package artifacts verified; both pip-audit scans returned zero findings; SLSA provenance policy passed.
+- Scope boundary: the policy module does not perform cryptographic signature verification, prove source-code safety, or authorize deployment.
+
 # v2.10.0 — GitHub SLSA Build Provenance
 
 - Added GitHub Artifact Attestations to the main-branch release-wheel workflow using `actions/attest@v4`.
