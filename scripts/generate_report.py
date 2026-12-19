@@ -69,7 +69,7 @@ def project_test_count(project_slug: str) -> int:
     result_file = ROOT / "reports" / f"project-{project_number}-tests.txt"
     if not result_file.exists():
         return 0
-    match = re.search(r"(\\d+) passed", result_file.read_text(encoding="utf-8"))
+    match = re.search(r"(\d+) passed", result_file.read_text(encoding="utf-8"))
     return int(match.group(1)) if match else 0
 
 
