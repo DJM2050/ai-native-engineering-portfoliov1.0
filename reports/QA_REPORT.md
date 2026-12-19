@@ -2,13 +2,15 @@
 
 **Release:** v2.6.0
 
-**Status:** PASS — GitHub Actions run [50515901301](https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/actions/runs/50515901301)
+**Status:** PASS — GitHub Actions run [50516171599](https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/actions/runs/50515901301)
 
 **Portfolio projects:** 38
 
 **Runnable demos exercised:** 39
 
-**Automated tests:** 165/165 PASS
+**Root automated tests:** 165/165 PASS
+
+**Project 38 standalone tests:** 11/11 PASS — [standalone CI run](https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/actions/runs/50516171633)
 
 **Code coverage:** 98%
 
@@ -25,7 +27,7 @@
 - Production model-gateway and RAG adapter contract tests: PASS
 - AgentOps/OpenTelemetry and FastAPI integration tests: PASS
 - Tool-policy denial, workspace-escape and human-approval tests: PASS
-- Project 38 Ed25519 signing and trusted-key verification: PASS
+- Project 38 Ed25519 signing and trusted-key verification: PASS (11/11 standalone tests)
 - Wheel build: PASS
 
 ## Project 38 evidence boundary
