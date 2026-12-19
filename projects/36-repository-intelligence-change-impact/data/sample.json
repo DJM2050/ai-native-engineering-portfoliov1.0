@@ -1,0 +1,7 @@
+{
+  "project_id": "36",
+  "purpose": "synthetic import dependency graph",
+  "changed_path": "service.py",
+  "expected_impacted_modules": ["service", "api", "tests.test_api"],
+  "expected_affected_tests": ["tests.test_api"]
+}
