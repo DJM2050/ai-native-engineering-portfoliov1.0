@@ -75,10 +75,12 @@ def supply_chain_summary() -> dict | None:
     reports = ROOT / "reports" / "supply-chain"
     lock_path = reports / "lockfile-sbom.json"
     audit_path = reports / "vulnerability-audit.cdx.json"
-    if not lock_path.exists() or not audit_path.exists():
+    lock_audit_path = reports / "lockfile-vulnerability-audit.cdx.json"
+    if not lock_path.exists() or not audit_path.exists() or not lock_audit_path.exists():
         return None
     lock_bom = json.loads(lock_path.read_text(encoding="utf-8"))
     audit_bom = json.loads(audit_path.read_text(encoding="utf-8"))
+    lock_audit_bom = json.loads(lock_audit_path.read_text(encoding="utf-8"))
     components = lock_bom.get("components", [])
     hashes = sum(len(item.get("hashes", [])) for item in components)
     crypto = next((item.get("version") for item in components if item.get("name", "").lower() == "cryptography"), "not present")
@@ -86,8 +88,10 @@ def supply_chain_summary() -> dict | None:
         "lockfile_components": len(components),
         "lockfile_hashes": hashes,
         "cryptography_version": crypto,
-        "vulnerabilities": len(audit_bom.get("vulnerabilities", [])),
-        "audit_components": len(audit_bom.get("components", [])),
+        "environment_vulnerabilities": len(audit_bom.get("vulnerabilities", [])),
+        "environment_audit_components": len(audit_bom.get("components", [])),
+        "lockfile_vulnerabilities": len(lock_audit_bom.get("vulnerabilities", [])),
+        "lockfile_audit_components": len(lock_audit_bom.get("components", [])),
         "lockfile_digest": (reports / "lockfile-sbom.sha256").read_text(encoding="utf-8").strip() if (reports / "lockfile-sbom.sha256").exists() else "not recorded",
     }
 
@@ -109,8 +113,10 @@ if supply_chain:
         f"Resolved lockfile SBOM: {supply_chain['lockfile_components']} packages with "
         f"{supply_chain['lockfile_hashes']} SHA-256 package hashes. "
         f"Resolved cryptography: {supply_chain['cryptography_version']}. "
-        f"pip-audit findings: {supply_chain['vulnerabilities']} across "
-        f"{supply_chain['audit_components']} installed components. "
+        f"pip-audit findings: {supply_chain['lockfile_vulnerabilities']} across "
+        f"{supply_chain['lockfile_audit_components']} locked packages and "
+        f"{supply_chain['environment_vulnerabilities']} across "
+        f"{supply_chain['environment_audit_components']} installed components. "
         f"Lockfile SBOM digest: {supply_chain['lockfile_digest']}."
     )
 else:
@@ -175,6 +181,6 @@ Public claims remain limited to measured local QA evidence; these BARI Technolog
 """
 (ROOT / "reports" / "QA_REPORT.md").write_text(md, encoding="utf-8")
 
-html = f"""<!doctype html><html><head><meta charset='utf-8'><title>AI-Native Portfolio QA</title><style>body{{font-family:system-ui;max-width:1000px;margin:40px auto;padding:0 20px}}.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}}.card{{border:1px solid #ddd;border-radius:12px;padding:16px}}code{{background:#f4f4f4;padding:2px 4px}}h1{{margin-bottom:6px}}</style></head><body><h1>AI-Native Engineering Portfolio</h1><p>QA status: <strong>PASS</strong></p><p>{count} automated tests · {cov_text} coverage · {len(NAMES)} runnable demos</p><p>Measured demo: profile-flow datastore requests reduced from <strong>2 to 1</strong> ({reduction:.0f}%).</p><p>Supply-chain evidence: {supply_chain['lockfile_components'] if supply_chain else 'not recorded'} lockfile packages · {supply_chain['lockfile_hashes'] if supply_chain else 'not recorded'} hashes · {supply_chain['vulnerabilities'] if supply_chain else 'not recorded'} advisory findings.</p><div class='grid'>""" + "".join(f"<div class='card'><h3>{n}</h3><p>Runnable demo + automated test coverage.</p></div>" for n in NAMES) + "</div><p><small>Local demonstration metrics are not claims of production-wide impact.</small></p></body></html>"
+html = f"""<!doctype html><html><head><meta charset='utf-8'><title>AI-Native Portfolio QA</title><style>body{{font-family:system-ui;max-width:1000px;margin:40px auto;padding:0 20px}}.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}}.card{{border:1px solid #ddd;border-radius:12px;padding:16px}}code{{background:#f4f4f4;padding:2px 4px}}h1{{margin-bottom:6px}}</style></head><body><h1>AI-Native Engineering Portfolio</h1><p>QA status: <strong>PASS</strong></p><p>{count} automated tests · {cov_text} coverage · {len(NAMES)} runnable demos</p><p>Measured demo: profile-flow datastore requests reduced from <strong>2 to 1</strong> ({reduction:.0f}%).</p><p>Supply-chain evidence: {supply_chain['lockfile_components'] if supply_chain else 'not recorded'} lockfile packages · {supply_chain['lockfile_hashes'] if supply_chain else 'not recorded'} hashes · {supply_chain['lockfile_vulnerabilities'] if supply_chain else 'not recorded'} lockfile findings / {supply_chain['environment_vulnerabilities'] if supply_chain else 'not recorded'} environment findings.</p><div class='grid'>""" + "".join(f"<div class='card'><h3>{n}</h3><p>Runnable demo + automated test coverage.</p></div>" for n in NAMES) + "</div><p><small>Local demonstration metrics are not claims of production-wide impact.</small></p></body></html>"
 (ROOT / "dashboard" / "index.html").write_text(html, encoding="utf-8")
 print("generated reports/demo-results.json, reports/QA_REPORT.md, dashboard/index.html")
