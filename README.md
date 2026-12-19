@@ -2,8 +2,8 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/AI--Native%20Engineering-Active-0F766E?style=for-the-badge" alt="Active AI-native engineering portfolio" />
-  <img src="https://img.shields.io/badge/Release-2.4.0-1D4ED8?style=for-the-badge" alt="Release 2.3.0" />
-  <img src="https://img.shields.io/badge/Projects-36-334155?style=for-the-badge" alt="35 project packages" />
+  <img src="https://img.shields.io/badge/Release-2.4.0-1D4ED8?style=for-the-badge" alt="Release 2.4.0" />
+  <img src="https://img.shields.io/badge/Projects-36-334155?style=for-the-badge" alt="36 project packages" />
 </p>
 
 **An engineering portfolio focused on AI-native software delivery, autonomous development workflows, agent governance, quality engineering and verifiable release controls.**
@@ -43,7 +43,9 @@ flowchart TD
 
 </details>
 
-## Project 36 — Repository Intelligence & Change Impact Analyzer\n\nA read-only Python AST analyzer that builds local import graphs, follows transitive dependencies, maps affected tests and flags uncovered impacted modules. It is designed to provide deterministic repository context to Project 35's planning and verification adapters.\n\n[Explore Project 36](projects/36-repository-intelligence-change-impact/) · [Architecture](projects/36-repository-intelligence-change-impact/docs/ARCHITECTURE.md)\n\n## Engineering domains
+## Project 36 — Repository Intelligence & Change Impact Analyzer
+
+A read-only Python AST analyzer that builds local import graphs, follows transitive dependencies, maps affected tests and flags uncovered impacted modules. It is designed to provide deterministic repository context to Project 35's planning and verification adapters.\n\n[Explore Project 36](projects/36-repository-intelligence-change-impact/) · [Architecture](projects/36-repository-intelligence-change-impact/docs/ARCHITECTURE.md)\n\n## Engineering domains
 
 | Domain | Focus |
 |---|---|
