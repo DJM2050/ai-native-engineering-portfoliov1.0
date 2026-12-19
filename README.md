@@ -2,7 +2,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/AI--Native%20Engineering-Active-0F766E?style=for-the-badge" alt="Active AI-native engineering portfolio" />
-  <img src="https://img.shields.io/badge/Release-2.10.0-1D4ED8?style=for-the-badge" alt="Release 2.10.0" />
+  <img src="https://img.shields.io/badge/Release-2.11.0-1D4ED8?style=for-the-badge" alt="Release 2.11.0" />
   <img src="https://img.shields.io/badge/Projects-39-334155?style=for-the-badge" alt="39 project packages" />
 </p>
 
@@ -63,13 +63,13 @@ Creates Ed25519-signed evidence envelopes binding a candidate SHA-256 digest to 
 
 ## Project 39 — SBOM Generator & Dependency Policy Gate
 
-Generates CycloneDX 1.5 SBOMs from declared dependencies, strict pip-compile-style resolved lockfiles, and installed Python environments. Lockfile mode preserves exact package versions, SHA-256 artifact hashes and environment markers; a separate verifier checks downloaded distribution bytes against the lockfile. It does not invent parent-child dependency edges. Root CI also runs pip-audit as a blocking advisory gate. The SBOM digest can be included as a signed material in Project 38. License compliance is not inferred.
+Generates CycloneDX 1.5 SBOMs from declared dependencies, strict pip-compile-style resolved lockfiles, and installed Python environments. Lockfile mode preserves exact package versions, SHA-256 artifact hashes and environment markers; a separate verifier checks downloaded distribution bytes against the lockfile. It does not invent parent-child dependency edges. Root CI also runs pip-audit as a blocking advisory gate. The reusable `verify-provenance` policy command validates the verified GitHub certificate, repository, main ref, signer workflow, source commit, OIDC issuer, hosted runner, SLSA predicate, wheel digest and Rekor timestamp after `gh attestation verify` succeeds. The SBOM digest can be included as a signed material in Project 38. License compliance is not inferred.
 
 [Explore Project 39](projects/39-sbom-dependency-policy/) · [Architecture](projects/39-sbom-dependency-policy/docs/ARCHITECTURE.md)
 
 ## CI software-supply-chain evidence
 
-The root CI workflow resolves selected project extras into a hash-locked pip-compile requirements file, generates and validates a lockfile SBOM, downloads the locked distributions and verifies their SHA-256 digests, inventories the actual Python build-runner environment, and runs pip-audit against the PyPI Advisory Database as a blocking security gate. The latest verified run checked 45 of 45 downloaded distributions against 1,101 recorded hashes and reported zero findings in both vulnerability scans. On main-branch pushes, the built wheel also receives a GitHub SLSA v1 provenance attestation; CI verifies the signature, repository identity, exact signer workflow, `refs/heads/main`, GitHub OIDC issuer and GitHub-hosted runner identity using the GitHub CLI. Latest verified wheel attestation: [GitHub Artifact Attestation 83989475](https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/attestations/83989475).
+The root CI workflow resolves selected project extras into a hash-locked pip-compile requirements file, generates and validates a lockfile SBOM, downloads the locked distributions and verifies their SHA-256 digests, inventories the actual Python build-runner environment, and runs pip-audit against the PyPI Advisory Database as a blocking security gate. The latest verified run checked 45 of 45 downloaded distributions against 1,101 recorded hashes and reported zero findings in both vulnerability scans. On main-branch pushes, the built wheel also receives a GitHub SLSA v1 provenance attestation; CI verifies the signature with GitHub CLI, then Project 39 applies a reusable fail-closed policy to the repository identity, exact signer workflow, `refs/heads/main`, source commit, GitHub OIDC issuer, GitHub-hosted runner, SLSA predicate, actual wheel digest and Rekor timestamp. Latest verified wheel attestation: [GitHub Artifact Attestation 83989475](https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/attestations/83989475).
 
 The `qa-evidence` artifact retains the lockfile, lockfile SBOM, environment SBOM, downloaded-artifact verification report, vulnerability reports, GitHub provenance verification JSON and canonical SBOM digests. The lockfile parser preserves hashes but does not infer dependency ancestry; the environment SBOM is a separate installed-environment snapshot.
 
