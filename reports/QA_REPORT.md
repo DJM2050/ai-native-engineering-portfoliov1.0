@@ -2,7 +2,7 @@
 
 **Release:** v2.6.0
 
-**Status:** PASS — GitHub Actions run [50516171599](https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/actions/runs/50515901301)
+**Status:** PASS — GitHub Actions run [50516171599](https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/actions/runs/50516171599)
 
 **Portfolio projects:** 38
 
