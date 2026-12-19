@@ -34,8 +34,8 @@ def main() -> int:
     if root_init != release:
         failures.append(f"root __version__ {root_init!r} != VERSION {release!r}")
     projects = sorted((ROOT / "projects").glob("[0-9][0-9]-*"))
-    if len(projects) != 35:
-        failures.append(f"expected 35 project directories, found {len(projects)}")
+    if len(projects) != 36:
+        failures.append(f"expected 36 project directories, found {len(projects)}")
     for project in projects:
         try:
             package_version = read_toml_version(project / "pyproject.toml")
