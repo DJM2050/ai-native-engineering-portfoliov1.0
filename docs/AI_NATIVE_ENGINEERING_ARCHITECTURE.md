@@ -24,7 +24,7 @@ flowchart TD
 
 ## Software supply-chain inventory (Project 39)
 
-Project 39 generates CycloneDX 1.5 SBOMs from declared Python dependencies, strict pip-compile-style lockfiles and installed environments. Lockfile mode preserves exact versions, SHA-256 hashes and environment markers. Root CI resolves the selected project extras with pip-compile, emits the hash-locked requirements artifact and generates a lockfile SBOM. Because the supported lockfile format does not encode a complete dependency graph, the SBOM records package relationships as not asserted rather than inventing ancestry. Root CI separately runs pip-audit against the PyPI Advisory Database and publishes its CycloneDX vulnerability report.
+Project 39 generates CycloneDX 1.5 SBOMs from declared Python dependencies, strict pip-compile-style lockfiles and installed environments. Lockfile mode preserves exact versions, SHA-256 hashes and environment markers. Root CI resolves the selected project extras with pip-compile, emits the hash-locked requirements artifact and generates a lockfile SBOM. Because the supported lockfile format does not encode a complete dependency graph, the SBOM records package relationships as not asserted rather than inventing ancestry. Root CI runs pip-audit against both the resolved lockfile and installed environment as blocking gates, publishing separate CycloneDX vulnerability reports for each scan.
 
 ```mermaid
 flowchart LR
