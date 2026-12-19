@@ -1,0 +1,17 @@
+# AI-Native Engineering Roadmap
+
+## Focus
+Build an independently evolving portfolio for AI-native software engineering and autonomous delivery, while BARI Technologies remains the broad AI/ML and agentic systems portfolio.
+
+## Phases
+1. **Delivery control plane:** change contracts, task decomposition, typed gates, approval semantics and immutable artifact fingerprints. Project 35 establishes the deterministic reference core.
+2. **Repository intelligence:** architecture/context indexing, dependency and change-impact analysis, ADR retrieval and ownership-aware task planning.
+3. **Isolated implementation workers:** provider-agnostic coding adapters operating in disposable workspaces with scoped credentials and explicit resource limits.
+4. **Verification fabric:** unit/integration/security/performance tests, mutation testing, independent reviewers and acceptance traceability.
+5. **Release governance:** signed evidence bundles, protected-branch integration, approval identity, canary policy and rollback orchestration. No automatic deployment until separately authorized and validated.
+
+## Quality gates
+- Every capability has deterministic tests and an explicit threat model.
+- Human approval is not inferred from agent output.
+- No repository write or execution privileges are included in the core orchestration library.
+- Report measured evidence, not aspirational capability or unverified production claims.
