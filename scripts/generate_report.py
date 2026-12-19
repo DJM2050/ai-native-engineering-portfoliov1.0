@@ -53,6 +53,7 @@ NAMES = [
     "agent-workspace",
     "release-attestation",
     "sbom-policy",
+    "release-admission",
 ]
 
 
@@ -133,6 +134,7 @@ cov = coverage_percent()
 cov_text = f"{cov:.0f}%" if cov is not None else "not recorded"
 project38_tests = project_test_count("38-signed-evidence-attestation")
 project39_tests = project_test_count("39-sbom-dependency-policy")
+project40_tests = project_test_count("40-release-admission-policy")
 supply_chain = supply_chain_summary()
 run_id = os.getenv("GITHUB_RUN_ID")
 repository = os.getenv("GITHUB_REPOSITORY", "DJM2050/ai-native-engineering-portfoliov1.0")
@@ -182,6 +184,8 @@ md = f"""# QA & Demonstration Report
 
 **Project 39 standalone tests:** {project39_tests}/{project39_tests} PASS
 
+**Project 40 standalone tests:** {project40_tests}/{project40_tests} PASS
+
 ## Measured quality-harness result
 
 The local profile-flow demonstration reduced datastore requests from **2 to 1 per operation**, a measured **{reduction:.0f}% reduction** while preserving the same user-visible output. This is a local controlled benchmark only; it is not presented as team-wide or production impact.
@@ -200,6 +204,7 @@ The lockfile SBOM records exact package versions and SHA-256 hashes. The support
 - Overall automated coverage: {cov_text}
 - Project 38 standalone tests: {project38_tests}/{project38_tests} PASS
 - Project 39 standalone tests: {project39_tests}/{project39_tests} PASS
+- Project 40 standalone tests: {project40_tests}/{project40_tests} PASS
 - {project_count} portfolio projects / {len(NAMES)} runnable demos: PASS
 - Public-safe/NDA release review: PASS
 - Secret-hygiene scan: PASS
@@ -228,6 +233,6 @@ Public claims remain limited to measured local QA evidence; these BARI Technolog
 """
 (ROOT / "reports" / "QA_REPORT.md").write_text(md, encoding="utf-8")
 
-html = f"""<!doctype html><html><head><meta charset='utf-8'><title>AI-Native Portfolio QA</title><style>body{{font-family:system-ui;max-width:1000px;margin:40px auto;padding:0 20px}}.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}}.card{{border:1px solid #ddd;border-radius:12px;padding:16px}}code{{background:#f4f4f4;padding:2px 4px}}h1{{margin-bottom:6px}}</style></head><body><h1>AI-Native Engineering Portfolio</h1>{status_html}<p>{count} automated tests · {cov_text} coverage · {len(NAMES)} runnable demos</p><p>Measured demo: profile-flow datastore requests reduced from <strong>2 to 1</strong> ({reduction:.0f}%).</p><p>Supply-chain evidence: {supply_chain['lockfile_components'] if supply_chain else 'not recorded'} lockfile packages · {supply_chain['lockfile_hashes'] if supply_chain else 'not recorded'} hashes · {supply_chain['artifacts_verified'] if supply_chain else 'not recorded'}/{supply_chain['artifacts_examined'] if supply_chain else 'not recorded'} downloaded artifacts verified · {supply_chain['lockfile_vulnerabilities'] if supply_chain else 'not recorded'} lockfile findings / {supply_chain['environment_vulnerabilities'] if supply_chain else 'not recorded'} environment findings · GitHub SLSA provenance {('verified' if supply_chain and supply_chain['github_provenance_verified'] else 'not generated for this event')}.</p><p>Standalone tests: Project 38 {project38_tests}/{project38_tests} · Project 39 {project39_tests}/{project39_tests}.</p><div class='grid'>""" + "".join(f"<div class='card'><h3>{n}</h3><p>Runnable demo + automated test coverage.</p></div>" for n in NAMES) + "</div><p><small>Local demonstration metrics are not claims of production-wide impact.</small></p></body></html>"
+html = f"""<!doctype html><html><head><meta charset='utf-8'><title>AI-Native Portfolio QA</title><style>body{{font-family:system-ui;max-width:1000px;margin:40px auto;padding:0 20px}}.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}}.card{{border:1px solid #ddd;border-radius:12px;padding:16px}}code{{background:#f4f4f4;padding:2px 4px}}h1{{margin-bottom:6px}}</style></head><body><h1>AI-Native Engineering Portfolio</h1>{status_html}<p>{count} automated tests · {cov_text} coverage · {len(NAMES)} runnable demos</p><p>Measured demo: profile-flow datastore requests reduced from <strong>2 to 1</strong> ({reduction:.0f}%).</p><p>Supply-chain evidence: {supply_chain['lockfile_components'] if supply_chain else 'not recorded'} lockfile packages · {supply_chain['lockfile_hashes'] if supply_chain else 'not recorded'} hashes · {supply_chain['artifacts_verified'] if supply_chain else 'not recorded'}/{supply_chain['artifacts_examined'] if supply_chain else 'not recorded'} downloaded artifacts verified · {supply_chain['lockfile_vulnerabilities'] if supply_chain else 'not recorded'} lockfile findings / {supply_chain['environment_vulnerabilities'] if supply_chain else 'not recorded'} environment findings · GitHub SLSA provenance {('verified' if supply_chain and supply_chain['github_provenance_verified'] else 'not generated for this event')}.</p><p>Standalone tests: Project 38 {project38_tests}/{project38_tests} · Project 39 {project39_tests}/{project39_tests} · Project 40 {project40_tests}/{project40_tests}.</p><div class='grid'>""" + "".join(f"<div class='card'><h3>{n}</h3><p>Runnable demo + automated test coverage.</p></div>" for n in NAMES) + "</div><p><small>Local demonstration metrics are not claims of production-wide impact.</small></p></body></html>"
 (ROOT / "dashboard" / "index.html").write_text(html, encoding="utf-8")
 print("generated reports/demo-results.json, reports/QA_REPORT.md, dashboard/index.html")
