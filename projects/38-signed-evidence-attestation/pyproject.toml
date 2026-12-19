@@ -7,7 +7,7 @@ version = "2.6.0"
 description = "Ed25519 signed evidence bundles and release attestations"
 readme = "README.md"
 requires-python = ">=3.11"
-dependencies = ["cryptography>=43,<47"]
+dependencies = ["cryptography>=50,<51"]
 [project.optional-dependencies]
 test = ["pytest>=8,<10", "pytest-cov>=5,<8"]
 [project.scripts]
