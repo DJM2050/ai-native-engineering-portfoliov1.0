@@ -245,11 +245,25 @@ def demo(name: str) -> dict:
             ("tests pass in external CI", "review passes", "acceptance verified"), "medium", True)
         import sys
         import hashlib
-        project_src = Path(__file__).resolve().parents[2] / "projects/38-signed-evidence-attestation/src"
+        repo_root = Path(__file__).resolve().parents[2]
+        project_src = repo_root / "projects/38-signed-evidence-attestation/src"
+        sbom_src = repo_root / "projects/39-sbom-dependency-policy/src"
         sys.path.insert(0, str(project_src))
         from ai_native_attestation.attestation import (
-            create_attestation, generate_keypair_pem, public_key_id, verify_attestation, sha256_file
+            create_attestation, generate_keypair_pem, public_key_id, verify_attestation
         )
+        sys.path.insert(0, str(sbom_src))
+        from ai_native_sbom.sbom import build_sbom, parse_requirement, evaluate_policy, validate_sbom, sbom_digest
+        sbom = build_sbom(
+            {"name": "synthetic-agent-service", "version": "0.1.0"},
+            [parse_requirement("cryptography==46.0.7"), parse_requirement("pytest==9.2.0")],
+            timestamp="2026-12-19T00:00:00Z",
+        )
+        sbom_validation = validate_sbom(sbom)
+        sbom_policy = evaluate_policy(sbom)
+        if not sbom_validation["valid"] or not sbom_policy["passed"]:
+            raise RuntimeError("Synthetic SBOM failed its structural or dependency policy gate")
+        sbom_hash = sbom_digest(sbom)
         with TemporaryDirectory(prefix="ai-native-evidence-") as evidence_dir:
             subject = Path(evidence_dir) / "workspace-evidence.json"
             subject.write_text(workspace_artifact, encoding="utf-8")
@@ -271,7 +285,10 @@ def demo(name: str) -> dict:
                     {"policy": "workspace-resource-budget", "status": "passed"},
                     {"policy": "staged-test-file-presence", "status": "passed"},
                 ],
-                materials=[{"name": "synthetic-repository-impact-fixture", "sha256": impact_material}],
+                materials=[
+                    {"name": "synthetic-repository-impact-fixture", "sha256": impact_material},
+                    {"name": "cyclonedx-sbom-1.5", "sha256": sbom_hash},
+                ],
                 private_key_pem=private_pem,
             )
             signature_check = verify_attestation(
@@ -283,6 +300,7 @@ def demo(name: str) -> dict:
             "repository_impact": impact.to_dict(),
             "workspace": workspace_report,
             "sdlc": flow.run(request).to_dict(),
+            "sbom": {"validation": sbom_validation, "policy": sbom_policy, "sha256": sbom_hash, "component_count": len(sbom["components"])},
             "attestation": {
                 "verification": signature_check,
                 "envelope": signed_evidence,
