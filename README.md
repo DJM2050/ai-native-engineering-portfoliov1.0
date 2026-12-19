@@ -2,8 +2,8 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/AI--Native%20Engineering-Active-0F766E?style=for-the-badge" alt="Active AI-native engineering portfolio" />
-  <img src="https://img.shields.io/badge/Release-2.4.0-1D4ED8?style=for-the-badge" alt="Release 2.4.0" />
-  <img src="https://img.shields.io/badge/Projects-36-334155?style=for-the-badge" alt="36 project packages" />
+  <img src="https://img.shields.io/badge/Release-2.5.0-1D4ED8?style=for-the-badge" alt="Release 2.4.0" />
+  <img src="https://img.shields.io/badge/Projects-37-334155?style=for-the-badge" alt="36 project packages" />
 </p>
 
 **An engineering portfolio focused on AI-native software delivery, autonomous development workflows, agent governance, quality engineering and verifiable release controls.**
@@ -49,12 +49,12 @@ A read-only Python AST analyzer that builds local import graphs, follows transit
 
 [Explore Project 36](projects/36-repository-intelligence-change-impact/) · [Architecture](projects/36-repository-intelligence-change-impact/docs/ARCHITECTURE.md)
 
-## Engineering domains
+## Project 37 — Agent Workspace Guard & Change Staging\n\nA bounded staging layer for AI-generated changes. It enforces repository-relative paths, allowlisted folders and extensions, secret-name blocks, symlink checks, file and byte budgets, SHA-256 integrity manifests and test-evidence requirements. It does not execute code or provide an OS sandbox.\n\n[Explore Project 37](projects/37-agent-workspace-guard/) · [Architecture](projects/37-agent-workspace-guard/docs/ARCHITECTURE.md)\n\n## Engineering domains
 
 | Domain | Focus |
 |---|---|
 | AI-native SDLC | Requirements, task decomposition, coding agents, test automation, independent review, release governance |
-| Agentic engineering | Bounded autonomy, human-agent control planes, secure tool interfaces, evidence-driven execution |
+| Agentic engineering | Bounded autonomy, human-agent control planes, secure tool interfaces, evidence-driven execution and controlled candidate staging |
 | Quality engineering | Regression testing, evaluation, code review, verification and reliability |
 | Repository intelligence | Architecture context, dependency/change impact and engineering memory (roadmap) |
 | AI/ML engineering references | Retained catalogue of RAG, MLOps, fine-tuning, inference and model evaluation examples |
@@ -67,7 +67,7 @@ Requires Python 3.11+.
 python -m pip install -e ".[dev,service,observability]"
 make qa
 python -m ai_native_portfolio.cli ai-native-sdlc
-python -m ai_native_portfolio.cli repo-intelligence
+python -m ai_native_portfolio.cli repo-intelligence\npython -m ai_native_portfolio.cli agent-workspace
 ```
 
 Run Project 35 independently:
