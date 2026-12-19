@@ -21,6 +21,14 @@ jobs:
           python -m pip install --upgrade pip setuptools wheel
           pip install -e '.[dev,service,observability]'
           pip check
+      - name: Install Project 39 SBOM tool
+        run: pip install -e projects/39-sbom-dependency-policy
+      - name: Generate and validate build-environment SBOM
+        run: |
+          mkdir -p reports/supply-chain
+          ai-native-sbom environment --name ai-native-portfolio-ci --version "$GITHUB_RUN_ID" --output reports/supply-chain/environment-sbom.json
+          ai-native-sbom check --sbom reports/supply-chain/environment-sbom.json
+          python -c "import json; from ai_native_sbom.sbom import sbom_digest; p='reports/supply-chain/environment-sbom.json'; print('SBOM_SHA256=' + sbom_digest(json.load(open(p, encoding='utf-8'))))" | tee reports/supply-chain/environment-sbom.sha256
       - name: Full QA gate
         run: make qa
       - name: Build wheel without external build isolation
@@ -33,5 +41,7 @@ jobs:
             reports/QA_REPORT.md
             reports/coverage.json
             reports/demo-results.json
+            reports/supply-chain/environment-sbom.json
+            reports/supply-chain/environment-sbom.sha256
             dashboard/index.html
             dist/*.whl
