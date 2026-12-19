@@ -67,7 +67,15 @@ class RepositorySnapshot:
         }
         covered_modules: set[str] = set()
         for test in affected_tests:
-            covered_modules.update(set(self.dependencies.get(test, ())) & impacted)
+            pending = list(self.dependencies.get(test, ()))
+            visited: set[str] = set()
+            while pending:
+                dependency = pending.pop()
+                if dependency in visited:
+                    continue
+                visited.add(dependency)
+                pending.extend(self.dependencies.get(dependency, ()))
+            covered_modules.update(visited & impacted)
         covered_modules.update(affected_tests & impacted)
         uncovered = {
             module for module in impacted
