@@ -10,7 +10,7 @@ The repository is intentionally packaged in two complementary forms:
    - complete root QA and coverage measurement
    - production integration composition
 
-2. **Standalone portfolio projects — `projects/01-*` through `projects/35-*`**
+2. **Standalone portfolio projects — `projects/01-*` through `projects/36-*`**
    - actual implementation code included under each project's `src/`
    - only the transitive internal modules required by that project
    - executable project-level tests
