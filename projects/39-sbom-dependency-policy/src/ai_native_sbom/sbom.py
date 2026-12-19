@@ -20,7 +20,9 @@ def parse_requirement(line: str) -> dict[str, Any] | None:
         return None
     if raw.startswith(("-r ", "--requirement", "-e ", "--editable")):
         raise SBOMError(f"Nested includes and editable requirements need pre-resolution: {raw}")
-    raw = raw.split(";", 1)[0].strip()
+    marker = None
+    if ";" in raw:
+        raw, marker = (part.strip() for part in raw.split(";", 1))
     match = re.match(r"^([A-Za-z0-9][A-Za-z0-9_.-]*)(?:\[[^\]]+\])?\s*(.*)$", raw)
     if not match:
         raise SBOMError(f"Unsupported requirement syntax: {line.strip()}")
@@ -28,11 +30,74 @@ def parse_requirement(line: str) -> dict[str, Any] | None:
     name = _normalize_name(name)
     exact = re.search(r"(?:^|,)\s*==\s*([A-Za-z0-9][A-Za-z0-9.!+_-]*)", constraint)
     version = exact.group(1) if exact else None
-    return {"name": name, "version": version, "constraint": constraint.strip() or "unspecified"}
+    result = {"name": name, "version": version, "constraint": constraint.strip() or "unspecified"}
+    if marker:
+        result["marker"] = marker
+    return result
 
 def read_requirements(path: str | Path) -> list[dict[str, Any]]:
     items = [parse_requirement(line) for line in Path(path).read_text(encoding="utf-8").splitlines()]
     return [item for item in items if item is not None]
+
+
+def read_lockfile(path: str | Path) -> list[dict[str, Any]]:
+    """Read a strict pip-compile-style lock: exact pins plus optional SHA-256 hashes.
+
+    Package ancestry is not encoded by this parser; callers must not infer dependency edges.
+    """
+    packages: list[dict[str, Any]] = []
+    current: dict[str, Any] | None = None
+
+    def finish() -> None:
+        nonlocal current
+        if current is not None:
+            current["hashes"] = sorted(set(current.get("hashes", [])))
+            packages.append(current)
+            current = None
+
+    for number, raw_line in enumerate(Path(path).read_text(encoding="utf-8").splitlines(), start=1):
+        line = raw_line.strip()
+        if not line or line.startswith("#"):
+            continue
+        continued = line.endswith("\\")
+        if continued:
+            line = line[:-1].strip()
+        if not line:
+            continue
+        tokens = line.split()
+        requirement_token = None
+        hash_tokens: list[str] = []
+        if tokens[0].startswith("--hash="):
+            hash_tokens = tokens
+        else:
+            requirement_token = tokens[0]
+            hash_tokens = tokens[1:]
+        if requirement_token is not None:
+            finish()
+            if requirement_token.startswith("-"):
+                raise SBOMError(f"Unsupported lockfile directive on line {number}: {requirement_token}")
+            parsed = parse_requirement(requirement_token)
+            if parsed is None or not parsed.get("version") or not parsed.get("constraint", "").startswith("=="):
+                raise SBOMError(f"Lockfile package must be exactly pinned on line {number}: {requirement_token}")
+            if parsed["constraint"] != f"=={parsed['version']}":
+                raise SBOMError(f"Lockfile package has unsupported version constraint on line {number}: {requirement_token}")
+            current = {**parsed, "source": "resolved-lockfile", "hashes": []}
+        if hash_tokens:
+            if current is None:
+                raise SBOMError(f"Hash without a preceding package on line {number}")
+            for token in hash_tokens:
+                if not token.startswith("--hash=sha256:"):
+                    raise SBOMError(f"Only SHA-256 lockfile hashes are supported on line {number}: {token}")
+                digest = token.split(":", 1)[1].lower()
+                if not re.fullmatch(r"[0-9a-f]{64}", digest):
+                    raise SBOMError(f"Invalid SHA-256 hash on line {number}")
+                current["hashes"].append(digest)
+        if not continued and requirement_token is None and not hash_tokens:
+            raise SBOMError(f"Unsupported lockfile syntax on line {number}: {raw_line}")
+    finish()
+    if not packages:
+        raise SBOMError("Lockfile contains no resolved packages")
+    return packages
 
 def read_pyproject(path: str | Path) -> tuple[dict[str, str], list[dict[str, Any]]]:
     payload = tomllib.loads(Path(path).read_text(encoding="utf-8"))
@@ -81,7 +146,12 @@ def build_sbom(root: dict[str, str], dependencies: list[dict[str, Any]], *, time
         prior = by_name.get(item["name"])
         if prior is not None and (prior.get("version") != item.get("version") or prior.get("constraint") != item.get("constraint")):
             raise SBOMError(f"Conflicting dependency declarations for {item['name']}")
-        by_name[item["name"]] = item
+        if prior is not None:
+            merged = dict(prior)
+            merged["hashes"] = sorted(set(prior.get("hashes", [])) | set(item.get("hashes", [])))
+            by_name[item["name"]] = merged
+        else:
+            by_name[item["name"]] = item
     components = []
     refs = []
     for name, item in sorted(by_name.items()):
@@ -92,9 +162,13 @@ def build_sbom(root: dict[str, str], dependencies: list[dict[str, Any]], *, time
             properties.append({"name": "inventory:source", "value": item["source"]})
         if item.get("declared_license_metadata"):
             properties.append({"name": "license:declared-metadata", "value": item["declared_license_metadata"]})
+        if item.get("marker"):
+            properties.append({"name": "dependency:environment-marker", "value": item["marker"]})
         component = {"type": "library", "name": name, "bom-ref": ref, "purl": ref, "properties": properties}
         if version:
             component["version"] = version
+        if item.get("hashes"):
+            component["hashes"] = [{"alg": "SHA-256", "content": digest} for digest in sorted(set(item["hashes"]))]
         components.append(component)
         refs.append(ref)
     root_name = _normalize_name(root["name"])
@@ -130,6 +204,10 @@ def validate_sbom(sbom: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(sbom.get("components"), list): errors.append("components must be a list")
     refs = {item.get("bom-ref") for item in sbom.get("components", [])}
     root_ref = sbom.get("metadata", {}).get("component", {}).get("bom-ref")
+    for component in sbom.get("components", []):
+        for digest in component.get("hashes", []):
+            if digest.get("alg") != "SHA-256" or not re.fullmatch(r"[0-9a-f]{64}", digest.get("content", "")):
+                errors.append(f"component has an invalid SHA-256 hash: {component.get('name', 'unknown')}")
     for edge in sbom.get("dependencies", []):
         if edge.get("ref") not in refs and edge.get("ref") != root_ref:
             errors.append("dependency graph references an unknown component")
