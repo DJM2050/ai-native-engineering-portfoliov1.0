@@ -57,3 +57,16 @@ def test_conflicting_duplicate_dependency_declarations_are_rejected():
             parse_requirement("pytest==8.0"),
             parse_requirement("pytest==9.0"),
         ])
+
+
+def test_pyproject_reader_includes_base_and_optional_dependencies(tmp_path):
+    from ai_native_sbom.sbom import read_pyproject
+    path = tmp_path / "pyproject.toml"
+    path.write_text(
+        '[project]\nname = "demo_app"\nversion = "1.2.0"\ndependencies = ["requests==2.32.0"]\n'
+        '[project.optional-dependencies]\ntest = ["pytest==9.2.0"]\n',
+        encoding="utf-8",
+    )
+    root, dependencies = read_pyproject(path)
+    assert root == {"name": "demo_app", "version": "1.2.0"}
+    assert {item["name"] for item in dependencies} == {"requests", "pytest"}
