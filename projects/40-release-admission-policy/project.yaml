@@ -1,0 +1,11 @@
+id: "40"
+slug: "40-release-admission-policy"
+title: "Release Admission & Deployment Authorization Gate"
+release: "1.0.0"
+status: "tested-reference-prototype"
+primary_demo: "release-admission"
+engineering_signal: "test + review + acceptance + SBOM + vulnerability + SLSA evidence + independent human approval → fail-closed release decision"
+data_classification: "synthetic/reference"
+nda_boundary: "public-safe"
+standalone: true
+root_dependency: false
