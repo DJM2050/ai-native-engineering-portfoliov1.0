@@ -1,13 +1,41 @@
 # Project 39 — SBOM Generator & Dependency Policy Gate
 
-Generates a deterministic CycloneDX 1.5 software bill of materials from Python project metadata or a requirements file, then evaluates dependency pinning and package-deny policies. It records declared dependencies; it does not resolve transitive packages or query vulnerability databases.
+Generates deterministic CycloneDX 1.5 software bills of materials from declared Python dependencies and inventories installed Python environments. It validates dependency references and evaluates exact-version pinning and denied-package policies.
+
+## Capabilities
+
+- **Declared dependency mode:** reads PEP 621 dependencies, optional dependency groups or a requirements file. It records declarations; it does not resolve them.
+- **Installed environment mode:** inventories distributions visible to the active Python interpreter, records exact installed versions and preserves license metadata only when the installed distribution publishes it.
+- **Honest relationship model:** installed-environment mode does not claim that every installed package is a direct dependency or invent transitive dependency edges.
+- **Policy and integrity:** validates internal CycloneDX dependency references, checks version pinning and denied package names, and calculates a canonical SHA-256 digest.
+- **Project 38 integration:** the SBOM digest can be included as a material in the signed evidence envelope.
+
+## Quick start
 
 ```bash
 pip install -e ".[test]"
 make qa
-python -m ai_native_sbom
+python -m ai_native_sbom demo
 ```
 
-The prototype supports PEP 621 dependencies, optional dependency groups and requirements-style inputs. Unpinned requirements are surfaced explicitly. License and vulnerability status are not inferred when source metadata is absent.
+Generate from declared requirements:
 
-Maturity: tested reference prototype. Production use requires a complete resolved lockfile, authoritative package metadata, vulnerability intelligence and CI provenance.
+```bash
+ai-native-sbom generate --requirements requirements.txt --name sample-service --version 1.0.0 --output dist/sbom.json
+ai-native-sbom check --sbom dist/sbom.json
+```
+
+Inventory the active Python environment:
+
+```bash
+ai-native-sbom environment --name build-runner --version 2026.12 --output dist/environment-sbom.json
+ai-native-sbom check --sbom dist/environment-sbom.json
+```
+
+The environment inventory is a snapshot of installed distributions in the interpreter executing the command. It is not a reproducible lockfile and does not prove package download hashes, dependency ancestry, or the contents of a separately deployed artifact. License values are copied from package metadata as declarations, not verified SPDX conclusions. Missing metadata remains unknown.
+
+## Boundaries and production requirements
+
+This reference implementation does not resolve lockfiles, download package artifacts, verify wheel hashes, query OSV or another vulnerability intelligence source, establish license compliance, or provide full CycloneDX schema validation. Production adoption should add a lockfile-specific parser, immutable artifact digests, authoritative vulnerability/license feeds, signed provenance, trusted key custody and protected CI identity controls.
+
+Maturity: tested reference prototype; environment inventory is useful for build-runner visibility, not a substitute for a lockfile or artifact-level attestation.
