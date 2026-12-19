@@ -1,6 +1,7 @@
 from __future__ import annotations
 import hashlib, json, re, tomllib, uuid
 from datetime import datetime, timezone
+from importlib import metadata
 from pathlib import Path
 from typing import Any
 
@@ -9,6 +10,9 @@ SERIAL_NAMESPACE = uuid.UUID("e2c3a14b-3e0b-4d93-a3b7-2a7b14a1e8e0")
 
 class SBOMError(ValueError):
     pass
+
+def _normalize_name(name: str) -> str:
+    return re.sub(r"[-_.]+", "-", name).lower()
 
 def parse_requirement(line: str) -> dict[str, Any] | None:
     raw = line.split("#", 1)[0].strip()
@@ -21,7 +25,7 @@ def parse_requirement(line: str) -> dict[str, Any] | None:
     if not match:
         raise SBOMError(f"Unsupported requirement syntax: {line.strip()}")
     name, constraint = match.groups()
-    name = re.sub(r"[-_.]+", "-", name).lower()
+    name = _normalize_name(name)
     exact = re.search(r"(?:^|,)\s*==\s*([A-Za-z0-9][A-Za-z0-9.!+_-]*)", constraint)
     version = exact.group(1) if exact else None
     return {"name": name, "version": version, "constraint": constraint.strip() or "unspecified"}
@@ -40,10 +44,37 @@ def read_pyproject(path: str | Path) -> tuple[dict[str, str], list[dict[str, Any
     components = [parse_requirement(item) for item in requirements]
     return root, [item for item in components if item is not None]
 
+def read_environment() -> list[dict[str, Any]]:
+    """Inventory installed Python distributions; dependency edges are intentionally unknown."""
+    inventory = []
+    for dist in metadata.distributions():
+        name = dist.metadata.get("Name")
+        version = dist.version
+        if not name or not version:
+            continue
+        item: dict[str, Any] = {
+            "name": _normalize_name(name),
+            "version": version,
+            "constraint": f"installed=={version}",
+            "source": "installed-python-environment",
+        }
+        license_value = dist.metadata.get("License-Expression") or dist.metadata.get("License")
+        if license_value:
+            item["declared_license_metadata"] = license_value.strip()
+        inventory.append(item)
+    inventory.sort(key=lambda item: (item["name"], item["version"]))
+    seen: dict[str, str] = {}
+    for item in inventory:
+        prior = seen.get(item["name"])
+        if prior is not None and prior != item["version"]:
+            raise SBOMError(f"Multiple installed versions found for {item['name']}: {prior}, {item['version']}")
+        seen[item["name"]] = item["version"]
+    return inventory
+
 def _purl(name: str, version: str | None) -> str:
     return f"pkg:pypi/{name}" + (f"@{version}" if version else "")
 
-def build_sbom(root: dict[str, str], dependencies: list[dict[str, Any]], *, timestamp: str | None = None) -> dict[str, Any]:
+def build_sbom(root: dict[str, str], dependencies: list[dict[str, Any]], *, timestamp: str | None = None, root_dependencies: bool = True, inventory_mode: str | None = None) -> dict[str, Any]:
     normalized = sorted(dependencies, key=lambda item: (item["name"], item.get("version") or "", item.get("constraint", "")))
     by_name: dict[str, dict[str, Any]] = {}
     for item in normalized:
@@ -56,30 +87,31 @@ def build_sbom(root: dict[str, str], dependencies: list[dict[str, Any]], *, time
     for name, item in sorted(by_name.items()):
         version = item.get("version")
         ref = _purl(name, version)
-        component = {"type": "library", "name": name, "bom-ref": ref, "purl": ref,
-                     "properties": [{"name": "dependency:constraint", "value": item.get("constraint", "unspecified")}]}
+        properties = [{"name": "dependency:constraint", "value": item.get("constraint", "unspecified")}]
+        if item.get("source"):
+            properties.append({"name": "inventory:source", "value": item["source"]})
+        if item.get("declared_license_metadata"):
+            properties.append({"name": "license:declared-metadata", "value": item["declared_license_metadata"]})
+        component = {"type": "library", "name": name, "bom-ref": ref, "purl": ref, "properties": properties}
         if version:
             component["version"] = version
         components.append(component)
         refs.append(ref)
-    root_name = re.sub(r"[-_.]+", "-", root["name"]).lower()
+    root_name = _normalize_name(root["name"])
     root_ref = _purl(root_name, root.get("version"))
     identity = json.dumps({"root": root_ref, "components": refs}, sort_keys=True, separators=(",", ":"))
     serial = "urn:uuid:" + str(uuid.uuid5(SERIAL_NAMESPACE, identity))
     generated_at = timestamp or datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
-    return {
-        "bomFormat": "CycloneDX",
-        "specVersion": CYCLONEDX_VERSION,
-        "serialNumber": serial,
-        "version": 1,
-        "metadata": {"timestamp": generated_at, "component": {"type": "application", "name": root["name"], "version": root.get("version", "0.0.0"), "bom-ref": root_ref, "purl": root_ref}},
-        "components": components,
-        "dependencies": [{"ref": root_ref, "dependsOn": refs}] + [{"ref": ref, "dependsOn": []} for ref in refs],
-    }
+    metadata_block: dict[str, Any] = {"timestamp": generated_at, "component": {"type": "application", "name": root["name"], "version": root.get("version", "0.0.0"), "bom-ref": root_ref, "purl": root_ref}}
+    if inventory_mode:
+        metadata_block["properties"] = [{"name": "inventory:mode", "value": inventory_mode}, {"name": "inventory:dependency-relationships", "value": "not-asserted"}]
+    dependency_graph = ([{"ref": root_ref, "dependsOn": refs}] if root_dependencies else [{"ref": root_ref, "dependsOn": []}])
+    dependency_graph.extend({"ref": ref, "dependsOn": []} for ref in refs)
+    return {"bomFormat": "CycloneDX", "specVersion": CYCLONEDX_VERSION, "serialNumber": serial, "version": 1, "metadata": metadata_block, "components": components, "dependencies": dependency_graph}
 
 def evaluate_policy(sbom: dict[str, Any], *, require_pinned: bool = True, denied_packages: tuple[str, ...] = ()) -> dict[str, Any]:
     violations = []
-    denied = {re.sub(r"[-_.]+", "-", name).lower() for name in denied_packages}
+    denied = {_normalize_name(name) for name in denied_packages}
     components = sbom.get("components", [])
     for item in components:
         name = item.get("name", "")
@@ -97,8 +129,9 @@ def validate_sbom(sbom: dict[str, Any]) -> dict[str, Any]:
     if not sbom.get("serialNumber", "").startswith("urn:uuid:"): errors.append("serialNumber must be a UUID URN")
     if not isinstance(sbom.get("components"), list): errors.append("components must be a list")
     refs = {item.get("bom-ref") for item in sbom.get("components", [])}
+    root_ref = sbom.get("metadata", {}).get("component", {}).get("bom-ref")
     for edge in sbom.get("dependencies", []):
-        if edge.get("ref") not in refs and edge.get("ref") != sbom.get("metadata", {}).get("component", {}).get("bom-ref"):
+        if edge.get("ref") not in refs and edge.get("ref") != root_ref:
             errors.append("dependency graph references an unknown component")
         if any(ref not in refs for ref in edge.get("dependsOn", [])):
             errors.append("dependency edge references an unknown component")
