@@ -66,7 +66,7 @@ def test_verify_artifacts_cli_writes_a_verification_report(tmp_path, capsys):
     payload = b"wheel payload"
     digest = hashlib.sha256(payload).hexdigest()
     lockfile = tmp_path / "requirements.lock"
-    lockfile.write_text(f"sample==1.0.0 --hash=sha256:{digest}\\n", encoding="utf-8")
+    lockfile.write_text(f"sample==1.0.0 --hash=sha256:{digest}\n", encoding="utf-8")
     artifacts = tmp_path / "downloads"
     artifacts.mkdir()
     (artifacts / "sample-1.0.0.whl").write_bytes(payload)
