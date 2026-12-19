@@ -1,47 +1,59 @@
 # QA & Demonstration Report
 
-**Release:** v2.6.0
+**Release:** v2.7.0
 
-**Status:** PASS — GitHub Actions run [50516452010](https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/actions/runs/50516452010)
+**Status:** PASS — [root GitHub Actions run 50517091790](https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/actions/runs/50517091790)
 
-**Portfolio projects:** 38
+**Portfolio projects:** 39
 
-**Runnable demos exercised:** 39
+**Runnable demos exercised:** 40
 
 **Root automated tests:** 165/165 PASS
 
-**Project 38 standalone tests:** 11/11 PASS — [standalone CI run](https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/actions/runs/50516171633)
-
 **Code coverage:** 98%
+
+**Project 38 standalone tests:** 11/11 PASS — [standalone CI](https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/actions/runs/50516171633)
+
+**Project 39 standalone tests:** 12/12 PASS — [standalone CI](https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/actions/runs/50517147326)
 
 ## Verified engineering gates
 
 - Python byte-code compilation: PASS
 - Editable package installation and dependency check: PASS
-- Unit/regression tests: 165/165 PASS
-- 38 project package layout: PASS
-- Release consistency: PASS (root v2.6.0; 38 project metadata sets)
-- 39 runnable demonstrations: PASS
+- Root unit/regression tests: 165/165 PASS
+- Project 38 standalone package and tests: PASS
+- Project 39 standalone package and tests: PASS
+- 39 project package layout: PASS
+- Release consistency: PASS (root v2.7.0; all 39 project metadata sets)
+- 40 runnable demonstrations: PASS
 - Public-safe and secret-hygiene scans: PASS
 - YAML/deployment-manifest syntax validation: PASS
 - Production model-gateway and RAG adapter contract tests: PASS
 - AgentOps/OpenTelemetry and FastAPI integration tests: PASS
 - Tool-policy denial, workspace-escape and human-approval tests: PASS
-- Project 38 Ed25519 signing and trusted-key verification: PASS (11/11 standalone tests)
-- Wheel build: PASS
+- CycloneDX 1.5 SBOM validation and exact-pin policy: PASS
+- SBOM digest included in Project 38 signed materials: PASS
+- Ed25519 signing and trusted-key verification: PASS
+- Python wheel build: PASS
 
-## Integrated Project 35–38 demonstration
+## Integrated Project 35–39 demonstration
 
-The root QA run exercises the full reference chain: Project 36 repository impact analysis, Project 37 candidate workspace validation, Project 35 fail-closed SDLC gates and Project 38 signing/verification of the workspace-policy evidence. The signed evidence verifies, while the SDLC remains **awaiting human approval** and `release_authorized=false`. The demonstration explicitly does not execute staged source tests or authorize a release.
+The root QA run exercises the full reference chain: Project 36 repository impact analysis, Project 37 bounded candidate staging, Project 39 CycloneDX SBOM generation and dependency policy, Project 35 fail-closed SDLC gates, and Project 38 signing/verification of the evidence bundle.
+
+The synthetic SBOM passes structure and exact-pin checks. Its SHA-256 digest is included as a signed material. Signature verification succeeds. The SDLC remains **awaiting human approval** and `release_authorized=false`. The demonstration does not execute staged source tests or authorize a release.
+
+## Project 39 evidence boundary
+
+Project 39 inventories declared dependencies from supplied Python metadata or requirements inputs. It does not resolve all transitive dependencies, query vulnerability databases, infer license compliance, validate downloaded package hashes or prove runtime environment completeness. A passing exact-pin policy is not a vulnerability-free result. A complete release SBOM requires a resolved lockfile and authoritative build inputs.
 
 ## Project 38 evidence boundary
 
-The signed attestation prototype binds a candidate SHA-256 digest to test results, policy checks, materials, signer identity and timestamp. Verification requires an independently configured trusted public key. The demo uses an ephemeral key and does not persist it.
+Project 38 binds a candidate SHA-256 digest to test results, policy checks, materials, signer identity and timestamp. Verification requires an independently configured trusted public key. The demo uses an ephemeral key and does not persist it.
 
-The prototype does not establish that a test runner or policy scanner is honest, does not provide a managed trust registry, trusted timestamp, key rotation/revocation, SBOM generation, protected-branch enforcement or deployment authorization. A valid signature proves that the trusted key signed the recorded claims; it does not independently prove the claims are true.
+The prototype does not establish that test runners or policy scanners are honest, does not provide managed key custody, trusted timestamping, key rotation/revocation, CI identity attestation, protected-branch enforcement or deployment authorization. A valid signature proves that the trusted key signed the recorded claims; it does not independently prove those claims are true.
 
 ## Portfolio publication boundary
 
-The 34 inherited AI/ML packages are retained for continuity and overlap with the broader BARI Technologies portfolio; they are not 34 additional unique AI-native software-delivery capabilities. Projects 35–38 are the differentiated specialist engineering track.
+The 34 inherited AI/ML packages are retained for continuity and overlap with the broader BARI Technologies portfolio; they are not 34 additional unique AI-native software-delivery capabilities. Projects 35–39 are the differentiated specialist engineering track.
 
 These results demonstrate local automated QA and tested reference prototypes. They do not establish production operation, customer deployment or independently audited supply-chain provenance.
