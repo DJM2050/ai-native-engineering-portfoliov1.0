@@ -50,6 +50,7 @@ NAMES = [
     "repo-intelligence",
     "agent-workspace",
     "release-attestation",
+    "sbom-policy",
 ]
 
 
