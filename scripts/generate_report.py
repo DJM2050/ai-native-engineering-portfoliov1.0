@@ -110,7 +110,7 @@ def supply_chain_summary() -> dict | None:
         "artifacts_verified": artifact_verification.get("artifacts_verified", 0),
         "unmatched_artifacts": len(artifact_verification.get("unmatched_artifacts", [])),
         "artifact_verification_passed": artifact_verification.get("passed", False),
-        "github_provenance_verified": bool(provenance_report),
+        "github_provenance_verified": bool(provenance_report.get("passed")) if isinstance(provenance_report, dict) else False,
     }
 
 payload = {
