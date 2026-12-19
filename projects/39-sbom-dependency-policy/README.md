@@ -30,7 +30,18 @@ ai-native-sbom verify-artifacts --lockfile requirements.lock --artifacts-dir dis
 
 The verifier requires SHA-256 hashes for every lock entry, rejects any downloaded distribution whose digest is not listed, and reports each matched package. It verifies digest membership only; it does not inspect wheel metadata or attest to separately deployed files. Root CI performs this check and publishes the verification report. On main-branch pushes, the root workflow also generates SLSA v1 provenance for the built portfolio wheel using GitHub Artifact Attestations. It first runs GitHub CLI verification with repository, exact signer workflow, main ref, GitHub Actions OIDC issuer and GitHub-hosted-runner constraints, then applies Project 39's reusable certificate/subject policy gate.
 
-## GitHub SLSA provenance policy\n\nThe `verify-provenance` command consumes JSON emitted by a successful `gh attestation verify` invocation. It does not replace Sigstore/DSSE cryptographic verification; it checks the already-verified certificate claims, repository, source ref, signer workflow, workflow/source commit digests, runner environment, build trigger, SLSA predicate, actual wheel SHA-256 and Rekor transparency-log timestamp. The checked-in policy is `configs/github-attestation-policy.json`.\n\n```bash\ngh attestation verify dist/service.whl --repo OWNER/REPO --signer-workflow github.com/OWNER/REPO/.github/workflows/ci.yml --source-ref refs/heads/main --cert-oidc-issuer https://token.actions.githubusercontent.com --deny-self-hosted-runners --format json > dist/attestation-verified.json\nai-native-sbom verify-provenance --attestation-json dist/attestation-verified.json --artifact dist/service.whl --policy configs/github-attestation-policy.json --source-commit GIT_COMMIT_SHA --output dist/provenance-policy.json\n```\n\nThe policy gate is intentionally fail-closed. It does not authorize deployment or prove source-code safety; it validates build origin and signer identity after GitHub CLI signature verification.\n\n## Other workflows
+## GitHub SLSA provenance policy
+
+The `verify-provenance` command consumes JSON emitted by a successful `gh attestation verify` invocation. It does not replace Sigstore/DSSE cryptographic verification; it checks the already-verified certificate claims, repository, source ref, signer workflow, workflow/source commit digests, runner environment, build trigger, SLSA predicate, actual wheel SHA-256 and Rekor transparency-log timestamp. The checked-in policy is `configs/github-attestation-policy.json`.
+
+```bash
+gh attestation verify dist/service.whl --repo OWNER/REPO --signer-workflow github.com/OWNER/REPO/.github/workflows/ci.yml --source-ref refs/heads/main --cert-oidc-issuer https://token.actions.githubusercontent.com --deny-self-hosted-runners --format json > dist/attestation-verified.json
+ai-native-sbom verify-provenance --attestation-json dist/attestation-verified.json --artifact dist/service.whl --policy configs/github-attestation-policy.json --source-commit GIT_COMMIT_SHA --output dist/provenance-policy.json
+```
+
+The policy gate is intentionally fail-closed. It does not authorize deployment or prove source-code safety; it validates build origin and signer identity after GitHub CLI signature verification.
+
+## Other workflows
 
 Declared dependencies:
 
