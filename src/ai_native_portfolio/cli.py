@@ -13,6 +13,7 @@ from .eval_lab import run_eval, summarize
 from .models import EvalCase, Risk, ToolRequest
 from .sdlc_orchestrator import AINativeSDLCOrchestrator, GateResult, SDLCRequest
 from .repo_intelligence import RepositoryAnalyzer
+from .agent_workspace import WorkspaceSession
 from .context_memory import ContextDoc, RepositoryMemory
 from .finops_router import ModelProfile, RouteRequest, route
 from .control_plane import ControlPlane, Mission
@@ -244,6 +245,11 @@ def demo(name: str) -> dict:
             (tests / "test_api.py").write_text("from api import handle\ndef test_handle(): assert handle(1) == 2\n", encoding="utf-8")
             snapshot = RepositoryAnalyzer(root).scan()
             return snapshot.analyze_changes(["service.py"]).to_dict()
+    if name == "agent-workspace":
+        with WorkspaceSession.temporary() as workspace:
+            workspace.stage_file("src/service.py", "def run(): return True")
+            workspace.stage_file("tests/test_service.py", "def test_run(): assert True")
+            return workspace.validate().to_dict()
     raise SystemExit(f"Unknown demo: {name}")
 
 
@@ -258,7 +264,7 @@ def main() -> None:
         "multimodal-rag", "inference-optimizer", "synthetic-privacy", "redteam-lab",
         "long-horizon-agent", "research-agent", "time-series-ml", "distillation-lab",
         "reward-optimization", "autonomous-ml-engineer", "production-model-gateway",
-        "production-rag", "production-readiness", "ai-native-sdlc", "repo-intelligence"
+        "production-rag", "production-readiness", "ai-native-sdlc", "repo-intelligence", "agent-workspace"
     ])
     args = parser.parse_args()
     print(json.dumps(demo(args.demo), indent=2, default=str))
