@@ -1,8 +1,8 @@
 # QA & Demonstration Report
 
-**Release:** v2.9.0
+**Release:** v2.10.0
 
-**Status:** PASS — [root GitHub Actions run 50532636844](https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/actions/runs/50532636844) · [Project 39 standalone run 50532290781](https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/actions/runs/50532290781)
+**Status:** PASS — [root GitHub Actions run 50533335229](https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/actions/runs/50533335229) · [Project 39 standalone run 50533335239](https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/actions/runs/50533335239)
 
 **Portfolio projects:** 39
 
@@ -14,7 +14,7 @@
 
 **Project 38 standalone tests:** 11/11 PASS — [standalone CI](https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/actions/runs/50529306627)
 
-**Project 39 standalone tests:** 26/26 PASS — [standalone CI](https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/actions/runs/50532290781)
+**Project 39 standalone tests:** 26/26 PASS — [standalone CI](https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/actions/runs/50533335239)
 
 ## Verified engineering gates
 
@@ -33,6 +33,7 @@
 - Exact-version policy and SHA-256 component-hash validation: PASS
 - Ed25519 signing and trusted-key verification: PASS
 - Python wheel build: PASS
+- GitHub SLSA v1 provenance generation and exact signer-workflow verification: PASS
 
 ## Software supply-chain evidence
 
@@ -49,9 +50,9 @@ The root CI run resolves the selected project extras into a hash-locked pip-comp
 | Environment pip-audit findings | 0 across 71 installed components |
 | Resolved cryptography | 50.0.2 |
 
-Lockfile SBOM SHA-256: `4f03a0b447c1c589e011a7c4d5b6bbcd9945d9746ff9210df738279579e8078c`.
+Lockfile SBOM SHA-256: `d46ff0bf525ee9305f2294de814f9645331b40dbdcc4e26a553334be7cd1fa25`.
 
-The lockfile parser preserves exact package versions, environment markers and SHA-256 hashes. CI downloaded 45 distribution files and verified all 45 file digests against the lockfile, with zero unmatched artifacts. The verifier confirms hash membership only; it does not inspect package metadata or verify the final application wheel/container. It does not infer parent-child dependency edges that are not encoded by the supported lockfile format. Both pip-audit reports are point-in-time scans of the resolved lockfile and installed CI environment; they are not guarantees about separately deployed artifacts or future dependency resolutions.
+The lockfile parser preserves exact package versions, environment markers and SHA-256 hashes. CI downloaded 45 distribution files and verified all 45 file digests against the lockfile, with zero unmatched artifacts. The verifier confirms hash membership only; it does not inspect package metadata or verify the final application wheel/container. GitHub Artifact Attestations verified the built wheel's SLSA v1 provenance, certificate and exact signer workflow. The transparency-log verification result contained one verified timestamp. It does not infer parent-child dependency edges that are not encoded by the supported lockfile format. Both pip-audit reports are point-in-time scans of the resolved lockfile and installed CI environment; they are not guarantees about separately deployed artifacts or future dependency resolutions.
 
 ## Integrated Project 35–39 demonstration
 
@@ -67,4 +68,4 @@ The CI audit originally identified four cryptography advisories against version 
 
 The 34 inherited AI/ML packages are retained for continuity and overlap with the broader BARI Technologies portfolio; they are not 34 additional unique AI-native software-delivery capabilities. Projects 35–39 are the differentiated specialist engineering track.
 
-These results demonstrate automated CI evidence and tested reference prototypes. They do not establish customer deployment, production operation, full license compliance, signed CI identity provenance, or the contents of an independently deployed artifact.
+These results demonstrate automated CI evidence and tested reference prototypes. They do not establish customer deployment, production operation, full license compliance, trusted reusable-builder isolation, deployment authorization, or the contents of an independently deployed artifact.
