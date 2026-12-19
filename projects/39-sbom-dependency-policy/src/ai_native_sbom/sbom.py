@@ -70,8 +70,9 @@ def read_lockfile(path: str | Path) -> list[dict[str, Any]]:
         if tokens[0].startswith("--hash="):
             hash_tokens = tokens
         else:
-            requirement_token = tokens[0]
-            hash_tokens = tokens[1:]
+            hash_tokens = [token for token in tokens if token.startswith("--hash=")]
+            requirement_parts = [token for token in tokens if not token.startswith("--hash=")]
+            requirement_token = " ".join(requirement_parts)
         if requirement_token is not None:
             finish()
             if requirement_token.startswith("-"):
