@@ -67,12 +67,14 @@ Generates CycloneDX 1.5 SBOMs from declared dependencies, strict pip-compile-sty
 
 [Explore Project 39](projects/39-sbom-dependency-policy/) · [Architecture](projects/39-sbom-dependency-policy/docs/ARCHITECTURE.md)
 
-\n## Project 40 — Release Admission & Deployment Authorization Gate
+
+## Project 40 — Release Admission & Deployment Authorization Gate
 
 A deterministic, fail-closed decision engine that composes verified SLSA provenance, candidate artifact digest, SBOM validation, dependency policy, vulnerability results, tests, independent review, acceptance evidence, rollback readiness, runbook and change window. It requires traceable human approval from someone other than the requesting agent. It returns ALLOW or BLOCK with machine-readable checks and blockers; it never deploys, merges, publishes or executes candidate code.
 
 [Explore Project 40](projects/40-release-admission-policy/) · [Architecture](projects/40-release-admission-policy/docs/ARCHITECTURE.md) · [Threat model](projects/40-release-admission-policy/docs/THREAT_MODEL.md)
-\n## CI software-supply-chain evidence
+
+## CI software-supply-chain evidence
 
 The root CI workflow resolves selected project extras into a hash-locked pip-compile requirements file, generates and validates a lockfile SBOM, downloads the locked distributions and verifies their SHA-256 digests, inventories the actual Python build-runner environment, and runs pip-audit against the PyPI Advisory Database as a blocking security gate. The latest verified run checked 45 of 45 downloaded distributions against 1,101 recorded hashes and reported zero findings in both vulnerability scans. On main-branch pushes, the built wheel also receives a GitHub SLSA v1 provenance attestation; CI verifies the signature with GitHub CLI, then Project 39 applies a reusable fail-closed policy to the repository identity, exact signer workflow, `refs/heads/main`, source commit, GitHub OIDC issuer, GitHub-hosted runner, SLSA predicate, actual wheel digest and Rekor timestamp. Latest verified wheel attestation: [GitHub Artifact Attestation 83991790](https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/attestations/83991790).
 
@@ -101,7 +103,8 @@ python -m ai_native_portfolio.cli ai-native-sdlc
 python -m ai_native_portfolio.cli repo-intelligence
 python -m ai_native_portfolio.cli agent-workspace
 python -m ai_native_portfolio.cli release-attestation
-python -m ai_native_portfolio.cli sbom-policy\npython -m ai_native_portfolio.cli release-admission
+python -m ai_native_portfolio.cli sbom-policy
+python -m ai_native_portfolio.cli release-admission
 ```
 
 Run Project 35 independently:
