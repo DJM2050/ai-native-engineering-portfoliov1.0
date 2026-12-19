@@ -1,0 +1,5 @@
+{
+  "test_results": [{"suite": "unit", "status": "passed", "count": 12}],
+  "policy_checks": [{"policy": "secret-scan", "status": "passed"}],
+  "materials": [{"name": "synthetic-fixture", "sha256": "0000000000000000000000000000000000000000000000000000000000000000"}]
+}
