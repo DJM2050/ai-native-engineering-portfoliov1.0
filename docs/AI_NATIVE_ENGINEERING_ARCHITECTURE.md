@@ -24,16 +24,20 @@ flowchart TD
 
 ## Software supply-chain inventory (Project 39)
 
-Project 39 generates CycloneDX 1.5 SBOMs from declared Python dependencies, strict pip-compile-style lockfiles and installed environments. Lockfile mode preserves exact versions, SHA-256 hashes and environment markers. Root CI resolves the selected project extras with pip-compile, emits the hash-locked requirements artifact and generates a lockfile SBOM. Because the supported lockfile format does not encode a complete dependency graph, the SBOM records package relationships as not asserted rather than inventing ancestry. Root CI runs pip-audit against both the resolved lockfile and installed environment as blocking gates, publishing separate CycloneDX vulnerability reports for each scan.
+Project 39 generates CycloneDX 1.5 SBOMs from declared Python dependencies, strict pip-compile-style lockfiles and installed environments. Lockfile mode preserves exact versions, SHA-256 hashes and environment markers. Root CI resolves the selected project extras with pip-compile, emits the hash-locked requirements artifact and generates a lockfile SBOM. Because the supported lockfile format does not encode a complete dependency graph, the SBOM records package relationships as not asserted rather than inventing ancestry. Root CI downloads the locked distributions with pip hash enforcement, then independently verifies every downloaded wheel/source archive against the lockfile SHA-256 set. The verification report records matched packages, file digests and unmatched artifacts. Root CI also runs pip-audit against both the resolved lockfile and installed environment as blocking gates, publishing separate CycloneDX vulnerability reports for each scan.
 
 ```mermaid
 flowchart LR
   D[Declared dependencies] --> S[Project 39 CycloneDX SBOM]
   L[Resolved pip-compile lock] --> S
   H[SHA-256 artifact hashes] --> S
+  L --> D[Downloaded distributions]
+  D --> VFY[Project 39 artifact hash verifier]
+  H --> VFY
   E[Installed CI environment] --> I[Environment inventory]
   I --> A[pip-audit advisory scan]
   S --> V[SBOM validation and policy]
+  VFY --> R[Artifact integrity gate]
   V --> X[Canonical SBOM digest]
   A --> R[CI security gate]
   X --> P[Project 38 signed materials]
