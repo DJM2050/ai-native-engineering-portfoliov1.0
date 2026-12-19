@@ -222,7 +222,7 @@ def demo(name: str) -> dict:
     if name == "repo-intelligence":
         with TemporaryDirectory() as directory:
             root = Path(directory)
-            (root / "service.py").write_text("def calculate(x): return x + 1\\n", encoding="utf-8")
+            (root / "service.py").write_text("def calculate(x): return x + 1\n", encoding="utf-8")
             (root / "api.py").write_text("from service import calculate\\ndef handle(x): return calculate(x)\\n", encoding="utf-8")
             tests = root / "tests"
             tests.mkdir()
