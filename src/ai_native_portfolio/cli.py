@@ -223,10 +223,10 @@ def demo(name: str) -> dict:
         with TemporaryDirectory() as directory:
             root = Path(directory)
             (root / "service.py").write_text("def calculate(x): return x + 1\n", encoding="utf-8")
-            (root / "api.py").write_text("from service import calculate\\ndef handle(x): return calculate(x)\\n", encoding="utf-8")
+            (root / "api.py").write_text("from service import calculate\ndef handle(x): return calculate(x)\n", encoding="utf-8")
             tests = root / "tests"
             tests.mkdir()
-            (tests / "test_api.py").write_text("from api import handle\\ndef test_handle(): assert handle(1) == 2\\n", encoding="utf-8")
+            (tests / "test_api.py").write_text("from api import handle\ndef test_handle(): assert handle(1) == 2\n", encoding="utf-8")
             snapshot = RepositoryAnalyzer(root).scan()
             return snapshot.analyze_changes(["service.py"]).to_dict()
     raise SystemExit(f"Unknown demo: {name}")
