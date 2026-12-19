@@ -1,0 +1,9 @@
+{
+  "project_id": "37",
+  "purpose": "synthetic agent candidate workspace",
+  "staged_files": [
+    {"path": "src/service.py", "content": "def run(): return True"},
+    {"path": "tests/test_service.py", "content": "def test_run(): assert True"}
+  ],
+  "expected_valid": true
+}
