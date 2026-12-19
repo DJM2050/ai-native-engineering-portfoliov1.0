@@ -2,8 +2,8 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/AI--Native%20Engineering-Active-0F766E?style=for-the-badge" alt="Active AI-native engineering portfolio" />
-  <img src="https://img.shields.io/badge/Release-2.5.0-1D4ED8?style=for-the-badge" alt="Release 2.5.0" />
-  <img src="https://img.shields.io/badge/Projects-37-334155?style=for-the-badge" alt="37 project packages" />
+  <img src="https://img.shields.io/badge/Release-2.6.0-1D4ED8?style=for-the-badge" alt="Release 2.5.0" />
+  <img src="https://img.shields.io/badge/Projects-38-334155?style=for-the-badge" alt="37 project packages" />
 </p>
 
 **An engineering portfolio focused on AI-native software delivery, autonomous development workflows, agent governance, quality engineering and verifiable release controls.**
@@ -54,6 +54,12 @@ A read-only Python AST analyzer that builds local import graphs, follows transit
 A bounded staging layer for AI-generated changes. It enforces repository-relative paths, allowlisted folders and extensions, secret-name blocks, symlink checks, file and byte budgets, SHA-256 integrity manifests and test-evidence requirements. It does not execute code or provide an OS sandbox.
 
 [Explore Project 37](projects/37-agent-workspace-guard/) · [Architecture](projects/37-agent-workspace-guard/docs/ARCHITECTURE.md)
+
+## Project 38 — Signed Evidence Bundle & Release Attestation
+
+Creates Ed25519-signed evidence envelopes binding a candidate SHA-256 digest to test results, policy checks, materials and a signer. Verification requires an independently trusted public-key registry; unknown signers and tampered artifacts/evidence fail closed. The demo uses an ephemeral key and does not persist it. Production key custody, revocation and trusted timestamping remain external controls.
+
+[Explore Project 38](projects/38-signed-evidence-attestation/) · [Architecture](projects/38-signed-evidence-attestation/docs/ARCHITECTURE.md)
 
 ## Engineering domains
 
