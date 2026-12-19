@@ -159,3 +159,15 @@ def test_malformed_allowed_targets_fails_closed():
     result = evaluate_release(evidence, policy)
     assert result["release_authorized"] is False
     assert "deployment target is not allowed by policy" in result["blockers"]
+
+def test_missing_requester_blocks_independent_approval():
+    evidence = approved_evidence()
+    evidence["requested_by"] = None
+    result = evaluate_release(evidence, POLICY)
+    assert result["release_authorized"] is False
+
+def test_timezone_naive_approval_timestamp_is_rejected():
+    evidence = approved_evidence()
+    evidence["approval"]["approved_at"] = "2026-12-19T20:00:00"
+    result = evaluate_release(evidence, POLICY)
+    assert result["release_authorized"] is False
