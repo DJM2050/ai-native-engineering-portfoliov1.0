@@ -69,8 +69,12 @@ def project_test_count(project_slug: str) -> int:
     result_file = ROOT / "reports" / f"project-{project_number}-tests.txt"
     if not result_file.exists():
         return 0
-    match = re.search(r"(\d+) passed", result_file.read_text(encoding="utf-8"))
-    return int(match.group(1)) if match else 0
+    result_text = result_file.read_text(encoding="utf-8")
+    match = re.search(r"(\d+) passed", result_text)
+    if match:
+        return int(match.group(1))
+    progress = result_text.split("[100%]", 1)[0]
+    return len(re.findall(r"\.", progress))
 
 
 def coverage_percent() -> float | None:
