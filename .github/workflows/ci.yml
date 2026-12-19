@@ -65,7 +65,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh attestation verify dist/*.whl --repo "$GITHUB_REPOSITORY" --signer-workflow "github.com/$GITHUB_REPOSITORY/.github/workflows/ci.yml" --format json > reports/supply-chain/github-provenance-verification.json
+          gh attestation verify dist/*.whl --repo "$GITHUB_REPOSITORY" --signer-workflow "github.com/$GITHUB_REPOSITORY/.github/workflows/ci.yml" --source-ref refs/heads/main --cert-oidc-issuer https://token.actions.githubusercontent.com --deny-self-hosted-runners --format json > reports/supply-chain/github-provenance-verification.json
           python - <<'PY'
           import glob, hashlib, json
           report = json.load(open("reports/supply-chain/github-provenance-verification.json", encoding="utf-8"))
