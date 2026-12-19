@@ -25,7 +25,7 @@ The highest remediation floor across the four advisories is 50.0.0. The project 
 
 The blocking audit passed in [root CI run 50529363007](https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/actions/runs/50529363007). Its retained CycloneDX vulnerability report contains **zero vulnerability records** and identifies the resolved environment package as `cryptography 50.0.2`. The installed-environment SBOM contains 50 components and records dependency relationships as not asserted.
 
-Project 38 standalone CI passed after its dependency floor was raised: [run 50529306627](https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/actions/runs/50529306627). Project 39 standalone CI passed after its fixture update: [run 50529359422](https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/actions/runs/50529359422).
+Project 38 standalone CI passed after its dependency floor was raised: [run 50529306627](https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/actions/runs/50529306627). Project 39 standalone CI passed after lockfile parser and CLI tests were added (19/19): [run 50529667335](https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/actions/runs/50529667335).
 
 ## Scope and limitations
 
