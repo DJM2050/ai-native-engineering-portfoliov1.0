@@ -1,3 +1,13 @@
+# v2.5.0 — Agent Workspace Guard & Change Staging
+
+- Added Project 37: Agent Workspace Guard & Change Staging.
+- Added allowlisted workspace prefixes/extensions, traversal and absolute-path rejection, secret filename/extension blocks, symlink rejection and file/resource budgets.
+- Added SHA-256 staged-file manifests, post-stage tamper detection and test-evidence requirements for code changes.
+- Added disposable temporary workspace lifecycle and standalone package/CLI/tests/threat model/evaluation/runbook/CI.
+- Integrated Project 37 into the root demo and QA evidence matrix.
+- Expanded the repository to 37 project packages and 39 runnable demos.
+- Explicit boundary: the workspace layer stages and validates text files only; it is not an OS sandbox and does not execute generated code, merge or deploy.
+
 # v2.4.0 — Repository Intelligence & Change Impact
 
 - Added Project 36: Repository Intelligence & Change Impact Analyzer.
