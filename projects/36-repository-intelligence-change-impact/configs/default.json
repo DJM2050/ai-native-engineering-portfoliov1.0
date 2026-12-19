@@ -1,0 +1,14 @@
+{
+  "project_id": "36",
+  "slug": "36-repository-intelligence-change-impact",
+  "title": "Repository Intelligence & Change Impact Analyzer",
+  "release": "2.4.0",
+  "mode": "read-only-static-analysis",
+  "languages": ["python"],
+  "exclude_directories": [".git", ".venv", "venv", "__pycache__", "node_modules", "dist", "build"],
+  "execution": {
+    "source_execution": false,
+    "network_access": false,
+    "repository_mutation": false
+  }
+}
