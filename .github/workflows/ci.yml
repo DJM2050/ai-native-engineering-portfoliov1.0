@@ -65,29 +65,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh attestation verify dist/*.whl --repo "$GITHUB_REPOSITORY" --signer-workflow "github.com/$GITHUB_REPOSITORY/.github/workflows/ci.yml" --source-ref refs/heads/main --cert-oidc-issuer https://token.actions.githubusercontent.com --deny-self-hosted-runners --format json > reports/supply-chain/github-provenance-verification.json
-          python - <<'PY'
-          import glob, hashlib, json
-          report = json.load(open("reports/supply-chain/github-provenance-verification.json", encoding="utf-8"))
-          wheels = glob.glob("dist/*.whl")
-          if not isinstance(report, list) or not report or len(wheels) != 1:
-              raise SystemExit("GITHUB_PROVENANCE=FAIL missing verification result or unique wheel")
-          digest = hashlib.sha256(open(wheels[0], "rb").read()).hexdigest()
-          verified = False
-          for item in report:
-              result = item.get("verificationResult", {})
-              statement = result.get("statement", {})
-              certificate = result.get("signature", {}).get("certificate")
-              subjects = statement.get("subject", [])
-              if not certificate or statement.get("predicateType") != "https://slsa.dev/provenance/v1":
-                  continue
-              if any(subject.get("digest", {}).get("sha256") == digest for subject in subjects):
-                  verified = True
-                  break
-          if not verified:
-              raise SystemExit("GITHUB_PROVENANCE=FAIL certificate, SLSA predicate or wheel digest mismatch")
-          print("GITHUB_PROVENANCE=PASS signer-workflow=.github/workflows/ci.yml predicate=https://slsa.dev/provenance/v1")
-          PY
+          gh attestation verify dist/*.whl --repo "$GITHUB_REPOSITORY" --signer-workflow "github.com/$GITHUB_REPOSITORY/.github/workflows/ci.yml" --source-ref refs/heads/main --cert-oidc-issuer https://token.actions.githubusercontent.com --deny-self-hosted-runners --format json > reports/supply-chain/github-attestation-verified.json
+          ai-native-sbom verify-provenance --attestation-json reports/supply-chain/github-attestation-verified.json --artifact dist/*.whl --policy projects/39-sbom-dependency-policy/configs/github-attestation-policy.json --source-commit "$GITHUB_SHA" --output reports/supply-chain/github-provenance-verification.json
       - name: Full QA gate
         run: make qa
       - uses: actions/upload-artifact@v4
@@ -106,6 +85,7 @@ jobs:
             reports/supply-chain/environment-sbom.sha256
             reports/supply-chain/lockfile-vulnerability-audit.cdx.json
             reports/supply-chain/vulnerability-audit.cdx.json
+            reports/supply-chain/github-attestation-verified.json
             reports/supply-chain/github-provenance-verification.json
             dashboard/index.html
             dist/*.whl
