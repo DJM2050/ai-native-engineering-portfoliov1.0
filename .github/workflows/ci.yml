@@ -32,7 +32,6 @@ jobs:
       - name: Install vulnerability audit tool
         run: python -m pip install 'pip-audit>=2.9,<3'
       - name: Audit installed environment against PyPI Advisory Database
-        continue-on-error: true
         run: |
           pip-audit --skip-editable --format cyclonedx-json --output reports/supply-chain/vulnerability-audit.cdx.json
       - name: Full QA gate
