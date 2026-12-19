@@ -1,0 +1,13 @@
+{
+  "repository": "DJM2050/ai-native-engineering-portfoliov1.0",
+  "source_repository_uri": "https://github.com/DJM2050/ai-native-engineering-portfoliov1.0",
+  "source_ref": "refs/heads/main",
+  "issuer": "https://token.actions.githubusercontent.com",
+  "workflow_name": "portfolio-ci",
+  "signer_uri": "https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/.github/workflows/ci.yml@refs/heads/main",
+  "runner_environment": "github-hosted",
+  "build_trigger": "push",
+  "predicate_type": "https://slsa.dev/provenance/v1",
+  "timestamp_authority": "https://rekor.sigstore.dev",
+  "require_verified_timestamp": true
+}
