@@ -46,6 +46,7 @@ NAMES = [
     "production-model-gateway",
     "production-rag",
     "production-readiness",
+    "ai-native-sdlc",
 ]
 
 
@@ -77,13 +78,15 @@ reduction = next(s["value"] for s in qh["signals"] if s["name"] == "query_reduct
 count = test_count()
 cov = coverage_percent()
 cov_text = f"{cov:.0f}%" if cov is not None else "not recorded"
+project_count = len(list((ROOT / "projects").glob("[0-9][0-9]-*")))
+release = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
 md = f"""# QA & Demonstration Report
 
-**Release:** v2.2.0
+**Release:** v{release}
 
 **Status:** PASS
 
-**Portfolio projects:** 34
+**Portfolio projects:** {project_count}
 
 **Runnable demos exercised:** {len(NAMES)}
 
@@ -101,7 +104,7 @@ The local profile-flow demonstration reduced datastore requests from **2 to 1 pe
 - Offline editable package installation (`--no-build-isolation`): PASS
 - Unit/regression tests: {count}/{count} PASS
 - Overall automated coverage: {cov_text}
-- Thirty-four portfolio projects / thirty-five runnable demos: PASS
+- {project_count} portfolio projects / {len(NAMES)} runnable demos: PASS
 - Public-safe/NDA release review: PASS
 - Secret-hygiene scan: PASS
 - YAML/deployment-manifest syntax validation: PASS
@@ -123,12 +126,12 @@ A normal editable-install check initially attempted to contact the package index
 
 ## Publication boundary
 
-This v2.2.0 build is suitable for public portfolio review after repository-owner approval. The public release has been reviewed so enterprise examples use BARI Technologies and synthetic/reference data without carrying originating organization identifiers into the portfolio.
+This v{release} build is suitable for public portfolio review after repository-owner approval. The public release has been reviewed so enterprise examples use BARI Technologies and synthetic/reference data without carrying originating organization identifiers into the portfolio.
 
 Public claims remain limited to measured local QA evidence; these BARI Technologies and generic AI/ML reference implementations are portfolio systems. v2.1 adds production integration adapters and deployment artifacts, but external databases, GPU serving and Kubernetes runtime behavior still require environment-specific validation before a deployment is called production-ready.
 """
 (ROOT / "reports" / "QA_REPORT.md").write_text(md, encoding="utf-8")
 
-html = f"""<!doctype html><html><head><meta charset='utf-8'><title>AI-Native Portfolio QA</title><style>body{{font-family:system-ui;max-width:1000px;margin:40px auto;padding:0 20px}}.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}}.card{{border:1px solid #ddd;border-radius:12px;padding:16px}}code{{background:#f4f4f4;padding:2px 4px}}h1{{margin-bottom:6px}}</style></head><body><h1>BARI Technologies AI-Native Engineering Portfolio</h1><p>QA status: <strong>PASS</strong></p><p>{count} automated tests · {cov_text} coverage · {len(NAMES)} runnable demos</p><p>Measured demo: profile-flow datastore requests reduced from <strong>2 to 1</strong> ({reduction:.0f}%).</p><div class='grid'>""" + "".join(f"<div class='card'><h3>{n}</h3><p>Runnable demo + automated test coverage.</p></div>" for n in NAMES) + "</div><p><small>Local demonstration metrics are not claims of production-wide impact.</small></p></body></html>"
+html = f"""<!doctype html><html><head><meta charset='utf-8'><title>AI-Native Portfolio QA</title><style>body{{font-family:system-ui;max-width:1000px;margin:40px auto;padding:0 20px}}.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}}.card{{border:1px solid #ddd;border-radius:12px;padding:16px}}code{{background:#f4f4f4;padding:2px 4px}}h1{{margin-bottom:6px}}</style></head><body><h1>AI-Native Engineering Portfolio</h1><p>QA status: <strong>PASS</strong></p><p>{count} automated tests · {cov_text} coverage · {len(NAMES)} runnable demos</p><p>Measured demo: profile-flow datastore requests reduced from <strong>2 to 1</strong> ({reduction:.0f}%).</p><div class='grid'>""" + "".join(f"<div class='card'><h3>{n}</h3><p>Runnable demo + automated test coverage.</p></div>" for n in NAMES) + "</div><p><small>Local demonstration metrics are not claims of production-wide impact.</small></p></body></html>"
 (ROOT / "dashboard" / "index.html").write_text(html, encoding="utf-8")
 print("generated reports/demo-results.json, reports/QA_REPORT.md, dashboard/index.html")
