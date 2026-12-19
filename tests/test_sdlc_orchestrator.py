@@ -67,5 +67,7 @@ def test_gate_requires_typed_evidence():
 def test_root_cli_exposes_ai_native_sdlc_demo():
     from ai_native_portfolio.cli import demo
     result = demo("ai-native-sdlc")
-    assert result["status"] == "awaiting_approval"
-    assert result["release_authorized"] is False
+    assert result["repository_impact"]["affected_tests"] == ("tests.test_api",)
+    assert result["sdlc"]["status"] == "awaiting_approval"
+    assert result["sdlc"]["release_authorized"] is False
+    assert any("tests.test_api" in step for step in result["sdlc"]["plan"])
