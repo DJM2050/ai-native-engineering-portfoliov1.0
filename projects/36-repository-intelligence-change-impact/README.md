@@ -64,5 +64,5 @@ This is a deterministic engineering intelligence component that can supply conte
 - [Evaluation](docs/EVALUATION.md)
 - [Threat model](docs/THREAT_MODEL.md)
 - [Runbook](docs/RUNBOOK.md)
-- [Project index](../../PROJECTS.md)
+- [Project 37 — Agent Workspace Guard & Change Staging](../37-agent-workspace-guard/)\n- [Project index](../../PROJECTS.md)
 - [AI-Native SDLC Control System](../35-ai-native-sdlc-control-system/)
