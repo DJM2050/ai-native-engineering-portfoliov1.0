@@ -4,7 +4,7 @@ from ai_native_sbom.cli import main
 
 def test_generate_and_check_cli_round_trip(tmp_path, capsys):
     requirements = tmp_path / "requirements.txt"
-    requirements.write_text("pytest==9.2.0\ncryptography==46.0.7\n", encoding="utf-8")
+    requirements.write_text("pytest==9.2.0\ncryptography==50.0.0\n", encoding="utf-8")
     output = tmp_path / "dist" / "sbom.json"
     main(["generate", "--requirements", str(requirements), "--name", "sample-app", "--version", "1.0.0", "--output", str(output)])
     generated = json.loads(capsys.readouterr().out)
