@@ -1,3 +1,14 @@
+# v2.12.0 — Release Admission & Deployment Authorization Gate
+
+- Added Project 40: deterministic, fail-closed release admission policy engine.
+- Composes candidate artifact SHA-256, source commit, verified SLSA provenance, SBOM validation/dependency policy, vulnerability scan threshold, tests, independent review and acceptance evidence.
+- Requires traceable human approval from an approver different from the requesting agent.
+- Requires allowed deployment target, rollback plan, runbook and approved change window.
+- Emits machine-readable ALLOW/BLOCK decision, per-control results and blockers.
+- Explicitly never deploys, merges, publishes or executes candidate code; the approval record is intended for a separately protected deployment controller.
+- Added standalone package, CLI, examples, architecture, threat model, evaluation, runbook, evidence record and CI.
+- Expanded portfolio to **40 projects** and **41 runnable demos**.
+
 # v2.11.0 — Reusable SLSA Provenance Policy Gate
 
 - Added a reusable Project 39 provenance-policy module and `ai-native-sbom verify-provenance` CLI command.
