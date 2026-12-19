@@ -41,7 +41,23 @@ flowchart LR
 
 Environment inventory is a snapshot of distributions visible to the CI interpreter, not a project lockfile or deployed-artifact inventory. The pip-audit report is a point-in-time scan of the installed CI environment. Neither report alone proves the contents of a separately deployed artifact. Package license values are copied only when published in package metadata and are not compliance determinations.
 
-## Signed evidence and release attestation (Project 38)\n\nProject 38 signs a canonical evidence envelope binding the candidate SHA-256 digest to test results, policy checks, materials, signer key identifier and timestamp. The verifier requires an independently provisioned trusted public key; the key embedded in an envelope is not sufficient to establish trust. The reference implementation does not manage private keys, provide trusted timestamps, revoke keys, approve releases or deploy artifacts.\n\n```mermaid\nflowchart LR\n  A[Project 37 candidate workspace] --> D[Candidate digest]\n  T[CI test evidence] --> P[Canonical predicate]\n  Q[Policy scan evidence] --> P\n  D --> P --> S[Project 38 Ed25519 signer]\n  S --> E[Signed evidence envelope]\n  E --> V[Trusted-key verifier]\n  V --> H[Project 35 human approval gate]\n  H --> R[External protected release system]\n```\n\n## Core trust boundaries
+## Signed evidence and release attestation (Project 38)
+
+Project 38 signs a canonical evidence envelope binding the candidate SHA-256 digest to test results, policy checks, materials, signer key identifier and timestamp. The verifier requires an independently provisioned trusted public key; the key embedded in an envelope is not sufficient to establish trust. The reference implementation does not manage private keys, provide trusted timestamps, revoke keys, approve releases or deploy artifacts.
+
+```mermaid
+flowchart LR
+  A[Project 37 candidate workspace] --> D[Candidate digest]
+  T[CI test evidence] --> P[Canonical predicate]
+  Q[Policy scan evidence] --> P
+  D --> P --> S[Project 38 Ed25519 signer]
+  S --> E[Signed evidence envelope]
+  E --> V[Trusted-key verifier]
+  V --> H[Project 35 human approval gate]
+  H --> R[External protected release system]
+```
+
+## Core trust boundaries
 - Agents propose plans and candidate artifacts; they do not approve their own work.
 - Test, review and acceptance evidence are separate typed contracts.
 - High and critical risk changes require human approval.
