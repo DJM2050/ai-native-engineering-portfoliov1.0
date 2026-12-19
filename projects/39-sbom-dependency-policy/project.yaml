@@ -1,10 +1,10 @@
 id: "39"
 slug: "39-sbom-dependency-policy"
 title: "SBOM Generator & Dependency Policy Gate"
-release: "2.9.0"
+release: "2.10.0"
 status: "tested-reference-prototype"
 primary_demo: "sbom-policy"
-engineering_signal: "declared + hash-locked dependencies → artifact hash verification → CycloneDX SBOM → dual advisory scans"
+engineering_signal: "declared + hash-locked dependencies → artifact hash verification → CycloneDX SBOM → dual advisory scans → GitHub SLSA provenance"
 data_classification: "synthetic/reference"
 nda_boundary: "public-safe"
 standalone: true
