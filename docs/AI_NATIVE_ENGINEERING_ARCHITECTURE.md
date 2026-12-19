@@ -22,32 +22,40 @@ flowchart TD
   K --> L[Separate CI/CD release system]
 ```
 
-## Software supply-chain inventory (Project 39)
+## Software supply-chain inventory and provenance (Project 39)
 
-Project 39 generates CycloneDX 1.5 SBOMs from declared Python dependencies, strict pip-compile-style lockfiles and installed environments. Lockfile mode preserves exact versions, SHA-256 hashes and environment markers. Root CI resolves the selected project extras with pip-compile, emits the hash-locked requirements artifact and generates a lockfile SBOM. Because the supported lockfile format does not encode a complete dependency graph, the SBOM records package relationships as not asserted rather than inventing ancestry. Root CI downloads the locked distributions with pip hash enforcement, then independently verifies every downloaded wheel/source archive against the lockfile SHA-256 set. The verification report records matched packages, file digests and unmatched artifacts. Root CI also runs pip-audit against both the resolved lockfile and installed environment as blocking gates, publishing separate CycloneDX vulnerability reports for each scan.
+Project 39 generates CycloneDX 1.5 SBOMs from declared Python dependencies, strict pip-compile-style lockfiles and installed environments. Lockfile mode preserves exact versions, SHA-256 hashes and environment markers. The supported flat lock format does not encode a complete dependency graph, so relationships are marked as not asserted.
+
+Root CI resolves selected project extras into a hash-locked requirements file, downloads the locked distributions with pip hash enforcement, and independently verifies each downloaded wheel/source archive against the lockfile SHA-256 set. It then validates lockfile and installed-environment SBOMs and runs blocking pip-audit scans against both the resolved lock and installed environment.
+
+On pushes to `main`, CI builds the portfolio wheel and generates a GitHub Artifact Attestation with `actions/attest@v4`. GitHub issues the short-lived OIDC/Sigstore signing identity. CI then runs `gh attestation verify` with the repository and exact `.github/workflows/ci.yml` signer workflow constrained. The workflow checks the verified certificate, SLSA v1 predicate and subject digest against the wheel. Pull-request runs do not generate release attestations.
 
 ```mermaid
-flowchart LR
-  D[Declared dependencies] --> S[Project 39 CycloneDX SBOM]
-  L[Resolved pip-compile lock] --> S
-  H[SHA-256 artifact hashes] --> S
-  L --> D[Downloaded distributions]
-  D --> VFY[Project 39 artifact hash verifier]
-  H --> VFY
-  L --> D[Downloaded distributions]
-  D --> VFY[Project 39 artifact hash verifier]
-  H --> VFY
-  E[Installed CI environment] --> I[Environment inventory]
-  I --> A[pip-audit advisory scan]
-  S --> V[SBOM validation and policy]
-  VFY --> G[Artifact integrity gate]
-  VFY --> R[Artifact integrity gate]
-  V --> X[Canonical SBOM digest]
-  A --> R[CI security gate]
-  X --> P[Project 38 signed materials]
+flowchart TD
+  A[Declared Python dependencies] --> B[pip-compile hash lock]
+  B --> C[Project 39 CycloneDX SBOM]
+  B --> D[pip download --require-hashes]
+  H[Lockfile SHA-256 hashes] --> E[Project 39 artifact verifier]
+  D --> E
+  E --> F[Artifact integrity gate]
+  G[Installed CI environment] --> I[Environment SBOM]
+  C --> J[SBOM validation and exact-pin policy]
+  I --> K[pip-audit advisory scan]
+  B --> L[pip-audit lockfile scan]
+  J --> M[Supply-chain QA evidence]
+  F --> M
+  K --> M
+  L --> M
+  N[Built Python wheel] --> O[GitHub actions/attest]
+  O --> P[Sigstore-signed SLSA v1 provenance]
+  P --> Q[gh attestation verify]
+  Q --> R[Repository + exact workflow identity gate]
+  R --> M
 ```
 
-Environment inventory is a snapshot of distributions visible to the CI interpreter, not a project lockfile or deployed-artifact inventory. The pip-audit report is a point-in-time scan of the installed CI environment. Neither report alone proves the contents of a separately deployed artifact. Package license values are copied only when published in package metadata and are not compliance determinations.
+The attestation binds the wheel digest to GitHub's recorded build provenance and signer workflow identity. It is not a claim that the source is secure or that the artifact is approved for deployment. GitHub's CLI verification validates the signature, certificate identity and predicate type; policy consumers must treat predicate fields as potentially workflow-controlled unless a trusted builder constrains them. Project 39's artifact hash verifier checks digest membership only; it does not inspect archive metadata or independently verify a deployed container.
+
+Package license values are copied only when published in distribution metadata; they are not legal compliance determinations. Vulnerability scans are point-in-time advisory results.
 
 ## Signed evidence and release attestation (Project 38)
 
@@ -69,6 +77,7 @@ flowchart LR
 - Agents propose plans and candidate artifacts; they do not approve their own work.
 - Test, review and acceptance evidence are separate typed contracts.
 - High and critical risk changes require human approval.
+- GitHub SLSA provenance establishes build origin and signer workflow identity; it does not establish artifact safety or deployment authorization.
 - The core records an artifact SHA-256 fingerprint and does not execute, merge or deploy it.
 - Repository credentials and release authority belong to separately secured integrations.
 
@@ -88,4 +97,4 @@ flowchart LR
   H --> A[Release authorization record]
 ```
 
-The three projects are separately testable. Project 36 supplies repository context; Project 35 owns the release-gate state machine; Project 37 validates candidate file staging. None executes candidate code, performs Git writes, merges or deploys.
+Project 36 supplies repository context; Project 35 owns the release-gate state machine; Project 37 validates candidate file staging. None executes candidate code, performs Git writes, merges or deploys.
