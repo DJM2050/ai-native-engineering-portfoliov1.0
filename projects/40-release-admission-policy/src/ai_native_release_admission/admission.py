@@ -19,8 +19,8 @@ def _valid_timestamp(value: Any) -> bool:
     if not isinstance(value, str):
         return False
     try:
-        datetime.fromisoformat(value.replace("Z", "+00:00"))
-        return True
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        return parsed.tzinfo is not None
     except ValueError:
         return False
 
@@ -51,6 +51,7 @@ def evaluate_release(evidence: dict[str, Any], policy: dict[str, Any]) -> dict[s
 
     artifact_digest = candidate.get("sha256")
     source_commit = candidate.get("source_commit")
+    check("release_id.present", isinstance(evidence.get("release_id"), str) and bool(evidence["release_id"].strip()), "release identifier is missing")
     check("candidate.sha256_format", _is_sha256(artifact_digest), "candidate artifact SHA-256 is missing or malformed")
     check("candidate.source_commit", isinstance(source_commit, str) and len(source_commit) == 40 and re.fullmatch(r"[0-9a-f]{40}", source_commit) is not None, "candidate source commit is missing or malformed")
 
@@ -78,8 +79,10 @@ def evaluate_release(evidence: dict[str, Any], policy: dict[str, Any]) -> dict[s
 
     approver = approval.get("approver")
     requester = evidence.get("requested_by")
+    requester_valid = isinstance(requester, str) and bool(requester.strip())
     approval_valid = (
         approval.get("approved") is True
+        and requester_valid
         and isinstance(approver, str) and bool(approver.strip())
         and isinstance(approval.get("approval_ref"), str) and bool(approval["approval_ref"].strip())
         and _valid_timestamp(approval.get("approved_at"))
