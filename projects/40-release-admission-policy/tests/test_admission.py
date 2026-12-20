@@ -31,8 +31,19 @@ def approved_evidence():
         "vulnerabilities": {"scan_passed": True, "findings": 0},
         "quality": {"tests_passed": True, "review_passed": True, "acceptance_passed": True},
         "approval": {
-            "approved": True, "approver": "human-release-manager",
+            "approved": True, "approver": "oidc|workforce|user:12345",
             "approval_ref": "CHG-12345", "approved_at": "2026-12-19T20:00:00Z",
+            "identity_verification": {
+                "verified": True,
+                "issuer": "https://identity.example.org/approvals",
+                "audience": "ai-native-release-admission",
+                "subject": "oidc|workforce|user:12345",
+                "approval_id": "CHG-12345",
+                "release_id": "RLS-100",
+                "artifact_sha256": DIGEST,
+                "source_commit": COMMIT,
+                "target": "production",
+            },
         },
         "operations": {"rollback_plan": True, "runbook": True, "change_window": True},
     }
@@ -57,6 +68,7 @@ def test_missing_human_approval_blocks_release():
 def test_agent_cannot_approve_its_own_request():
     evidence = approved_evidence()
     evidence["approval"]["approver"] = evidence["requested_by"]
+    evidence["approval"]["identity_verification"]["subject"] = evidence["requested_by"]
     result = evaluate_release(evidence, POLICY)
     assert not result["release_authorized"]
 
@@ -170,4 +182,38 @@ def test_timezone_naive_approval_timestamp_is_rejected():
     evidence = approved_evidence()
     evidence["approval"]["approved_at"] = "2026-12-19T20:00:00"
     result = evaluate_release(evidence, POLICY)
+    assert result["release_authorized"] is False
+
+@pytest.mark.parametrize(("field", "value"), [
+    ("verified", False),
+    ("issuer", "https://attacker.example.org"),
+    ("audience", "untrusted-client"),
+    ("subject", "agent-release-coordinator"),
+    ("approval_id", "CHG-OTHER"),
+    ("release_id", "RLS-OTHER"),
+    ("artifact_sha256", "0" * 64),
+    ("source_commit", "d" * 40),
+    ("target", "unmanaged"),
+])
+def test_unverified_or_unbound_identity_approval_blocks_release(field, value):
+    evidence = approved_evidence()
+    evidence["approval"]["identity_verification"][field] = value
+    result = evaluate_release(evidence, POLICY)
+    assert result["decision"] == "BLOCK"
+    assert result["release_authorized"] is False
+    assert result["checks"]["approval.identity_verified"] is False
+
+
+def test_approval_identity_must_match_approver_subject():
+    evidence = approved_evidence()
+    evidence["approval"]["approver"] = "different-human"
+    result = evaluate_release(evidence, POLICY)
+    assert result["release_authorized"] is False
+
+
+def test_approval_identity_requires_trusted_issuer_and_audience_policy():
+    evidence = approved_evidence()
+    policy = deepcopy(POLICY)
+    policy["trusted_approval_issuer"] = "https://wrong.example.org"
+    result = evaluate_release(evidence, policy)
     assert result["release_authorized"] is False
