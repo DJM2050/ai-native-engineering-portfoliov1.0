@@ -92,7 +92,7 @@ def evaluate_release(evidence: dict[str, Any], policy: dict[str, Any]) -> dict[s
         and identity.get("release_id") == evidence.get("release_id")
         and identity.get("artifact_sha256") == artifact_digest
         and identity.get("source_commit") == source_commit
-        and identity.get("target") == target
+        and identity.get("target") == evidence.get("target")
     )
     check("approval.identity_verified", identity_valid, "approval identity is unverified, untrusted or not bound to this release, artifact, commit and target")
     approval_valid = (
