@@ -4,6 +4,8 @@ A deterministic, fail-closed release decision engine that combines quality evide
 
 ## Decision flow
 
+![Project 40 identity-bound release trust chain](../../assets/diagrams/supply-chain-trust.svg)
+
 ```mermaid
 flowchart TD
   A[Candidate + verified provenance] --> B[SBOM + vulnerability + quality gates]
