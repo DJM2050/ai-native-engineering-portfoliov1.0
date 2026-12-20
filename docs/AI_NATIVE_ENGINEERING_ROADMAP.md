@@ -4,6 +4,8 @@
 Build an independently evolving portfolio for AI-native software engineering and autonomous delivery, while BARI Technologies remains the broad AI/ML and agentic systems portfolio.
 
 ## Phases
+
+7. **Identity-bound release admission:** Project 40 validates trusted issuer/audience claims and binds approval subject and approval ID to release ID, artifact digest, source commit and target. Cryptographic token verification remains the responsibility of the trusted identity adapter; protected deployment-controller enforcement remains an integration boundary.
 1. **Delivery control plane:** change contracts, task decomposition, typed gates, approval semantics and immutable artifact fingerprints. Project 35 establishes the deterministic reference core.
 2. **Repository intelligence:** Project 36 delivers Python AST import graphs, transitive dependency impact and inferred affected-test mapping. ADR retrieval, ownership-aware planning and multi-language indexing remain future extensions.
 3. **Isolated implementation workers:** Project 37 establishes bounded candidate-file staging, path/secret/symlink policy, resource limits and integrity checks. Actual untrusted-code execution still requires a separately hardened OS/container sandbox and scoped credentials.
