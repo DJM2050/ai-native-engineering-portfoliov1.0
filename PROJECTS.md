@@ -1,4 +1,4 @@
-# Project Index — v2.12.0 AI-Native Engineering Specialization
+# Project Index — v2.14.0 AI-Native Engineering Specialization
 
 All links below are repository-relative so they remain valid if the repository is renamed or forked.
 
