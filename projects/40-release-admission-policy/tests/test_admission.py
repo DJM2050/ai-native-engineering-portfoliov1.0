@@ -11,6 +11,8 @@ POLICY = {
     "repository": "DJM2050/ai-native-engineering-portfoliov1.0",
     "source_ref": "refs/heads/main",
     "signer_workflow": ".github/workflows/ci.yml",
+    "trusted_approval_issuer": "https://identity.example.org/approvals",
+    "approval_audience": "ai-native-release-admission",
     "max_vulnerability_findings": 0,
     "allowed_targets": ["staging", "production"],
 }
