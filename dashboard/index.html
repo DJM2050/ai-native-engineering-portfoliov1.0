@@ -1,48 +1,49 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI-Native Engineering Portfolio — QA</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1224">
+<meta name="description" content="AI-Native Engineering Portfolio — architecture, quality and supply-chain evidence dashboard.">
+<title>AI-Native Engineering Portfolio — Overview</title>
 <style>
-body{font-family:system-ui,sans-serif;max-width:1080px;margin:40px auto;padding:0 20px;color:#172033;background:#f8fafc}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:14px}
-.card{border:1px solid #dbe3ef;border-radius:12px;padding:16px;background:#fff}
-.metric{font-size:2rem;font-weight:700;margin:0}.muted{color:#526078}
-.pill{display:inline-block;padding:5px 10px;border-radius:20px;background:#dcfce7;color:#166534;font-weight:600}
-a{color:#075985}
-</style>
-</head>
-<body>
-<h1>AI-Native Engineering Portfolio</h1>
-<p><span class="pill">QA PASS</span> <span class="muted">Release v2.13.0 · <a href="https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/actions/runs/50558766492">Privilege-separated CI evidence</a> · <a href="https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/actions/runs/50536047869">Project 40 CI</a></span></p>
-<section class="grid">
-<div class="card"><p class="metric">40</p><strong>Project packages</strong></div>
-<div class="card"><p class="metric">41</p><strong>Runnable demos</strong></div>
-<div class="card"><p class="metric">165/165</p><strong>Root automated tests</strong></div>
-<div class="card"><p class="metric">11/11</p><strong>Project 38 standalone tests</strong></div>
-<div class="card"><p class="metric">47/47</p><strong>Project 39 standalone tests</strong></div>
-<div class="card"><p class="metric">33/33</p><strong>Project 40 standalone tests</strong></div>
-<div class="card"><p class="metric">97%</p><strong>Root package coverage</strong></div>
-</section>
-<h2>CI privilege separation</h2><p class="muted">QA/build runs with contents:read only and checkout credentials disabled. OIDC and attestation write permissions are confined to a dependent main-branch attestation job. Verified end-to-end in <a href="https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/actions/runs/50558766492">CI run 50558766492</a>.</p><h2>Software supply-chain controls</h2>
-<section class="grid">
-<div class="card"><p class="metric">45</p><strong>Resolved lockfile packages</strong><p class="muted">CycloneDX 1.5 SBOM</p></div>
-<div class="card"><p class="metric">1,101</p><strong>SHA-256 package hashes</strong><p class="muted">Preserved from pip-compile lock</p></div>
-<div class="card"><p class="metric">45/45</p><strong>Downloaded artifacts verified</strong><p class="muted">Zero unmatched wheel/source files</p></div>
-<div class="card"><p class="metric">0</p><strong>Lockfile audit findings</strong><p class="muted">44 locked packages scanned</p></div>
-<div class="card"><p class="metric">0</p><strong>Environment audit findings</strong><p class="muted">71 installed components scanned</p></div>
-<div class="card"><p class="metric">PASS</p><strong>GitHub SLSA provenance</strong><p class="muted">OIDC issuer, main ref, exact workflow, wheel digest and Rekor timestamp</p></div>
-</section>
-<h2>Specialist engineering track</h2>
-<section class="grid">
-<div class="card"><h3>Project 35 · SDLC control</h3><p class="muted">Typed gates, review, acceptance and human authorization.</p></div>
-<div class="card"><h3>Project 36 · Repository intelligence</h3><p class="muted">AST dependency graphs and change-impact analysis.</p></div>
-<div class="card"><h3>Project 37 · Agent workspace guard</h3><p class="muted">Bounded staging, path/secret policy and integrity checks.</p></div>
-<div class="card"><h3>Project 38 · Signed attestation</h3><p class="muted">Ed25519 evidence signatures and explicit trusted-key verification.</p></div>
-<div class="card"><h3>Project 39 · SBOM and provenance policy</h3><p class="muted">CycloneDX, package hashes, vulnerability scans and GitHub SLSA policy.</p></div>
-<div class="card"><h3>Project 40 · Release admission</h3><p class="muted">Fail-closed evidence composition and independent human approval. No deployment action.</p></div>
-</section>
-<p class="muted">Integrated release demo intentionally remains blocked pending independent human approval. All admission results state deployment_performed=false.</p>
-</body>
-</html>
+:root{color-scheme:light;--ink:#172033;--muted:#5b667b;--line:#dbe3ef;--paper:#f4f7fb;--surface:#fff;--navy:#0b1224;--green:#166534;--green-bg:#dcfce7;--shadow:0 10px 30px rgba(15,23,42,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{width:min(1160px,calc(100% - 40px));margin:36px auto 64px}a{color:#075985;text-decoration-thickness:1px;text-underline-offset:3px}a:hover{color:#0e7490}
+.hero{overflow:hidden;border-radius:22px;background:var(--navy);box-shadow:var(--shadow)}.hero img,.diagram{display:block;width:100%;height:auto}
+.hero-copy{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px 24px;color:#cbd5e1;border-top:1px solid #26364e}
+.status{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:5px 11px;background:var(--green-bg);color:var(--green);font-size:.82rem;font-weight:750}.status:before{content:"";width:7px;height:7px;border-radius:50%;background:#16a34a}
+.hero-links{display:flex;gap:16px;flex-wrap:wrap;font-size:.9rem}.hero-links a{color:#a5f3fc}
+section{margin-top:34px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+h1,h2,h3,p{margin-top:0}h1{font-size:clamp(1.6rem,3vw,2.25rem);line-height:1.2;margin:0}h2{font-size:1.25rem;line-height:1.3;margin:0}h3{font-size:1rem;line-height:1.35;margin-bottom:8px}
+.subtle{color:var(--muted);font-size:.92rem;margin:5px 0 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px}
+.card{min-width:0;border:1px solid var(--line);border-radius:15px;padding:18px;background:var(--surface);box-shadow:var(--shadow);overflow-wrap:anywhere}
+.metric{font-size:clamp(1.65rem,3vw,2.15rem);font-weight:780;line-height:1.1;letter-spacing:-.04em;margin:0 0 8px;font-variant-numeric:tabular-nums}.label{font-weight:700;margin:0}.detail{color:var(--muted);font-size:.85rem;margin:7px 0 0}
+.track-card{border-top:3px solid #0891b2}.track-no{color:#0e7490;font-size:.76rem;font-weight:800;letter-spacing:.08em}
+.diagram-wrap{border:1px solid var(--line);border-radius:16px;background:#fff;padding:10px;box-shadow:var(--shadow);overflow:hidden}.diagram{border-radius:10px}
+.evidence{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:#fff}
+footer{margin-top:38px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.86rem}
+@media(max-width:600px){main{width:calc(100% - 24px);margin:18px auto 40px}.hero-copy{padding:14px}.card{padding:15px}.diagram-wrap{padding:5px}}
+</style></head>
+<body><main>
+<header class="hero"><img src="../assets/diagrams/portfolio-overview.svg" alt="AI-Native Engineering Portfolio architecture overview">
+<div class="hero-copy"><span class="status">QA evidence available · Release v2.14.0</span>
+<nav class="hero-links" aria-label="Portfolio links"><a href="../README.md">Repository overview</a><a href="../PROJECTS.md">Project index</a><a href="../docs/AI_NATIVE_ENGINEERING_ARCHITECTURE.md">Architecture</a><a href="https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/actions">CI runs</a></nav></div></header>
+<section aria-labelledby="metrics-title"><div class="section-head"><div><h2 id="metrics-title">Portfolio at a glance</h2><p class="subtle">Published engineering scope and latest verified baseline.</p></div></div>
+<div class="grid">
+<article class="card"><p class="metric">40</p><p class="label">Project packages</p></article><article class="card"><p class="metric">41</p><p class="label">Runnable demos</p></article><article class="card"><p class="metric">165/165</p><p class="label">Root automated tests</p></article><article class="card"><p class="metric">97%</p><p class="label">Root package coverage</p></article><article class="card"><p class="metric">11/11</p><p class="label">Project 38 tests</p></article><article class="card"><p class="metric">47/47</p><p class="label">Project 39 tests</p></article><article class="card"><p class="metric">33/33</p><p class="label">Project 40 baseline tests</p><p class="detail">New identity-binding tests are being validated in CI.</p></article></div></section>
+<section aria-labelledby="specialist-title"><div class="section-head"><div><h2 id="specialist-title">Specialist engineering track</h2><p class="subtle">Six focused packages covering controlled AI-assisted software delivery.</p></div></div>
+<div class="diagram-wrap"><img class="diagram" src="../assets/diagrams/project-specialization-map.svg" alt="Projects 35 through 40 specialist engineering map"></div>
+<div class="grid" style="margin-top:14px">
+<article class="card track-card"><span class="track-no">PROJECT 35</span><h3>SDLC control system</h3><p class="detail">Typed gates, acceptance and human control.</p></article>
+<article class="card track-card"><span class="track-no">PROJECT 36</span><h3>Repository intelligence</h3><p class="detail">AST dependency graph and change-impact analysis.</p></article>
+<article class="card track-card"><span class="track-no">PROJECT 37</span><h3>Agent workspace guard</h3><p class="detail">Bounded staging, path/secret policy and integrity.</p></article>
+<article class="card track-card"><span class="track-no">PROJECT 38</span><h3>Signed evidence</h3><p class="detail">Ed25519 signatures and trusted-key verification.</p></article>
+<article class="card track-card"><span class="track-no">PROJECT 39</span><h3>SBOM &amp; provenance policy</h3><p class="detail">CycloneDX, hashes, audits and SLSA policy.</p></article>
+<article class="card track-card"><span class="track-no">PROJECT 40</span><h3>Release admission</h3><p class="detail">Identity-bound approval and fail-closed release decisions.</p></article></div></section>
+<section aria-labelledby="trust-title"><div class="section-head"><div><h2 id="trust-title">Supply-chain and release trust</h2><p class="subtle">Artifact integrity, provenance and approval evidence remain distinct controls.</p></div></div>
+<div class="diagram-wrap"><img class="diagram" src="../assets/diagrams/supply-chain-trust.svg" alt="Software supply-chain assurance and protected deployment trust chain"></div></section>
+<section aria-labelledby="ci-title"><div class="section-head"><div><h2 id="ci-title">CI security boundaries</h2><p class="subtle">QA/build and signing permissions are separated into dependent jobs.</p></div></div>
+<div class="evidence"><span><strong>QA/build:</strong> contents:read only · checkout credentials disabled</span><a href="https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/actions">Inspect GitHub Actions</a></div>
+<div class="evidence" style="margin-top:10px"><span><strong>Attestation:</strong> OIDC and attestation write permissions isolated to main-branch job</span><a href="https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/attestations">Inspect artifact attestations</a></div></section>
+<footer>Maintained by <a href="https://github.com/DJM2050">DJM2050</a>. Test evidence demonstrates reference implementation quality, not production deployment. Project 40 does not deploy; a protected external controller must independently re-verify release evidence.</footer>
+</main></body></html>
