@@ -15,14 +15,40 @@
     "source_ref": "refs/heads/main",
     "signer_workflow": ".github/workflows/ci.yml"
   },
-  "sbom": {"validated": true, "policy_passed": true, "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"},
-  "vulnerabilities": {"scan_passed": true, "findings": 0},
-  "quality": {"tests_passed": true, "review_passed": true, "acceptance_passed": true},
+  "sbom": {
+    "validated": true,
+    "policy_passed": true,
+    "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  },
+  "vulnerabilities": {
+    "scan_passed": true,
+    "findings": 0
+  },
+  "quality": {
+    "tests_passed": true,
+    "review_passed": true,
+    "acceptance_passed": true
+  },
   "approval": {
     "approved": true,
-    "approver": "human-release-manager",
+    "approver": "oidc|workforce|user:12345",
     "approval_ref": "CHG-EXAMPLE-123",
-    "approved_at": "2026-12-19T20:00:00Z"
+    "approved_at": "2026-12-19T20:00:00Z",
+    "identity_verification": {
+      "verified": true,
+      "issuer": "https://identity.example.org/approvals",
+      "audience": "ai-native-release-admission",
+      "subject": "oidc|workforce|user:12345",
+      "approval_id": "CHG-EXAMPLE-123",
+      "release_id": "RLS-EXAMPLE-APPROVED",
+      "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "source_commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "target": "staging"
+    }
   },
-  "operations": {"rollback_plan": true, "runbook": true, "change_window": true}
+  "operations": {
+    "rollback_plan": true,
+    "runbook": true,
+    "change_window": true
+  }
 }
