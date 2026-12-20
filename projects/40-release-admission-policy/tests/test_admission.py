@@ -149,6 +149,7 @@ def test_missing_sbm_digest_blocks_release():
 def test_policy_can_allow_staging_with_same_human_gate():
     evidence = approved_evidence()
     evidence["target"] = "staging"
+    evidence["approval"]["identity_verification"]["target"] = "staging"
     result = evaluate_release(evidence, POLICY)
     assert result["release_authorized"] is True
 
