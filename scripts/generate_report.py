@@ -240,6 +240,50 @@ Public claims remain limited to measured local QA evidence; these BARI Technolog
 """
 (ROOT / "reports" / "QA_REPORT.md").write_text(md, encoding="utf-8")
 
-html = f"""<!doctype html><html><head><meta charset='utf-8'><title>AI-Native Portfolio QA</title><style>body{{font-family:system-ui;max-width:1000px;margin:40px auto;padding:0 20px}}.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}}.card{{border:1px solid #ddd;border-radius:12px;padding:16px}}code{{background:#f4f4f4;padding:2px 4px}}h1{{margin-bottom:6px}}</style></head><body><h1>AI-Native Engineering Portfolio</h1>{status_html}<p>{count} automated tests · {cov_text} coverage · {len(NAMES)} runnable demos</p><p>Measured demo: profile-flow datastore requests reduced from <strong>2 to 1</strong> ({reduction:.0f}%).</p><p>Supply-chain evidence: {supply_chain['lockfile_components'] if supply_chain else 'not recorded'} lockfile packages · {supply_chain['lockfile_hashes'] if supply_chain else 'not recorded'} hashes · {supply_chain['artifacts_verified'] if supply_chain else 'not recorded'}/{supply_chain['artifacts_examined'] if supply_chain else 'not recorded'} downloaded artifacts verified · {supply_chain['lockfile_vulnerabilities'] if supply_chain else 'not recorded'} lockfile findings / {supply_chain['environment_vulnerabilities'] if supply_chain else 'not recorded'} environment findings · GitHub SLSA provenance {('verified' if supply_chain and supply_chain['github_provenance_verified'] else ('delegated to dependent main-branch job' if os.getenv('GITHUB_EVENT_NAME') == 'push' and os.getenv('GITHUB_REF') == 'refs/heads/main' else 'not generated for this event'))}.</p><p>Standalone tests: Project 38 {project38_tests}/{project38_tests} · Project 39 {project39_tests}/{project39_tests} · Project 40 {project40_tests}/{project40_tests}.</p><div class='grid'>""" + "".join(f"<div class='card'><h3>{n}</h3><p>Runnable demo + automated test coverage.</p></div>" for n in NAMES) + "</div><p><small>Local demonstration metrics are not claims of production-wide impact.</small></p></body></html>"
+html = f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1224"><meta name="description" content="AI-Native Engineering Portfolio — architecture, quality and supply-chain evidence dashboard.">
+<title>AI-Native Engineering Portfolio — Overview</title>
+<style>
+:root{{--ink:#172033;--muted:#5b667b;--line:#dbe3ef;--paper:#f4f7fb;--surface:#fff;--navy:#0b1224;--green:#166534;--green-bg:#dcfce7;--shadow:0 10px 30px rgba(15,23,42,.06)}}
+*{{box-sizing:border-box}}body{{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}}
+main{{width:min(1160px,calc(100% - 40px));margin:36px auto 64px}}a{{color:#075985;text-decoration-thickness:1px;text-underline-offset:3px}}a:hover{{color:#0e7490}}
+.hero{{overflow:hidden;border-radius:22px;background:var(--navy);box-shadow:var(--shadow)}}.hero img,.diagram{{display:block;width:100%;height:auto}}
+.hero-copy{{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px 24px;color:#cbd5e1;border-top:1px solid #26364e}}
+.status{{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:5px 11px;background:var(--green-bg);color:var(--green);font-size:.82rem;font-weight:750}}.status:before{{content:"";width:7px;height:7px;border-radius:50%;background:#16a34a}}
+.hero-links{{display:flex;gap:16px;flex-wrap:wrap;font-size:.9rem}}.hero-links a{{color:#a5f3fc}}
+section{{margin-top:34px}}.section-head{{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}}
+h2{{font-size:1.25rem;line-height:1.3;margin:0}}h3{{font-size:1rem;line-height:1.35;margin-bottom:8px}}p{{margin-top:0}}
+.subtle{{color:var(--muted);font-size:.92rem;margin:5px 0 0}}.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px}}
+.card{{min-width:0;border:1px solid var(--line);border-radius:15px;padding:18px;background:var(--surface);box-shadow:var(--shadow);overflow-wrap:anywhere}}
+.metric{{font-size:clamp(1.65rem,3vw,2.15rem);font-weight:780;line-height:1.1;letter-spacing:-.04em;margin:0 0 8px;font-variant-numeric:tabular-nums}}.label{{font-weight:700;margin:0}}.detail{{color:var(--muted);font-size:.85rem;margin:7px 0 0}}
+.track-card{{border-top:3px solid #0891b2}}.track-no{{color:#0e7490;font-size:.76rem;font-weight:800;letter-spacing:.08em}}
+.diagram-wrap{{border:1px solid var(--line);border-radius:16px;background:#fff;padding:10px;box-shadow:var(--shadow);overflow:hidden}}.diagram{{border-radius:10px}}
+.evidence{{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:#fff}}
+footer{{margin-top:38px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.86rem}}
+@media(max-width:600px){{main{{width:calc(100% - 24px);margin:18px auto 40px}}.hero-copy{{padding:14px}}.card{{padding:15px}}.diagram-wrap{{padding:5px}}}}
+</style></head><body><main>
+<header class="hero"><img src="../assets/diagrams/portfolio-overview.svg" alt="AI-Native Engineering Portfolio architecture overview">
+<div class="hero-copy"><span class="status">QA {payload["status"]} · Release v{release}</span><nav class="hero-links" aria-label="Portfolio links">
+<a href="../README.md">Repository overview</a><a href="../PROJECTS.md">Project index</a><a href="../docs/AI_NATIVE_ENGINEERING_ARCHITECTURE.md">Architecture</a><a href="https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/actions">CI runs</a></nav></div></header>
+<section><div class="section-head"><div><h2>Portfolio at a glance</h2><p class="subtle">Published engineering scope and latest verified baseline.</p></div></div><div class="grid">
+<article class="card"><p class="metric">{project_count}</p><p class="label">Project packages</p></article><article class="card"><p class="metric">{len(NAMES)}</p><p class="label">Runnable demos</p></article><article class="card"><p class="metric">{count}/{count}</p><p class="label">Root automated tests</p></article><article class="card"><p class="metric">{cov_text}</p><p class="label">Root package coverage</p></article>
+<article class="card"><p class="metric">{project38_tests}/{project38_tests}</p><p class="label">Project 38 tests</p></article><article class="card"><p class="metric">{project39_tests}/{project39_tests}</p><p class="label">Project 39 tests</p></article><article class="card"><p class="metric">{project40_tests}/{project40_tests}</p><p class="label">Project 40 tests</p><p class="detail">Identity issuer, audience and release-binding checks.</p></article></div></section>
+<section><div class="section-head"><div><h2>Specialist engineering track</h2><p class="subtle">Six focused packages covering controlled AI-assisted software delivery.</p></div></div>
+<div class="diagram-wrap"><img class="diagram" src="../assets/diagrams/project-specialization-map.svg" alt="Projects 35 through 40 specialist engineering map"></div>
+<div class="grid" style="margin-top:14px">
+<article class="card track-card"><span class="track-no">PROJECT 35</span><h3>SDLC control system</h3><p class="detail">Typed gates, acceptance and human control.</p></article>
+<article class="card track-card"><span class="track-no">PROJECT 36</span><h3>Repository intelligence</h3><p class="detail">AST dependency graph and change-impact analysis.</p></article>
+<article class="card track-card"><span class="track-no">PROJECT 37</span><h3>Agent workspace guard</h3><p class="detail">Bounded staging, path/secret policy and integrity.</p></article>
+<article class="card track-card"><span class="track-no">PROJECT 38</span><h3>Signed evidence</h3><p class="detail">Ed25519 signatures and trusted-key verification.</p></article>
+<article class="card track-card"><span class="track-no">PROJECT 39</span><h3>SBOM &amp; provenance policy</h3><p class="detail">CycloneDX, hashes, audits and SLSA policy.</p></article>
+<article class="card track-card"><span class="track-no">PROJECT 40</span><h3>Release admission</h3><p class="detail">Identity-bound approval and fail-closed release decisions.</p></article></div></section>
+<section><div class="section-head"><div><h2>Supply-chain and release trust</h2><p class="subtle">Artifact integrity, provenance and approval evidence remain distinct controls.</p></div></div>
+<div class="diagram-wrap"><img class="diagram" src="../assets/diagrams/supply-chain-trust.svg" alt="Software supply-chain assurance and protected deployment trust chain"></div></section>
+<section><div class="section-head"><div><h2>CI security boundaries</h2><p class="subtle">QA/build and signing permissions are separated into dependent jobs.</p></div></div>
+<div class="evidence"><span><strong>QA/build:</strong> contents:read only · checkout credentials disabled</span><a href="https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/actions">Inspect GitHub Actions</a></div>
+<div class="evidence" style="margin-top:10px"><span><strong>Attestation:</strong> OIDC and attestation write permissions isolated to main-branch job</span><a href="https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/attestations">Inspect artifact attestations</a></div></section>
+<footer>Maintained by <a href="https://github.com/DJM2050">DJM2050</a>. Test evidence demonstrates reference implementation quality, not production deployment. Project 40 does not deploy; a protected external controller must independently re-verify release evidence.</footer>
+</main></body></html>"""
 (ROOT / "dashboard" / "index.html").write_text(html, encoding="utf-8")
 print("generated reports/demo-results.json, reports/QA_REPORT.md, dashboard/index.html")
