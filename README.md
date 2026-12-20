@@ -60,7 +60,7 @@ Generates CycloneDX 1.5 SBOMs from declared dependencies, strict pip-compile-sty
 
 ## Project 40 — Release Admission & Deployment Authorization Gate
 
-A deterministic, fail-closed decision engine that composes verified SLSA provenance, candidate artifact digest, SBOM validation, dependency policy, vulnerability results, tests, independent review, acceptance evidence, rollback readiness, runbook and change window. It requires traceable human approval from someone other than the requesting agent. It returns ALLOW or BLOCK with machine-readable checks and blockers; it never deploys, merges, publishes or executes candidate code.
+A deterministic, fail-closed decision engine that composes verified SLSA provenance, candidate artifact digest, SBOM validation, dependency policy, vulnerability results, tests, independent review, acceptance evidence, rollback readiness, runbook and change window. It requires upstream-verified human identity claims with a policy-pinned issuer and audience; the stable approver subject and approval ID must bind to the release ID, artifact SHA-256, source commit and target, and differ from the requester. It returns ALLOW or BLOCK with machine-readable checks and blockers; it never deploys, merges, publishes or executes candidate code.
 
 [Explore Project 40](projects/40-release-admission-policy/) · [Architecture](projects/40-release-admission-policy/docs/ARCHITECTURE.md) · [Threat model](projects/40-release-admission-policy/docs/THREAT_MODEL.md)
 
