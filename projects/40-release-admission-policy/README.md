@@ -1,21 +1,20 @@
 # Project 40 — Release Admission & Deployment Authorization Gate
 
-A deterministic, fail-closed release decision engine that combines quality evidence, independent review, acceptance, SBOM policy, vulnerability results, GitHub SLSA provenance and explicit human approval.
+A deterministic, fail-closed release decision engine that combines quality evidence, independent review, acceptance, SBOM policy, vulnerability results, GitHub SLSA provenance and identity-bound human approval.
 
 ## Decision flow
 
 ```mermaid
 flowchart TD
-  A[Candidate artifact + source commit] --> B[Verified SLSA provenance]
-  B --> C[SBOM validation + dependency policy]
-  C --> D[Vulnerability scan]
-  D --> E[Tests + independent review + acceptance]
-  E --> F[Human approval]
-  F --> G[Rollback + runbook + change window]
-  G --> H{All policy checks pass?}
-  H -->|No| I[BLOCK with evidence]
-  H -->|Yes| J[ALLOW release authorization]
-  J --> K[External protected deployment system]
+  A[Candidate + verified provenance] --> B[SBOM + vulnerability + quality gates]
+  B --> C[Trusted approval identity adapter]
+  C --> D[Issuer / audience / subject verification]
+  D --> E[Bind approval to release / digest / commit / target]
+  E --> F{All evidence and policy checks pass?}
+  F -->|No| G[BLOCK with machine-readable evidence]
+  F -->|Yes| H[ALLOW authorization record]
+  H --> I[External protected deployment controller]
+  I --> J[Re-verify before deployment]
 ```
 
 ## Quick start
@@ -26,7 +25,7 @@ make qa
 python -m ai_native_release_admission demo
 ```
 
-The demo intentionally returns **BLOCK** because no human approval is present.
+The demo intentionally returns **BLOCK** because no independently verified human approval is present.
 
 Evaluate a release evidence package:
 
@@ -36,16 +35,29 @@ ai-native-release-admission evaluate --evidence examples/approved_release.json -
 
 The command exits nonzero when the release is blocked. A successful decision only records `release_authorized=true`; it does not perform a deployment.
 
+## Approval identity contract
+
+A trusted identity adapter must verify the identity provider's cryptographic token/signature before creating `approval.identity_verification`. Project 40 then checks:
+
+- Exact trusted issuer and audience pinned in policy.
+- Stable identity subject matching the approval actor and distinct from the requester.
+- Approval ID matching the traceable approval reference.
+- Approval binding to the exact release ID, artifact SHA-256, source commit and target.
+
+Project 40 does not verify raw OIDC/JWT signatures or contact an identity provider. Never accept a caller-supplied `verified=true` without upstream cryptographic verification.
+
 ## Required evidence
 
 - Candidate SHA-256 and source commit.
-- Verified provenance result bound to the same artifact digest and source commit, repository, source ref and signer workflow.
+- Verified provenance bound to the candidate artifact, source commit, repository, source ref and signer workflow.
 - Validated SBOM and passed dependency policy.
 - Successful vulnerability scan within the configured finding threshold.
 - Passing tests, independent review and acceptance verification.
-- Traceable human approval from someone other than the requesting agent.
+- Identity-verified human approval bound to this release, artifact, commit and target.
 - Allowed target, rollback plan, runbook and approved change window.
 
-## Boundaries
+## Deployment boundary
 
-This is an admission-policy reference implementation, not a deployment platform. It does not call cloud APIs, deploy workloads, merge pull requests, publish packages, execute candidate code or verify GitHub signatures itself. The upstream provenance result must already have passed GitHub CLI verification and Project 39 policy validation. Production adoption requires integration with an independently protected deployment system, approval identity provider, change-management system and rollback controller.
+The admission engine emits a decision record with `deployment_performed=false`. A protected deployment controller must independently verify the original provenance and approval evidence, policy identity/version, artifact digest, target and change window before deployment. The reference package does not call cloud APIs, deploy workloads, merge pull requests, publish packages or execute candidate code.
+
+Production adoption requires a trusted approval adapter, protected deployment controller, branch/environment protection and rollback integration.
