@@ -1,8 +1,12 @@
 # AI-Native Engineering Portfolio
 
+
+> **BARI Technologies** · *Technology That Moves Business Forward.*  
+> This is BARI Technologies' specialist AI-native software engineering showcase. It complements, rather than duplicates, the canonical broad [BARI AI/ML & Agentic Engineering Portfolio](https://github.com/DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0). Shared corporate identity and portfolio governance are maintained under the BARI Technologies master brand.
+
 <p align="center">
   <img src="https://img.shields.io/badge/AI--Native%20Engineering-Active-0F766E?style=for-the-badge" alt="Active AI-native engineering portfolio" />
-  <img src="https://img.shields.io/badge/Release-2.14.0-1D4ED8?style=for-the-badge" alt="Release 2.13.0" />
+  <img src="https://img.shields.io/badge/Release-2.14.0-1D4ED8?style=for-the-badge" alt="Release 2.14.0" />
   <img src="https://img.shields.io/badge/Projects-40-334155?style=for-the-badge" alt="40 project packages" />
 </p>
 
@@ -11,6 +15,13 @@
 **An engineering portfolio focused on AI-native software delivery, autonomous development workflows, agent governance, quality engineering and verifiable release controls.**
 
 This repository is evolving into a specialist engineering track for the software development lifecycle. Its six independently developed engineering projects now cover SDLC control (Project 35), repository intelligence (Project 36), bounded agent workspaces (Project 37), signed release evidence (Project 38), software supply-chain inventory and provenance policy (Project 39), and fail-closed release admission (Project 40). The earlier 34-project AI/ML catalogue is retained for continuity; those projects overlap substantially with the broader [BARI Technologies AI/ML & Agentic Engineering Portfolio](https://github.com/DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0) and are not presented as 34 additional unique capabilities.
+
+
+## Governed AI-native delivery architecture
+
+<p align="center"><img src="assets/diagrams/ai-native-governed-sdlc-reference.svg" alt="Governed AI-native SDLC from requirements and bounded agent planning through staged changes, independent assurance, human approval and separate release authorization" width="100%"/></p>
+
+The lifecycle treats agent output as an untrusted candidate. Independent verification, provenance and policy evidence precede human release approval; deployment remains a separate authorized operation.
 
 ## Featured engineering track
 
