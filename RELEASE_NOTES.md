@@ -8,7 +8,7 @@
 - Adds four responsive, self-contained SVG diagrams for the portfolio overview, specialist project map, SDLC control flow and supply-chain trust chain.
 - Rebuilds the dashboard with responsive cards, consistent spacing, accessible labels, bounded image scaling and mobile-safe layout.
 - Project 40 standalone CI passed **44/44 tests** with the synthetic ALLOW and BLOCK examples validated.
-- Root CI passed **165/165 tests** at **97% coverage** in [run 50569060414](https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/actions/runs/50569060414).
+- Root CI passed **165/165 tests** at **97% coverage** in [latest full CI run 50569330257](https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/actions/runs/50569330257), including successful SLSA provenance generation and verification.
 - Portfolio remains **40 project packages** and **41 runnable demos**.
 
 # v2.13.0 — Least-Privilege CI & Isolated Provenance Attestation
