@@ -1,37 +1,68 @@
-# QA Report — v2.13.0
+# QA & Demonstration Report
 
-**Status:** PASS — [privilege-separated CI and SLSA verification run 50558766492](https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/actions/runs/50558766492)
+**Release:** v2.14.0
 
-- **Portfolio:** 40 project packages · 41 runnable demos
-- **Root automated tests:** 165/165 PASS
-- **Code coverage:** 97%
-- **Project 38 standalone tests:** 11/11 PASS
-- **Project 39 standalone tests:** 47/47 PASS — [Project 39 CI](https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/actions/runs/50534825867)
-- **Project 40 standalone tests:** 33/33 PASS — [Project 40 CI](https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/actions/runs/50536047869)
+**Status:** PASS — [GitHub Actions run 50569060414](https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/actions/runs/50569060414)
 
-## Supply-chain evidence
+**Portfolio projects:** 40
 
-| Control | Verified result |
-|---|---:|
-| Resolved lockfile packages | 45 |
-| SHA-256 package hashes | 1,101 |
-| Downloaded artifacts verified | 45/45 |
-| Unmatched downloaded artifacts | 0 |
-| Lockfile vulnerability findings | 0 across 44 packages |
-| Installed-environment vulnerability findings | 0 across 71 components |
-| Resolved cryptography version | 50.0.2 |
+**Runnable demos exercised:** 41
 
-Lockfile SBOM SHA-256: `20b3aafe4503d0830e8d14e6f8e4d86f90e10c12022c3d0b2bdf5f60e2a4bcd4`.
+**Automated tests:** 165/165 PASS
 
-GitHub SLSA v1 provenance generation and Project 39 policy verification: **PASS**. The QA/build job ran with `contents: read` only and checkout credentials disabled; the dependent main-branch-only attestation job alone received OIDC and attestation write permissions. The policy validated the GitHub Actions OIDC issuer, repository, `refs/heads/main`, exact signer workflow, source commit, GitHub-hosted runner, push trigger, wheel subject digest and verified Rekor timestamp. [GitHub Artifact Attestation 83994384](https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/attestations/83994384).
+**Code coverage:** 97%
 
-## Project 40 — Release admission
+**Project 38 standalone tests:** 11/11 PASS
 
-- The approved synthetic example returns **ALLOW**.
-- The approval-pending example returns **BLOCK**.
-- The integrated demo intentionally returns **BLOCK** because no independent human approval is present.
-- Every decision records `deployment_performed=false`; Project 40 does not deploy, merge, publish or execute candidate code.
+**Project 39 standalone tests:** 47/47 PASS
 
-## Scope and limitations
+**Project 40 standalone tests:** 44/44 PASS
 
-Project 39's provenance policy consumes JSON from a successful GitHub CLI verification; it does not implement Sigstore/DSSE signature verification itself. Project 40 composes upstream evidence and human approval into an authorization decision; it does not authenticate approvers independently or enforce the decision in a deployment platform. Vulnerability scans are point-in-time; license compliance, trusted reusable-builder isolation and deployment admission remain external controls.
+## Measured quality-harness result
+
+The local profile-flow demonstration reduced datastore requests from **2 to 1 per operation**, a measured **50% reduction** while preserving the same user-visible output. This is a local controlled benchmark only; it is not presented as team-wide or production impact.
+
+## Software supply-chain evidence
+
+Resolved lockfile SBOM: 45 packages with 1,101 SHA-256 package hashes. Resolved cryptography: 50.0.2. pip-audit findings: 0 across 44 locked packages and 0 across 71 installed components. Lockfile SBOM digest: `15a8e0ca6016bd9596dfeac590e29eed9c7a9e25a0c30040e56c48c4b62f9309`. Downloaded artifacts verified: 45/45; unmatched: 0. GitHub SLSA build provenance: generated and verified in the dependent main-branch attestation job after QA succeeds; see the separate provenance-evidence artifact.
+
+The lockfile SBOM records exact package versions and SHA-256 hashes. The supported parser does not infer parent-child dependency relationships. The vulnerability report is a point-in-time pip-audit result for the installed CI environment, not a guarantee about separately deployed artifacts.
+
+## QA gates
+
+- Python byte-code compilation: PASS
+- Offline editable package installation (`--no-build-isolation`): PASS
+- Unit/regression tests: 165/165 PASS
+- Overall automated coverage: 97%
+- Project 38 standalone tests: 11/11 PASS
+- Project 39 standalone tests: 47/47 PASS
+- Project 40 standalone tests: 44/44 PASS
+- 40 portfolio projects / 41 runnable demos: PASS
+- Public-safe/NDA release review: PASS
+- Secret-hygiene scan: PASS
+- YAML/deployment-manifest syntax validation: PASS
+- Production model-gateway failover/error paths: PASS
+- Qdrant/pgvector/Neo4j adapter contract tests: PASS
+- Grounded vector + graph RAG orchestration: PASS
+- AgentOps/OpenTelemetry tracing paths: PASS
+- FastAPI health/readiness/RAG endpoint tests: PASS
+- Unsafe tool-policy denial and workspace-escape tests: PASS
+- High-risk action human-approval path: PASS
+- Bounded retry/escalation behavior: PASS
+- Tester, critic and independent verifier rejection paths: PASS
+- Agent evaluation regression detection: PASS
+- FinOps quality/latency/budget constraint handling: PASS
+
+## Project 40 — Identity-bound release admission
+
+Project 40 v1.1.0 validates the configured approval issuer and audience, stable human subject, approval reference and binding to the exact release ID, artifact digest, source commit and target. The trusted upstream adapter must verify the raw identity-provider token/signature. Project 40 validates normalized claims only; it does not authenticate the identity provider or deploy. The integrated demo correctly returns BLOCK while approval is absent.
+
+## Environment note
+
+A normal editable-install check initially attempted to contact the package index for build isolation and failed because this execution environment has no package-network access. Re-running the same package installation with `--no-build-isolation` succeeded using the locally installed build tooling. This is an environment/network constraint, not a source-code failure.
+
+## Publication boundary
+
+This v2.14.0 build is suitable for public portfolio review after repository-owner approval. The public release has been reviewed so enterprise examples use BARI Technologies and synthetic/reference data without carrying originating organization identifiers into the portfolio.
+
+Public claims remain limited to measured local QA evidence; these BARI Technologies and generic AI/ML reference implementations are portfolio systems. External databases, GPU serving and Kubernetes runtime behavior still require environment-specific validation before a deployment is called production-ready.
