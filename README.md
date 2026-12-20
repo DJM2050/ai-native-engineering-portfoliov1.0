@@ -2,9 +2,11 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/AI--Native%20Engineering-Active-0F766E?style=for-the-badge" alt="Active AI-native engineering portfolio" />
-  <img src="https://img.shields.io/badge/Release-2.13.0-1D4ED8?style=for-the-badge" alt="Release 2.13.0" />
+  <img src="https://img.shields.io/badge/Release-2.14.0-1D4ED8?style=for-the-badge" alt="Release 2.13.0" />
   <img src="https://img.shields.io/badge/Projects-40-334155?style=for-the-badge" alt="40 project packages" />
 </p>
+
+<p align="center"><img src="assets/diagrams/portfolio-overview.svg" alt="Portfolio overview: delivery control, agent governance, quality evidence and release trust" width="100%" /></p>
 
 **An engineering portfolio focused on AI-native software delivery, autonomous development workflows, agent governance, quality engineering and verifiable release controls.**
 
@@ -12,26 +14,14 @@ This repository is evolving into a specialist engineering track for the software
 
 ## Featured engineering track
 
+![Six-project specialist engineering map](assets/diagrams/project-specialization-map.svg)
+
 <details open>
 <summary><strong>Project 35 — AI-Native SDLC Control System</strong></summary>
 
 A deterministic control layer for coordinating AI-assisted change delivery:
 
-```mermaid
-flowchart TD
-  A[Change request + acceptance criteria] --> B[Planning]
-  B --> C[Implementation adapter]
-  C --> D[Artifact fingerprint]
-  D --> E[Automated tests]
-  E --> F[Independent review]
-  F --> G[Acceptance verification]
-  G --> H{Human approval}
-  H -->|Pending| I[Awaiting approval]
-  H -->|Approved| J[Release authorization]
-  E -->|Fail| X[Blocked with trace]
-  F -->|Fail| X
-  G -->|Fail| X
-```
+![AI-native SDLC control flow](assets/diagrams/sdlc-control-flow.svg)
 
 - Fail-closed quality gates with typed evidence.
 - Independent test, review and acceptance checks.
@@ -75,6 +65,8 @@ A deterministic, fail-closed decision engine that composes verified SLSA provena
 [Explore Project 40](projects/40-release-admission-policy/) · [Architecture](projects/40-release-admission-policy/docs/ARCHITECTURE.md) · [Threat model](projects/40-release-admission-policy/docs/THREAT_MODEL.md)
 
 ## CI software-supply-chain evidence
+
+![Software supply-chain trust chain](assets/diagrams/supply-chain-trust.svg)
 
 The root CI workflow resolves selected project extras into a hash-locked pip-compile requirements file, generates and validates a lockfile SBOM, downloads the locked distributions and verifies their SHA-256 digests, inventories the actual Python build-runner environment, and runs pip-audit against the PyPI Advisory Database as a blocking security gate. The latest verified run checked 45 of 45 downloaded distributions against 1,101 recorded hashes and reported zero findings in both vulnerability scans. On main-branch pushes, the built wheel also receives a GitHub SLSA v1 provenance attestation; CI verifies the signature with GitHub CLI, then Project 39 applies a reusable fail-closed policy to the repository identity, exact signer workflow, `refs/heads/main`, source commit, GitHub OIDC issuer, GitHub-hosted runner, SLSA predicate, actual wheel digest and Rekor timestamp. Latest verified wheel attestation: [GitHub Artifact Attestation 83994384](https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/attestations/83994384).
 
