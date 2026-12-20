@@ -83,9 +83,9 @@ flowchart LR
 
 ![Software supply-chain and release trust chain](../assets/diagrams/supply-chain-trust.svg)
 
-Project 40 composes upstream evidence into a deterministic release decision. It requires the candidate digest to match the attested artifact, the attestation source commit to match the candidate, validated SBOM and dependency policy, successful vulnerability scan within threshold, passing tests/review/acceptance, independent human approval, an allowed target, rollback plan, runbook and approved change window. Any failed check yields BLOCK; all checks must pass for ALLOW.
+Project 40 composes upstream evidence into a deterministic release decision. It requires the candidate digest to match the attested artifact, the attestation source commit to match the candidate, validated SBOM and dependency policy, successful vulnerability scan within threshold, passing tests/review/acceptance, identity-bound human approval, an allowed target, rollback plan, runbook and approved change window. Approval claims must match the trusted issuer/audience and bind the subject and approval ID to the exact release ID, candidate digest, source commit and target. A trusted upstream adapter must verify the raw identity token/signature; Project 40 validates normalized claims only. Any failed check yields BLOCK; all checks must pass for ALLOW.
 
-The component emits a machine-readable authorization record with `deployment_performed=false`. It does not deploy, merge, publish or execute candidate code. A separately protected deployment controller must independently verify the original evidence and authorization record.
+The component emits a machine-readable authorization record with `deployment_performed=false`. It does not deploy, merge, publish or execute candidate code. A separately protected deployment controller must independently verify the original provenance, signed approval record, policy identity/version, candidate digest, target and authorization record before deployment.
 
 ```mermaid
 flowchart TD
