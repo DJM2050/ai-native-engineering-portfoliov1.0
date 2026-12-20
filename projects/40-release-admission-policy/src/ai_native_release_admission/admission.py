@@ -80,6 +80,21 @@ def evaluate_release(evidence: dict[str, Any], policy: dict[str, Any]) -> dict[s
     approver = approval.get("approver")
     requester = evidence.get("requested_by")
     requester_valid = isinstance(requester, str) and bool(requester.strip())
+    identity = object_or_empty(approval.get("identity_verification"))
+    identity_subject = identity.get("subject")
+    identity_valid = (
+        identity.get("verified") is True
+        and identity.get("issuer") == policy.get("trusted_approval_issuer")
+        and identity.get("audience") == policy.get("approval_audience")
+        and isinstance(identity_subject, str) and bool(identity_subject.strip())
+        and identity_subject == approver
+        and identity.get("approval_id") == approval.get("approval_ref")
+        and identity.get("release_id") == evidence.get("release_id")
+        and identity.get("artifact_sha256") == artifact_digest
+        and identity.get("source_commit") == source_commit
+        and identity.get("target") == target
+    )
+    check("approval.identity_verified", identity_valid, "approval identity is unverified, untrusted or not bound to this release, artifact, commit and target")
     approval_valid = (
         approval.get("approved") is True
         and requester_valid
@@ -87,6 +102,7 @@ def evaluate_release(evidence: dict[str, Any], policy: dict[str, Any]) -> dict[s
         and isinstance(approval.get("approval_ref"), str) and bool(approval["approval_ref"].strip())
         and _valid_timestamp(approval.get("approved_at"))
         and approver != requester
+        and identity_valid
     )
     check("approval.human_authorization", approval_valid, "independent, traceable human approval is missing or invalid")
 
@@ -114,6 +130,10 @@ def evaluate_release(evidence: dict[str, Any], policy: dict[str, Any]) -> dict[s
             "attestation_verified": attestation.get("verified") is True,
             "vulnerability_findings": findings,
             "human_approver": approver,
+            "approval_issuer": identity.get("issuer"),
+            "approval_subject": identity_subject,
+            "approval_id": identity.get("approval_id"),
+            "approval_bound_to_release": identity_valid,
         },
         "boundary": "admission decision only; this component does not deploy, merge, publish or execute artifacts",
     }
