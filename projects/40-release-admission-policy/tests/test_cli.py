@@ -18,9 +18,23 @@ def evidence(approved=False):
         "sbom": {"validated": True, "policy_passed": True, "sha256": "c" * 64},
         "vulnerabilities": {"scan_passed": True, "findings": 0},
         "quality": {"tests_passed": True, "review_passed": True, "acceptance_passed": True},
-        "approval": {"approved": approved, "approver": "release-manager" if approved else None,
-                     "approval_ref": "CHG-123" if approved else None,
-                     "approved_at": "2026-12-19T20:00:00Z" if approved else None},
+        "approval": {
+            "approved": approved,
+            "approver": "oidc|workforce|release-manager" if approved else None,
+            "approval_ref": "CHG-123" if approved else None,
+            "approved_at": "2026-12-19T20:00:00Z" if approved else None,
+            "identity_verification": ({
+                "verified": True,
+                "issuer": "https://identity.example.org/approvals",
+                "audience": "ai-native-release-admission",
+                "subject": "oidc|workforce|release-manager",
+                "approval_id": "CHG-123",
+                "release_id": "RLS-CLI",
+                "artifact_sha256": "a" * 64,
+                "source_commit": "b" * 40,
+                "target": "production",
+            } if approved else {}),
+        },
         "operations": {"rollback_plan": True, "runbook": True, "change_window": True},
     }
 
@@ -40,7 +54,7 @@ def test_evaluate_cli_writes_authorized_decision(tmp_path, capsys):
     evidence_path.write_text(json.dumps(evidence(approved=True)), encoding="utf-8")
     policy_path.write_text(json.dumps({
         "repository": "owner/repo", "source_ref": "refs/heads/main",
-        "signer_workflow": "ci.yml", "max_vulnerability_findings": 0,
+        "signer_workflow": "ci.yml", "trusted_approval_issuer": "https://identity.example.org/approvals",\n        "approval_audience": "ai-native-release-admission", "max_vulnerability_findings": 0,
         "allowed_targets": ["staging", "production"],
     }), encoding="utf-8")
     main(["evaluate", "--evidence", str(evidence_path), "--policy", str(policy_path), "--output", str(output)])
