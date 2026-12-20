@@ -1,3 +1,13 @@
+# v2.13.0 — Least-Privilege CI & Isolated Provenance Attestation
+
+- Split root CI into an unprivileged QA/build job and a dependent, main-branch-only provenance job.
+- Removed workflow-wide OIDC and attestation permissions; only the attestation job receives `id-token: write` and `attestations: write`.
+- Set checkout `persist-credentials: false` in both jobs to prevent the repository token from remaining in the local Git configuration.
+- Transferred the release wheel between jobs as a named artifact; the privileged job signs and verifies that exact wheel.
+- Kept pull-request and ordinary QA execution outside the attestation-capable job.
+- Verified the complete two-job flow, including SLSA generation and Project 39 provenance policy verification, in [CI run 50558766492](https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/actions/runs/50558766492).
+- Existing portfolio scope remains **40 projects** and **41 runnable demos**.
+
 # v2.12.0 — Release Admission & Deployment Authorization Gate
 
 - Added Project 40: deterministic, fail-closed release admission policy engine.
