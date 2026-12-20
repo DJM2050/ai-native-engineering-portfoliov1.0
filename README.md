@@ -85,7 +85,16 @@ The `qa-evidence` artifact retains the lockfile, lockfile SBOM, environment SBOM
 
 Security remediation evidence: [Cryptography advisory findings, dependency floor and verified zero-finding CI audit](docs/SECURITY_ADVISORY_REMEDIATION.md).
 
-## Engineering domains
+## Engineering domains## Agentic coding toolchain & interoperability
+
+The specialist portfolio now references a shared BARI toolchain catalogue for coding agents, orchestration frameworks, visual workflow builders and enterprise agent platforms. The catalogue maps tools to Projects 02, 07, 08 and 18 and defines a common evaluation contract rather than treating vendor-specific agent behavior as trusted by default.
+
+- [BARI Agentic AI Toolchain Ecosystem](https://github.com/DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0/blob/main/docs/AGENTIC_AI_TOOLCHAIN_ECOSYSTEM.md)
+- [Machine-readable toolchain registry](https://github.com/DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0/blob/main/config/agentic-toolchain-registry.yaml)
+
+**Coding-agent control boundary:** Claude Code, OpenHands, Augment Code, Kilo Code, Parade and other execution agents are candidate development interfaces. Project 37 stages bounded changes; Project 35 evaluates delivery evidence; Project 38 verifies signed attestations; Project 39 validates software-supply-chain evidence; Project 40 makes a fail-closed release-admission decision. None of these controls should be bypassed by a coding agent. Tool listing is not evidence of an installed adapter or production integration.
+
+
 
 | Domain | Focus |
 |---|---|
