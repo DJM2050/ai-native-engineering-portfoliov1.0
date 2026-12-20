@@ -1,6 +1,6 @@
-# QA Report — v2.12.0
+# QA Report — v2.13.0
 
-**Status:** PASS — [root GitHub Actions run 50536047874](https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/actions/runs/50536047874)
+**Status:** PASS — [privilege-separated CI and SLSA verification run 50558766492](https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/actions/runs/50558766492)
 
 - **Portfolio:** 40 project packages · 41 runnable demos
 - **Root automated tests:** 165/165 PASS
@@ -23,7 +23,7 @@
 
 Lockfile SBOM SHA-256: `20b3aafe4503d0830e8d14e6f8e4d86f90e10c12022c3d0b2bdf5f60e2a4bcd4`.
 
-GitHub SLSA v1 provenance generation and Project 39 policy verification: **PASS**. The policy validated the GitHub Actions OIDC issuer, repository, `refs/heads/main`, exact signer workflow, source commit, GitHub-hosted runner, push trigger, wheel subject digest and verified Rekor timestamp. [GitHub Artifact Attestation 83994384](https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/attestations/83994384).
+GitHub SLSA v1 provenance generation and Project 39 policy verification: **PASS**. The QA/build job ran with `contents: read` only and checkout credentials disabled; the dependent main-branch-only attestation job alone received OIDC and attestation write permissions. The policy validated the GitHub Actions OIDC issuer, repository, `refs/heads/main`, exact signer workflow, source commit, GitHub-hosted runner, push trigger, wheel subject digest and verified Rekor timestamp. [GitHub Artifact Attestation 83994384](https://github.com/DJM2050/ai-native-engineering-portfoliov1.0/attestations/83994384).
 
 ## Project 40 — Release admission
 
