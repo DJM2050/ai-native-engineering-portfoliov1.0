@@ -54,7 +54,8 @@ def test_evaluate_cli_writes_authorized_decision(tmp_path, capsys):
     evidence_path.write_text(json.dumps(evidence(approved=True)), encoding="utf-8")
     policy_path.write_text(json.dumps({
         "repository": "owner/repo", "source_ref": "refs/heads/main",
-        "signer_workflow": "ci.yml", "trusted_approval_issuer": "https://identity.example.org/approvals",\n        "approval_audience": "ai-native-release-admission", "max_vulnerability_findings": 0,
+        "signer_workflow": "ci.yml", "trusted_approval_issuer": "https://identity.example.org/approvals",
+        "approval_audience": "ai-native-release-admission", "max_vulnerability_findings": 0,
         "allowed_targets": ["staging", "production"],
     }), encoding="utf-8")
     main(["evaluate", "--evidence", str(evidence_path), "--policy", str(policy_path), "--output", str(output)])
