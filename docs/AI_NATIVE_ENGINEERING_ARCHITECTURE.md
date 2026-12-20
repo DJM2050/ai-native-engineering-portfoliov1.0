@@ -1,11 +1,17 @@
 # AI-Native Engineering Architecture
 
 ## Portfolio specialization
+
+![AI-native engineering portfolio overview](../assets/diagrams/portfolio-overview.svg)
+
+![Specialist engineering projects 35–40](../assets/diagrams/project-specialization-map.svg)
 This repository's active engineering track focuses on AI-assisted software delivery: change contracts, agent planning, implementation adapters, automated quality gates, independent review, acceptance verification, human authorization and auditable release evidence.
 
 The existing 34-project catalogue is retained for continuity from the prior AI/ML portfolio. It is not represented as 34 capabilities unique from the BARI Technologies AI/ML portfolio. New differentiated development is tracked in this repository's AI-native software engineering roadmap.
 
 ## Reference delivery lifecycle
+
+![Controlled AI-native software delivery lifecycle](../assets/diagrams/sdlc-control-flow.svg)
 
 ```mermaid
 flowchart TD
@@ -74,6 +80,8 @@ flowchart LR
 ```
 
 ## Release admission and deployment authorization (Project 40)
+
+![Software supply-chain and release trust chain](../assets/diagrams/supply-chain-trust.svg)
 
 Project 40 composes upstream evidence into a deterministic release decision. It requires the candidate digest to match the attested artifact, the attestation source commit to match the candidate, validated SBOM and dependency policy, successful vulnerability scan within threshold, passing tests/review/acceptance, independent human approval, an allowed target, rollback plan, runbook and approved change window. Any failed check yields BLOCK; all checks must pass for ALLOW.
 
