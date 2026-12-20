@@ -1,5 +1,9 @@
 # AI-Native Engineering Portfolio
 
+
+> **BARI Technologies** · *Technology That Moves Business Forward.*  
+> This is BARI Technologies' specialist AI-native software engineering showcase. It complements, rather than duplicates, the canonical broad [BARI AI/ML & Agentic Engineering Portfolio](https://github.com/DJM2050/BARI_AI_ML_Agentic_Portfolio_v2.2.0). Shared corporate identity and portfolio governance are maintained under the BARI Technologies master brand.
+
 <p align="center">
   <img src="https://img.shields.io/badge/AI--Native%20Engineering-Active-0F766E?style=for-the-badge" alt="Active AI-native engineering portfolio" />
   <img src="https://img.shields.io/badge/Release-2.14.0-1D4ED8?style=for-the-badge" alt="Release 2.13.0" />
