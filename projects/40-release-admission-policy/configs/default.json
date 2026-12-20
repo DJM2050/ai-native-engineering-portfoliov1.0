@@ -5,5 +5,10 @@
   "source_ref": "refs/heads/main",
   "signer_workflow": ".github/workflows/ci.yml",
   "max_vulnerability_findings": 0,
-  "allowed_targets": ["staging", "production"]
+  "allowed_targets": [
+    "staging",
+    "production"
+  ],
+  "trusted_approval_issuer": "https://identity.example.org/approvals",
+  "approval_audience": "ai-native-release-admission"
 }
