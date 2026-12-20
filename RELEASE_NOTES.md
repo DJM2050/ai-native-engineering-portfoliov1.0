@@ -1,3 +1,14 @@
+# v2.14.0 — Identity-Bound Release Approval & Portfolio Visual System
+
+- Project 40 now requires upstream-verified approval identity claims with a policy-pinned issuer and audience.
+- Binds the approval subject and approval ID to the independent approver, release ID, candidate SHA-256, source commit and target.
+- Adds fail-closed negative tests for untrusted issuers, audiences, mismatched subjects and approval binding.
+- Documents the trust boundary: Project 40 validates normalized claims but does not verify raw OIDC/JWT signatures or contact an identity provider.
+- Clarifies that a protected deployment controller must independently re-verify the original approval and provenance evidence.
+- Adds four responsive, self-contained SVG diagrams for the portfolio overview, specialist project map, SDLC control flow and supply-chain trust chain.
+- Rebuilds the dashboard with responsive cards, consistent spacing, accessible labels, bounded image scaling and mobile-safe layout.
+- Portfolio remains **40 project packages** and **41 runnable demos**.
+
 # v2.13.0 — Least-Privilege CI & Isolated Provenance Attestation
 
 - Split root CI into an unprivileged QA/build job and a dependent, main-branch-only provenance job.
